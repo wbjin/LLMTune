@@ -5,7 +5,7 @@
     python run_baseline.py --config cfg.json --label my-cfg
 
 Run type is chosen automatically: no --config -> BASELINE, with --config -> FIXED.
-Output: runs/<timestamp>_llama-<model>_<config>_<baseline|fixed>/   (<config>: --label, default, best-<objective>)
+Output: runs/<timestamp>_llama-<model>_<platform>_<config>_<baseline|fixed>/   (<config>: --label, default, best-<objective>)
     REPORT.md            human-readable: run type, command, settings, system, results, run conditions
     meta.json            run type, workload, config, argv, env overrides, system snapshot (before)
     trial_NN.json        one Measurement per trial (incl. raw llama bench JSON)
@@ -96,7 +96,7 @@ def main():
         return
 
     before = system.snapshot(reg)
-    out = R.run_dir(wl.model, config_name(a), kind)
+    out = R.run_dir(wl.model, a.platform, config_name(a), kind)
     dump(out / "meta.json", {"run_type": kind, "description": R.RUN_TYPES[kind],
                              "workload": asdict(wl), "config": cfg, "argv": argv,
                              "env": env_over, "trials": a.trials, "cooldown_s": a.cooldown,

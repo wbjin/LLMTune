@@ -1,7 +1,7 @@
 """System layer: snapshot host state (read-only) and apply/restore system knobs.
 
 Two system layers:
-    sysfs     Linux /sys and /proc files, written through `sudo -n tee`
+    sysfs     Linux /sys and /proc files, written through `sudo tee` (asks for the password on the terminal the first time)
     powercfg  Windows power plan (active scheme, AC values), via powercfg(.exe); works from WSL
 
 snapshot() is always safe and is saved with every run so results are
@@ -86,7 +86,8 @@ def snapshot(knobs):
 
 
 def _write(path, value):
-    p = subprocess.run(["sudo", "-n", "tee", path], input=str(value), text=True,
+    # sudo reads the password from the terminal (not stdin), so the first write prompts there
+    p = subprocess.run(["sudo", "tee", path], input=str(value), text=True,
                        capture_output=True)
     if p.returncode != 0:
         raise PermissionError(f"write {value!r} -> {path}: {p.stderr.strip()}")

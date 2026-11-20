@@ -21,7 +21,9 @@ values = ["0x0", "0x5555", "0xFFFF", "0x55555555", "0xFFFFFFFF"]
 note = "0x0 = none; 0x5555 / 0xFFFF = cores 0-7 (assumed first CCD), one / both HW threads; 0x55555555 = one HW thread per core; 0xFFFFFFFF = all."
 
 [override.device]
-values = ["auto", "none", "Vulkan0"]
+values = ["Vulkan0"]
+default = "Vulkan0"
+note = "This platform is the GPU path: always the RX 6750 XT (no CPU-only option)."
 
 [override.prio]
 values = ["0", "1", "2"]

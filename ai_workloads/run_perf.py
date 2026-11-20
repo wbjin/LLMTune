@@ -15,7 +15,7 @@ record: sampled call graphs: where the CPU time goes.
 Needs perf access (WSL default paranoid=2 counts user space only; for kernel too:
 sudo sysctl kernel.perf_event_paranoid=1). Not available for --platform windows.
 
-Output: runs/<timestamp>_llama-<model>_<config>_<perf-stat|perf-record>/   (<config>: --label, default, best-<objective>)
+Output: runs/<timestamp>_llama-<model>_<platform>_<config>_<perf-stat|perf-record>/   (<config>: --label, default, best-<objective>)
     REPORT.md, meta.json, system_after.json, bench.json (llama bench JSON of this run)
     stat:   perf_stat.csv  raw `perf stat -I -x,` output (all intervals, nothing dropped)
             intervals.csv  one row per interval: raw counts, then the per-interval metrics
@@ -237,7 +237,7 @@ def main():
         return
 
     before = system.snapshot(reg)
-    out = R.run_dir(wl.model, config_name(a), kind)
+    out = R.run_dir(wl.model, a.platform, config_name(a), kind)
     dump(out / "meta.json", {"run_type": kind, "description": R.RUN_TYPES[kind],
                              "workload": asdict(wl), "config": cfg, "argv": argv, "env": env_over,
                              "perf_event_paranoid": paranoid, "args": vars(a),

@@ -1,7 +1,7 @@
 """Human-readable output shared by the run_*.py scripts.
 
-Every run directory is named <timestamp>_<workload>-<model>_<a>_<b>
-(runs of one config: <config>_<test>, e.g. default_perf-stat; OpenTuner runs:
+Every run directory is named <timestamp>_<workload>-<model>_<platform>_<a>_<b>
+(runs of one config: <config>_<test>, e.g. wsl_default_perf-stat; OpenTuner runs:
 opentune-base_<objective>) and gets a
 REPORT.md that says what kind of run it was, what was executed, under which
 system state, and what came out (with units).
@@ -39,8 +39,8 @@ EFFECTIVE = ("backends", "devices", "gpu_info", "cpu_info", "model_type", "model
              "build_commit")
 
 
-def run_dir(model, first, second):
-    d = RUNS / f"{datetime.now():%Y%m%d-%H%M%S}_llama-{Path(model).stem}_{first}_{second}"
+def run_dir(model, platform, first, second):
+    d = RUNS / f"{datetime.now():%Y%m%d-%H%M%S}_llama-{Path(model).stem}_{platform}_{first}_{second}"
     d.mkdir(parents=True)
     return d
 

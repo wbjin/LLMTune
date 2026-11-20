@@ -30,8 +30,8 @@ ai_workloads/
 
 Every script takes `--platform` and the workload flags `--model -p -n -d --reps --delay --timeout`;
 `run_baseline.py` and `run_perf.py` also `--dry-run` (print the command, run nothing). Output goes to
-`runs/<timestamp>_llama-<model>_<config>_<test>/` (`<config>`: `default`, `best-<objective>`, or `--label`;
-OpenTuner: `..._opentune-base_<objective>`), always with `REPORT.md` and `meta.json`.
+`runs/<timestamp>_llama-<model>_<platform>_<config>_<test>/` (`<platform>`: `wsl`, `windows`, `linux-native`; `<config>`: `default`, `best-<objective>`, or `--label`;
+OpenTuner: `..._opentune-base_<objective>[-system]`, `-system` = `--allow-system`), always with `REPORT.md` and `meta.json`.
 
 ## Workload
 
@@ -65,7 +65,7 @@ A platform file has `[platform]` (binary, model, `gpu`), `[override.<knob>]` (ho
 ranges) and its own system knobs. List a space: `python -m test_helper_functions.knobs --platform wsl [--enabled]`.
 
 Knob layers: `flag` (llama bench argument), `env` (environment variable), `sysfs` (root write,
-`sudo -n tee`), `powercfg` (Windows power plan, no admin). System layers (`sysfs`, `powercfg`)
+`sudo tee`; asks for the password at the first write), `powercfg` (Windows power plan, no admin). System layers (`sysfs`, `powercfg`)
 are only tuned with `--allow-system`, and are restored on exit. A config is a dict of the knobs
 being changed; `{}` is the default.
 

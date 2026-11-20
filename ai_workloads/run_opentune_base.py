@@ -9,18 +9,18 @@
   --space       JSON from the LLM advisor: enabled knobs, narrowed ranges, seed configs
                 (run type becomes OPENTUNE GUIDED)
   --platform    wsl | windows | linux-native: params/<platform>.toml is loaded with params/llama.toml
-  --allow-system  also tune system knobs: sysfs (needs passwordless sudo for tee) and the
+  --allow-system  also tune system knobs: sysfs (sudo asks for the password at the first write) and the
                   Windows power plan (powercfg); state is snapshotted first and restored on exit
 All standard OpenTuner flags (--technique, --test-limit, --stop-after, --database ...) work.
 
-Output: runs/<timestamp>_llama-<model>_<opentune-base|opentune-guided>_<objective>/
+Output: runs/<timestamp>_llama-<model>_<platform>_<opentune-base|opentune-guided>_<objective>/
     REPORT.md          run type, objective, baseline, space, best config vs baseline, top configs
                        (rewritten after every evaluation, so it is valid mid-run)
     meta.json          run type, args, space, baseline, system snapshot
     progress.png       score per evaluation + best so far (plot_opentune.py, at the end)
     trials.jsonl       one line per evaluation actually executed (or rejected by a constraint):
                        config, measurement, score, error, elapsed_s (since tuning start), finished_at
-    best_config.json   written when OpenTuner finishes
+    best_config.json   written when OpenTuner finishes, or the best so far after Ctrl+C
 """
 import argparse
 import json
@@ -89,7 +89,7 @@ class LlamaBenchTuner(MeasurementInterface):
             print(f"[{self.kind}] no --baseline given: measuring defaults once ...", flush=True)
             self.base = W.run({}, self.reg, self.wl)
             self.base_src = "measured once at the start of this run (no --baseline given)"
-        self.out = R.run_dir(self.wl.model, self.kind, args.objective)
+        self.out = R.run_dir(self.wl.model, args.platform, self.kind, args.objective + ("-system" if args.allow_system else ""))
         self.t0 = time.monotonic()
         dump(self.out / "meta.json", {
             "run_type": self.kind, "description": R.RUN_TYPES[self.kind],
@@ -244,6 +244,10 @@ def main():
         if tuner.touched:
             system.restore(tuner.snap, tuner.reg, tuner.touched)
             print(f"system knobs restored: {sorted(tuner.touched)}")
+        # OpenTuner only calls save_final_config when it finishes, not after Ctrl+C or a crash
+        if tuner.out and not (tuner.out / "best_config.json").exists() and tuner._best():
+            dump(tuner.out / "best_config.json", tuner._best()[0])
+            print(f"[{tuner.kind}] stopped early. best so far -> {tuner.out / 'best_config.json'}")
         if tuner.out and (tuner.out / "trials.jsonl").exists():   # progress.png, also after Ctrl+C
             subprocess.run([sys.executable, str(Path(__file__).with_name("plot_opentune.py")),
                             str(tuner.out / "trials.jsonl")])
