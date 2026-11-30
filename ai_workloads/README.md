@@ -9,9 +9,9 @@ This folder produces the **baselines** that comparison needs:
    time per evaluation (`run_opentune_base.py`).
 3. **Program properties**: perf profiles of the default config and the best config (`run_perf.py`).
 
-The LLM step (`run_with_llm.py`) is not implemented yet. Its output will be a space file
-(`{"enable": [...], "ranges": {...}, "seeds": [...]}`) passed to `run_opentune_base.py --space`.
-OpenTuner itself is not modified.
+LLM restrict (`run_with_llm.py`): one LLM call (`--llm claude` via an isolated `claude -p`, or
+`--llm gemini` via the Gemini API) pins knobs and narrows ranges (`space.json`), then plain OpenTuner
+searches that space, all in one run folder. OpenTuner itself is not modified.
 
 How to run the preliminary experiments: [RUNNING.md](RUNNING.md).
 
@@ -22,7 +22,7 @@ ai_workloads/
 ├── run_baseline.py          default config (or --config) N times
 ├── run_opentune_base.py     plain OpenTuner over the knob space (--space: guided)
 ├── run_perf.py              one run under perf: `stat` (counters) or `record` (call graphs)
-├── run_with_llm.py          LLM step: only --context-only works
+├── run_with_llm.py          LLM restrict: LLM call -> space.json -> OpenTuner on it (one folder)
 ├── params/                  the knob space, one file per platform (see below)
 ├── test_helper_functions/   helpers for the run_*.py scripts only
 └── runs/                    output (git-ignored)
@@ -31,7 +31,8 @@ ai_workloads/
 Every script takes `--platform` and the workload flags `--model -p -n -d --reps --delay --timeout`;
 `run_baseline.py` and `run_perf.py` also `--dry-run` (print the command, run nothing). Output goes to
 `runs/<timestamp>_llama-<model>_<platform>_<config>_<test>/` (`<platform>`: `wsl`, `windows`, `linux-native`; `<config>`: `default`, `best-<objective>`, or `--label`;
-OpenTuner: `..._opentune-base_<objective>[-system]`, `-system` = `--allow-system`), always with `REPORT.md` and `meta.json`.
+OpenTuner: `..._opentune-base_<objective>[-system]`, `-system` = `--allow-system`; LLM restrict:
+`..._llm-restrict-<claude|gemini>_<objective>`), always with `REPORT.md` and `meta.json`.
 
 ## Workload
 

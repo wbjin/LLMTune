@@ -229,7 +229,7 @@ def main():
     cfg = load_config(p, a, reg)
     argv, env = W.build(cfg, reg, wl)
     cmd, env_over = shell_command(argv, env)
-    print(R.banner(kind, [f"workload : {R.describe_workload(wl)}",
+    print(R.banner(R.RUN_TYPES[kind], [f"workload : {R.describe_workload(wl)}",
                           f"config   : {R.describe_config(cfg, reg)}",
                           f"command  : perf {a.mode} ... -- {cmd}"]))
     if a.dry_run:

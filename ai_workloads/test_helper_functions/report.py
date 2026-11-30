@@ -20,7 +20,9 @@ RUN_TYPES = {
                    "profile: where the time goes).",
     "opentune-base": "OPENTUNE BASE: plain OpenTuner search over the default knob registry.",
     "opentune-guided": "OPENTUNE GUIDED: OpenTuner search over a space file "
-                       "(enabled knobs / narrowed ranges / seed configs), e.g. LLM advisor output.",
+                       "(pinned knobs / narrowed ranges / enabled knobs / seed configs), e.g. LLM restrict output.",
+    "llm-restrict": "LLM RESTRICT: one LLM call pins knobs and narrows ranges (space.json, llm_restrict.md), "
+                    "then plain OpenTuner searches that reduced space.",
 }
 
 # metric -> (what it is, unit, which direction is better)
@@ -45,9 +47,9 @@ def run_dir(model, platform, first, second):
     return d
 
 
-def banner(kind, lines=()):
+def banner(description, lines=()):
     bar = "=" * 72
-    return "\n".join([bar, RUN_TYPES[kind], *lines, bar])
+    return "\n".join([bar, description, *lines, bar])
 
 
 def describe_workload(wl):

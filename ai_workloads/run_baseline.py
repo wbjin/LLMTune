@@ -86,7 +86,7 @@ def main():
 
     argv, env = W.build(cfg, reg, wl)
     cmd, env_over = shell_command(argv, env)
-    print(R.banner(kind, [
+    print(R.banner(R.RUN_TYPES[kind], [
         f"workload : {R.describe_workload(wl)}",
         f"trials   : {a.trials} x llama bench, {a.cooldown}s cooldown between trials",
         f"config   : {R.describe_config(cfg, reg)}",

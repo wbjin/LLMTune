@@ -1,6 +1,8 @@
 """Plot an OpenTuner run's trials.jsonl per iteration (one evaluated config): score of each
 iteration, best so far, and failed / timed-out / constraint-rejected iterations (drawn at
-score 0). Right axis: the score in raw units (generation tok/s or TTFT ms), from the baseline
+score 0). A green dashed line marks the best iteration, with the minutes of tuning it took to reach
+it under the x axis; a gray one ("~best") marks the earliest iteration within run-to-run noise of the
+best (2*sqrt(2)*sigma, sigma from baseline.json and the best's repetitions), if clearly earlier. Right axis: the score in raw units (generation tok/s or TTFT ms), from the baseline
 in meta.json next to it.
 
     python plot_opentune.py runs/<…_opentune-base_throughput>/trials.jsonl [out.png]   # default: progress.png next to it
@@ -32,7 +34,7 @@ ax.axhline(1.0, color="gray", linestyle="--", linewidth=1, label="baseline (1.0)
 ax.plot([r["eval"] for r in ok], [r["score"] for r in ok], ".", label="iteration")
 ax.plot([r["eval"] for r in bad], [0] * len(bad), "x", color="tab:red", label="failed / skipped")
 ax.step([r["eval"] for r in recs], line, where="post", color="tab:orange", label="best so far")
-ax.set_xlabel("iteration")
+ax.set_xlabel(f"iteration  (run: {recs[-1]['elapsed_s'] / 60:.1f} min of tuning)", labelpad=24)
 ax.set_ylabel("score")
 ax.set_ylim(top=max(line) * 1.15)                   # headroom for the peak label
 
@@ -58,14 +60,71 @@ elif meta.get("objective") == "latency" and base.get("ttft_s"):
 if ok:
     peak = max(ok, key=lambda r: r["score"])
     right_half = peak["eval"] > recs[-1]["eval"] / 2
-    ax.annotate(f"Best: {peak['score']:.3f}x{in_raw(peak['score'])}", (peak["eval"], peak["score"]),
+    best_box = ax.annotate(f"Best: {peak['score']:.3f}x{in_raw(peak['score'])}", (peak["eval"], peak["score"]),
                 xytext=(-40 if right_half else 40, 18), textcoords="offset points",
                 ha="right" if right_half else "left", va="center", fontsize=12,
                 bbox=dict(boxstyle="round", fc="white", ec="black", alpha=0.9),
                 arrowprops=dict(arrowstyle="-|>", color="black", lw=1.3, mutation_scale=14))
+    # "~best": earliest iteration within run-to-run noise of the best. sigma = the larger of the in-run
+    # baseline's CV and the best config's own repetition CV; two independent measurements differ by
+    # sigma*sqrt(2), so 2*sqrt(2)*sigma is a ~95% band. Shown only if it comes >10% of the run earlier.
+    metric, rep = {"throughput": ("tg_tps", "tg_tps"), "latency": ("ttft_s", "pp_tps")}.get(meta.get("objective"), (None, None))
+    bfile = next((f for f in (src.with_name("baseline.json"), src.with_name("warmup") / "baseline.json",
+                              Path(__file__).parent / str((meta.get("args") or {}).get("baseline")))
+                  if f.is_file()), None)
+    bstat = json.loads(bfile.read_text()).get(metric) if bfile and metric else None
+    markers, place_near = [(peak, "tab:green", "", None)], None
+    if bstat and bstat["mean"]:
+        pm = peak["measurement"]
+        sigma = max(bstat["sd"] / bstat["mean"], pm.get(f"{rep}_sd", 0) / pm[rep] if pm.get(rep) else 0)
+        band = 2 * 2 ** 0.5 * sigma
+        near = next(r for r in ok if r["score"] >= peak["score"] * (1 - band))
+        if peak["elapsed_s"] - near["elapsed_s"] > 0.1 * recs[-1]["elapsed_s"]:
+            markers.append((near, "dimgray", "~best ", f"~best (within {band * 100:.1f}%)"))
+            place_near = near                       # its score label is placed after the final layout
+    # dashed line at the iteration, minutes since tuning start under the x axis; if a tick label sits
+    # right above it, the box goes lower and the arrow ends below the label
+    lo, hi = ax.get_xlim()
+    ticks = [t for t in ax.get_xticks() if lo <= t <= hi]
+    if len(markers) > 1:
+        ax.xaxis.labelpad = 30
+    for r, color, text, label in markers:
+        ax.axvline(r["eval"], color=color, linestyle="--", linewidth=1.2, label=label)
+        on_tick = any(abs(t - r["eval"]) < 0.05 * (hi - lo) for t in ticks)
+        if on_tick:
+            ax.xaxis.labelpad = 36
+        ax.annotate(f"{text}{r['elapsed_s'] / 60:.1f} min", (r["eval"], 0), xycoords=("data", "axes fraction"),
+                    xytext=(0, -42 if on_tick else -30), textcoords="offset points", ha="center", va="center",
+                    fontsize=11, color=color, bbox=dict(boxstyle="round", fc="white", ec=color),
+                    arrowprops=dict(arrowstyle="-|>", color=color, lw=1.2, mutation_scale=12,
+                                    shrinkB=22 if on_tick else 2))
+if (src_llm := meta.get("llm_source") or {}).get("warmup_evals"):   # mid-run LLM restrict
+    ax.axvline(src_llm["warmup_evals"] + 0.5, color="tab:purple", linestyle=":", linewidth=1.5,
+               label=f"LLM restrict ({src_llm['wall_s']:.0f} s)")
 ax.grid(alpha=0.3)
 ax.legend(loc="center left", bbox_to_anchor=(1.12, 0.5), fontsize=12)          # right of the right axis
 ax.set_title(src.parent.name, fontsize=11)
 fig.tight_layout()
+if ok and place_near:
+    near = place_near
+    # score label centred on the gray ~best line, at the same height as the Best box: the full label if it
+    # does not touch the Best box, else only the raw value; if neither fits, the raw value below the point.
+    fig.canvas.draw()
+    best_bb = best_box.get_bbox_patch().get_window_extent()
+    best_y = ax.transData.inverted().transform((0, (best_bb.y0 + best_bb.y1) / 2))[1]
+    short = in_raw(near["score"]).strip() or f"{near['score']:.3f}x"
+    frame = ax.get_window_extent()
+    for text, y in ((f"~best: {near['score']:.3f}x{in_raw(near['score'])}", best_y), (short, best_y),
+                    (short, None)):
+        box = ax.annotate(text, (near["eval"], near["score"]), ha="center", va="center", fontsize=11,
+                          color="dimgray", bbox=dict(boxstyle="round", fc="white", ec="dimgray", alpha=0.9),
+                          **({"xytext": (near["eval"], y), "textcoords": "data"} if y is not None else
+                             {"xytext": (0, -26), "textcoords": "offset points"}))
+        fig.canvas.draw()
+        bb = box.get_bbox_patch().get_window_extent()
+        if y is None or (not bb.expanded(1.05, 1.1).overlaps(best_bb)
+                         and frame.x0 <= bb.x0 and bb.x1 <= frame.x1):
+            break
+        box.remove()
 fig.savefig(out, dpi=120)
 print(out)

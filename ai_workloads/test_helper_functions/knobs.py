@@ -72,10 +72,11 @@ def apply_space(knobs, space):
     {"enable": ["threads", ...],            # replaces the enabled set
      "ranges": {"threads": {"min": 2, "max": 8},
                 "device": {"values": ["Vulkan0"]}},
+     "fixed":  {"flash_attn": "on"},          # pinned; consumed by run_opentune_base.py
      "seeds":  [{"threads": 4, "batch": 512}]}  # consumed by run_opentune_base.py
     """
     enable = set(space.get("enable", [k for k, v in knobs.items() if v.enabled]))
-    unknown = enable - knobs.keys() | space.get("ranges", {}).keys() - knobs.keys()
+    unknown = (enable | space.get("ranges", {}).keys() | space.get("fixed", {}).keys()) - knobs.keys()
     if unknown:
         raise KeyError(f"space file references unknown knobs: {sorted(unknown)}")
     out = {}
