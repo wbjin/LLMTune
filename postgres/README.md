@@ -1,17 +1,58 @@
 # Postgres Tuning
 
-## Install postgres with
+## Set up PostgreSQL 14 on node0
+
+Run these commands in your remote shell on `node0`. The project scripts expect
+the Linux account `wbjin`, PostgreSQL 14 binaries in
+`/usr/lib/postgresql/14/bin`, and a writable `/users/wbjin` directory.
+
+On Ubuntu 24.04 (Noble), enable the [PostgreSQL Apt Repository](https://www.postgresql.org/download/linux/ubuntu/) to install version 14. On Ubuntu 22.04, skip the repository setup if the Ubuntu repositories already provide version 14.
+
 ```bash
+sudo apt-get update
+sudo apt-get install postgresql-common
+sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
+sudo apt-get update
+apt-cache policy postgresql-14
+sudo apt-get install postgresql-14
+ls /usr/lib/postgresql/14/bin/{initdb,pgbench}
+```
+
+The package installer may start a default cluster on port 5432. Run
+`pg_lsclusters` to check. If `14 main` is online on port 5432 and is the
+unused cluster just created by the installer, stop it with
+`sudo pg_ctlcluster 14 main stop`. If another workload uses that port, leave
+it running and choose a free port for the project before continuing.
+
+From the remote checkout, initialize and start the user-owned instance as
+`wbjin` without `sudo`. Startup prints `accepting connections`, the database
+user, and the data directory. Rerunning the startup script restarts the instance.
+
+```bash
+cd ~/LLMTune/postgres
 bash scripts/install_postgres.sh
+bash scripts/start_postgres.sh
+```
+
+## Benchmarking
+
+For a quick setup check, run a 10-second benchmark. On a fresh instance this
+creates a scale-1 dataset. A successful run prints average latency and TPS.
+
+```bash
+SCALE=1 CLIENTS=2 THREADS=1 DURATION=10 bash scripts/run_pgbench.sh
+```
+
+To run the default workload after the smoke test, rebuild the benchmark tables
+at scale 100. The `--clean` flag replaces the existing pgbench tables in
+`pgbench_test`. Subsequent runs can reuse them with `bash scripts/run_pgbench.sh`.
+
+```bash
+SCALE=100 bash scripts/run_pgbench.sh --clean
 ```
 
 For a PostgreSQL server-side perf comparison of the default and OpenTuner configurations, see [Profiling with perf](PERF.md).
 
-## Benchmarking
-```bash
-bash scripts/start_postgres.sh
-bash scripts/run_pgbench.sh
-```
 Benchmark characteristics:
 - **`CLIENTS` (default: 16):** Number of concurrent database connections
 simulating clients that execute transactions.
@@ -21,7 +62,7 @@ clients. These are benchmark-generator threads, not PostgreSQL server threads.
 database initialization.
 - **`SCALE` (default: 100):** Initial dataset size multiplier. Each unit
 creates 100,000 account rows, so `100` creates 10 million. Rerun with `SCALE=X
-./run_pgbench.sh --clean` to change the number of rows
+bash scripts/run_pgbench.sh --clean` to change the number of rows
 
 This benchmark measures PostgreSQL’s transaction throughput and latency under a
 concurrent read/write workload with configurable dataset size, client count,

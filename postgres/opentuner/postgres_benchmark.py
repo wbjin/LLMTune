@@ -25,7 +25,23 @@ EXPANDED_SPACE = {
     "commit_delay": ["0", "10", "50", "100"],
     "commit_siblings": ["1", "5", "10"],
 }
-SEARCH_SPACES = {"original": SPACE, "expanded": EXPANDED_SPACE}
+# A larger, bounded search for the fixed 16-client read/write workload.
+# Keep transaction durability and dataset semantics constant across trials.
+CHALLENGING_SPACE = {
+    **EXPANDED_SPACE,
+    "shared_buffers": ["128MB", "256MB", "512MB", "1GB", "2GB", "4GB", "8GB", "16GB"],
+    "max_wal_size": ["1GB", "2GB", "4GB", "8GB", "16GB"],
+    "min_wal_size": ["80MB", "256MB", "512MB", "1GB"],
+    "wal_buffers": ["4MB", "8MB", "16MB", "32MB"],
+    "checkpoint_timeout": ["5min", "10min", "15min", "30min"],
+    "checkpoint_completion_target": ["0.5", "0.7", "0.9"],
+    "bgwriter_delay": ["10ms", "100ms", "200ms"],
+    "bgwriter_lru_maxpages": ["100", "500", "1000"],
+    "bgwriter_lru_multiplier": ["1", "2", "4"],
+    "wal_writer_delay": ["10ms", "100ms", "200ms"],
+}
+SEARCH_SPACES = {"original": SPACE, "expanded": EXPANDED_SPACE,
+                 "challenging": CHALLENGING_SPACE}
 
 CONNECTION = ["-h", "/users/wbjin/pgsocket", "-p", "5432", "-U", "wbjin"]
 PG_CTL = "/usr/lib/postgresql/14/bin/pg_ctl"
@@ -50,7 +66,19 @@ class PostgresBenchmark:
         self.duration, self.warmup = duration, warmup
         self.repeats, self.scale = repeats, scale
         self.reuse_dataset = reuse_dataset
-        self.space = SEARCH_SPACES[search_space]
+        self.space = {name: choices.copy()
+                      for name, choices in SEARCH_SPACES[search_space].items()}
+        memory_kib = int(next(line.split()[1] for line in
+                              Path("/proc/meminfo").read_text().splitlines()
+                              if line.startswith("MemTotal:")))
+        memory_bytes = memory_kib * 1024
+        self.space["shared_buffers"] = [
+            value for value in self.space["shared_buffers"]
+            if int(value[:-2]) * (1024**3 if value.endswith("GB") else 1024**2)
+            <= memory_bytes * 0.4
+        ]
+        if not self.space["shared_buffers"]:
+            raise RuntimeError("No shared_buffers values fit within 40% of RAM")
         self.sequence = 0
         self.environment = {
             k: v for k, v in os.environ.items() if not k.startswith("PG")

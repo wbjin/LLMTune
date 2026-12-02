@@ -1,5 +1,25 @@
 # OpenTuner integration for PostgreSQL
 
+## Plain OpenTuner baseline for LLM restrict
+
+Run `run_opentune_base.py` from this directory for an OpenTuner-only comparison
+with `../llm_restrict/tune_postgres.py`:
+
+```bash
+uv run run_opentune_base.py --fast --test-limit=48 --search-seed=1
+```
+
+The entry point reuses `tune_postgres.py` and `postgres_benchmark.py`. It defaults
+to the same `challenging` space as the LLM restrict script, with the same
+scale-10 data rebuild, 5-second warm-up, 30-second pgbench measurement, one
+repetition, serial search, and inverse-TPS objective. It gives all legal knob
+values to OpenTuner, with no Codex call, fixed knobs, or narrowed ranges.
+Both scripts default to 12 requests unless `--test-limit` is supplied. Use
+matching flags and search seeds for a comparison; `--stop-after` counts only
+OpenTuner search time, while LLM restrict records its advisor time separately.
+The existing `tune_postgres.py` command keeps its `original` search-space
+default. Either entry point accepts `--search-space` to override its default.
+
 ## Purpose
 
 Use OpenTuner to search PostgreSQL configurations for a fixed workload on
@@ -197,3 +217,50 @@ For manual-seeded expanded searches, missing new knobs are recovered from the
 manual run's `selected-validation-settings.json`. Missing or out-of-space values
 raise an error; no historical settings are guessed. Existing original-space runs
 and plots remain supported. All searched settings are checked after restoration.
+
+## Challenging fixed-workload search
+
+The `challenging` space adds WAL sizing, checkpoint scheduling, and background
+writer settings to the existing choices. It contains 14,929,920 discrete
+configurations, so a limited search cannot enumerate it. Run from the
+`postgres/opentuner` directory as `wbjin`, after `uv sync` at the project root:
+
+```bash
+uv run tune_postgres.py --fast --search-space=challenging \
+  --test-limit=48 --search-seed=1
+```
+
+The added parameters control how PostgreSQL buffers and writes data:
+
+| Parameter | What it controls | Tradeoff to measure |
+|---|---|---|
+| `min_wal_size` | WAL retained for reuse after a checkpoint. | More reuse can avoid creating files but occupies more disk space. |
+| `wal_buffers` | Shared memory holding WAL before it is written. | More room can absorb write bursts but uses more memory. |
+| `checkpoint_timeout` | Longest interval between automatic checkpoints. | Longer intervals can reduce checkpoint frequency while allowing more WAL to accumulate. |
+| `checkpoint_completion_target` | Fraction of the checkpoint interval used to spread checkpoint writes. | Spreading writes can reduce I/O spikes. |
+| `bgwriter_delay` | Time between background-writer rounds. | Shorter delays check for dirty buffers more often. |
+| `bgwriter_lru_maxpages` | Maximum buffers written in one background-writer round. | Higher limits can prepare more clean buffers but increase background I/O. |
+| `bgwriter_lru_multiplier` | How aggressively the background writer estimates demand for clean buffers. | Higher values write ahead more aggressively. |
+| `wal_writer_delay` | Time between WAL-writer rounds. | Shorter delays write WAL sooner and wake the writer more often. |
+
+These settings interact. For example, `shared_buffers` affects how much dirty
+buffer data checkpoints may need to write, while `max_wal_size` and
+`checkpoint_timeout` affect checkpoint frequency. A large configuration count
+alone does not establish an LLM benefit. Compare methods with equal trial
+budgets and independently remeasure their selected configurations. See the
+[PostgreSQL 14 resource settings](https://www.postgresql.org/docs/14/runtime-config-resource.html)
+and [WAL and checkpoint settings](https://www.postgresql.org/docs/14/runtime-config-wal.html).
+
+Keep the same budget, seed, pgbench workload, and validation protocol when
+comparing this search with an LLM-assisted method. The 30-second fast mode is
+for exploration. Re-measure selected configurations with longer independent
+runs before claiming an improvement. The search holds `fsync`,
+`synchronous_commit`, `full_page_writes`, and `autovacuum` enabled. It also
+keeps client count, thread count, query mode, and dataset scale fixed. These
+choices preserve crash recovery, acknowledged-commit durability, and workload
+comparability. At startup, the tuner reads total RAM from `/proc/meminfo` and removes
+`shared_buffers` choices above 40% of that machine’s RAM. The effective
+choices are saved in `search-space.json`. Disk space is checked before each
+trial. This adapts the memory range to the host but does not normalize TPS
+across machines. Compare methods on the same host with the same workload,
+budget, and independent validation.

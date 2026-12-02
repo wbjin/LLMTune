@@ -16,3 +16,6 @@ runs/
 probes/
 opentuner.db/
 opentuner.log
+
+hidden
+hidden/*

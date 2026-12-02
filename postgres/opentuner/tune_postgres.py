@@ -109,7 +109,7 @@ def interrupted(signum, frame):
     raise KeyboardInterrupt(f"Received signal {signum}")
 
 
-def main():
+def main(default_search_space="original"):
     parser = opentuner.default_argparser()
     parser.add_argument(
         "--fast", action="store_true",
@@ -120,7 +120,7 @@ def main():
     parser.add_argument("--warmup", type=positive, default=None)
     parser.add_argument("--repeats", type=positive, default=None)
     parser.add_argument("--scale", type=positive, default=None)
-    parser.add_argument("--search-space", choices=SEARCH_SPACES, default="original")
+    parser.add_argument("--search-space", choices=SEARCH_SPACES, default=default_search_space)
     parser.add_argument("--search-seed", type=int, default=1)
     parser.add_argument("--output", default=None)
     parser.add_argument("--manual-summary", type=Path,
@@ -141,12 +141,6 @@ def main():
         parser.error("--test-limit must be positive")
     if args.validate and not args.manual_summary:
         parser.error("--validate requires --manual-summary")
-    try:
-        manual = load_manual_config(args.manual_summary, SEARCH_SPACES[args.search_space]) if args.manual_summary else None
-    except (OSError, ValueError, KeyError) as error:
-        parser.error(str(error))
-    if args.manual_summary:
-        args.manual_summary = str(args.manual_summary.resolve())
     random.seed(args.search_seed)
     np.random.seed(args.search_seed)
     signal.signal(signal.SIGTERM, interrupted)
@@ -155,6 +149,13 @@ def main():
         output, args.duration, args.warmup, args.repeats, args.scale,
         reuse_dataset=False, search_space=args.search_space,
     )
+    try:
+        manual = (load_manual_config(args.manual_summary, benchmark.space)
+                  if args.manual_summary else None)
+    except (OSError, ValueError, KeyError) as error:
+        parser.error(str(error))
+    if args.manual_summary:
+        args.manual_summary = str(args.manual_summary.resolve())
     # Use a fresh search database for every invocation.
     args.database = "sqlite:///" + str(benchmark.output / "search.db")
     with benchmark.session():
