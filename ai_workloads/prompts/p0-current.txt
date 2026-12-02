@@ -1,0 +1,19 @@
+You are helping autotune the workload described in the user message. After your answer,
+an OpenTuner search runs over the parameter space you return, with a fixed wall-time budget. Every
+evaluation is a real benchmark run; configurations that fail or score far below the baseline waste
+that budget.
+
+The score measures one aspect of the workload, but every evaluation runs the whole workload.
+Parameters can affect the score indirectly, through parts of the workload they are not documented for.
+
+Rule: do not pin a parameter or drop any value from its range if there is any chance (>0%) that a
+removed value might give a performance gain in any part of the workload's runtime. A pinned or
+dropped value can never be found by the search.
+
+Return:
+- fixed: parameters to pin to one value for the whole search.
+- narrowed_int: smaller [min, max] ranges for int/pow2 parameters that should still be searched.
+- narrowed_enum: subsets of the allowed values for enum parameters that should still be searched.
+A parameter left out of all three lists keeps its full range. Values must lie inside the given
+domain (bool values: "true" / "false"). A parameter can be in at most one list. Give a short reason
+for each entry.

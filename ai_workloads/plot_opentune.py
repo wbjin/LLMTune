@@ -98,9 +98,10 @@ if ok:
                     fontsize=11, color=color, bbox=dict(boxstyle="round", fc="white", ec=color),
                     arrowprops=dict(arrowstyle="-|>", color=color, lw=1.2, mutation_scale=12,
                                     shrinkB=22 if on_tick else 2))
-if (src_llm := meta.get("llm_source") or {}).get("warmup_evals"):   # mid-run LLM restrict
-    ax.axvline(src_llm["warmup_evals"] + 0.5, color="tab:purple", linestyle=":", linewidth=1.5,
-               label=f"LLM restrict ({src_llm['wall_s']:.0f} s)")
+if (src_llm := meta.get("llm_source") or {}).get("warmup_evals"):   # mid-run LLM restrict (one line per call)
+    for i, at in enumerate(src_llm.get("restrict_at_evals") or [src_llm["warmup_evals"]]):
+        ax.axvline(at + 0.5, color="tab:purple", linestyle=":", linewidth=1.5,
+                   label="LLM restrict" if i == 0 else None)
 ax.grid(alpha=0.3)
 ax.legend(loc="center left", bbox_to_anchor=(1.12, 0.5), fontsize=12)          # right of the right axis
 ax.set_title(src.parent.name, fontsize=11)

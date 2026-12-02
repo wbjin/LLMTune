@@ -6,6 +6,8 @@ opentune-base_<objective>) and gets a
 REPORT.md that says what kind of run it was, what was executed, under which
 system state, and what came out (with units).
 """
+import logging
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -117,3 +119,34 @@ def system_lines(snap):
 
 def write(path, lines):
     Path(path).write_text("\n".join(lines) + "\n")
+
+
+class _Tee:
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, text):
+        for s in self.streams:
+            s.write(text)
+        return len(text)
+
+    def flush(self):
+        for s in self.streams:
+            s.flush()
+
+    def __getattr__(self, name):                 # isatty(), encoding, fileno() ... from the real stream
+        return getattr(self.streams[0], name)
+
+
+def tee_console(path):
+    """From now on, everything this process prints (stdout, stderr, logging such as OpenTuner's
+    'found by ...' lines) also goes to path (appended). The terminal output is unchanged."""
+    f = open(path, "a", buffering=1)
+    old_err = sys.stderr
+    sys.stdout, sys.stderr = _Tee(sys.stdout, f), _Tee(sys.stderr, f)
+    for logger in [logging.getLogger()] + [l for l in logging.root.manager.loggerDict.values()
+                                           if isinstance(l, logging.Logger)]:
+        for h in logger.handlers:
+            if isinstance(h, logging.StreamHandler) and getattr(h, "stream", None) is old_err:
+                h.setStream(sys.stderr)
+

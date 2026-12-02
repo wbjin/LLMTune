@@ -29,6 +29,7 @@ Output: runs/<timestamp>_llama-<model>_<platform>_<opentune-base|opentune-guided
 """
 import argparse
 import json
+import socket
 import subprocess
 import sys
 import time
@@ -101,6 +102,7 @@ class LlamaBenchTuner(MeasurementInterface):
             self.base_src = f"{args.baseline} ({s.get('run_type', '?')} run, mean of {s['ok']} trials)"
         self.out = (Path(args.out) if args.out else
                     R.run_dir(self.wl.model, args.platform, self.kind, args.objective + ("-system" if args.allow_system else "")))
+        R.tee_console(self.out / "console.log")      # this run's terminal output, in its own folder
         self.base_s = 0.0
         if not args.baseline:
             # in-run baseline: the default config under today's system state, before the tuning clock starts
@@ -289,8 +291,12 @@ def main():
     p.add_argument("--eval-offset", type=int, default=0, help="number the evaluations from here (phase 2 of a run)")
     p.add_argument("--time-offset", type=float, default=0.0, help="add to elapsed_s (time spent before this phase)")
     args = p.parse_args()
-    if not args.database:       # OpenTuner's default is opentuner.db/<host>.db but it never creates the dir
-        Path("opentuner.db").mkdir(exist_ok=True)
+    if not args.database:
+        # OpenTuner's default (opentuner.db/<host>.db) is inside the Nextcloud-synced folder; a sync during a
+        # write gave "disk I/O error" (2026-12-01). Keep the results database on the local disk instead.
+        db = Path.home() / ".cache/llmtune/opentuner.db" / f"{socket.gethostname()}.db"
+        db.parent.mkdir(parents=True, exist_ok=True)
+        args.database = f"sqlite:///{db}"
 
     tuner = LlamaBenchTuner(args)
     try:

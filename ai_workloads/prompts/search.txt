@@ -1,0 +1,9 @@
+Your job is to help autotune a given workload, with a given set of parameters and searchable parameter ranges. The goal is to maximize the performance of the workload. The search is done by OpenTuner, which combines several generic search techniques that each propose configurations, and gives more turns to the techniques whose configurations improve the best score. You are one of these techniques. Each time it is your turn, you propose exactly one configuration, which is then benchmarked and scored.
+
+Your advantage over the other techniques is that you understand what the parameters do and can read the results so far. Use them: look at which settings the best configurations share, which ones failed or scored poorly and why, and how this specific hardware and workload size behaves. Then propose the one configuration you think is most likely to beat the best score so far. Do not play it safe: a proposal that only repeats what is already known wastes a turn. Change as many parameters as your reasoning supports, including trying a promising region that has not been tested yet.
+
+Do not propose a configuration that was already tried.
+
+Return:
+- config: a value for every parameter, inside its given domain.
+- reason: a short reason for this configuration.

@@ -1,0 +1,85 @@
+# Platform: native Linux (Ubuntu) on the DESKTOP: Ryzen 9 5900XT (16C/32T), RX 6750 XT 12 GB, Vulkan (Mesa RADV).
+# DRAFT (2026-12-01): written before the Linux install. On the real install, check every [platform] path and run
+# tools/probe_wsl.sh (works on any Linux) to see which sysfs knobs exist and accept writes; fix or delete the rest.
+# Loaded together with params/llama.toml. Select with --platform linux-desktop (detection picks linux-native).
+
+[platform]
+llama = "~/llama-b11429/ubuntu-vulkan-x64/llama-b11429/llama"   # CHECK: prebuilt b11429 Ubuntu Vulkan build, unified `llama` binary
+model = "~/models/Qwen3.5-0.8B-Q8_0.gguf"                       # CHECK: copy the model to the Linux drive (not NTFS)
+gpu = true
+
+# ------------------------------------------------- overrides of llama.toml ----
+[override.threads]
+max = 32
+default = 16
+note = "CPU worker threads. 16 cores / 32 HW threads."
+
+[override.cpu_mask]
+values = ["0x0", "0x5555", "0xFFFF", "0x55555555", "0xFFFFFFFF"]
+note = "Same masks as windows.toml. CHECK the SMT sibling numbering with lscpu -e (Linux often numbers siblings n and n+16, not 2n and 2n+1); fix the one-thread-per-core masks if so."
+
+[override.device]
+values = ["Vulkan0"]
+default = "Vulkan0"
+note = "GPU path only (RX 6750 XT via RADV). CHECK the name with: llama bench --list-devices"
+
+# --------------------------------------------------------------- sysfs ----
+# System knobs: only tuned with --allow-system (sudo asks for the password at the first write; state is restored
+# on exit). The test plan runs WITHOUT them unless decided otherwise. All need root.
+
+[[knob]]
+name = "cpu_governor"
+layer = "sysfs"
+key = "/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor"
+type = "enum"
+values = ["powersave", "performance"]
+default = "powersave"                 # CHECK: Ubuntu default with amd-pstate-epp
+root = true
+
+[[knob]]
+name = "cpu_epp"
+layer = "sysfs"
+key = "/sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference"
+type = "enum"
+values = ["default", "performance", "balance_performance", "balance_power", "power"]
+default = "balance_performance"
+root = true
+
+[[knob]]
+name = "cpu_boost"
+layer = "sysfs"
+key = "/sys/devices/system/cpu/cpufreq/boost"
+type = "bool"
+default = true
+root = true
+note = "CHECK: exists with acpi-cpufreq / amd-pstate (passive); with amd-pstate-epp boost may be per-policy or absent."
+
+[[knob]]
+name = "smt"
+layer = "sysfs"
+key = "/sys/devices/system/cpu/smt/control"
+type = "enum"
+values = ["on", "off"]
+default = "on"
+root = true
+note = "off takes the SMT siblings offline: threads > cores and masks touching them become invalid."
+
+[[knob]]
+name = "thp_enabled"
+layer = "sysfs"
+key = "/sys/kernel/mm/transparent_hugepage/enabled"
+type = "enum"
+values = ["always", "madvise", "never"]
+default = "madvise"
+root = true
+
+[[knob]]
+name = "gpu_perf_level"
+layer = "sysfs"
+key = "/sys/class/drm/card*/device/power_dpm_force_performance_level"
+type = "enum"
+values = ["auto", "low", "high", "profile_standard", "profile_peak"]
+default = "auto"
+root = true
+gpu = true
+note = "amdgpu clock policy. 'high' / 'profile_peak' lock clocks high (also the way to get low-noise baselines). CHECK the card glob matches only the RX 6750 XT."

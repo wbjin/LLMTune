@@ -24,7 +24,8 @@ reduced space. One command, one run folder.
         warm-up's best config) until the budget is used. One trials.jsonl / progress.png for the whole
         run; --budget-s is the total tuning time (warm-up + LLM call + phase 2), baseline not included.
 
-Output: runs/<timestamp>_llama-<model>_<platform>_llm-restrict[-<N>iter]-<claude|gemini>_<objective>[-system]/
+Output: runs/<timestamp>_llama-<model>_<platform>_llm-restrict-<P>pct-<claude|gemini>_<objective>[-system]/
+    <P> = the restrict points in % of the budget, e.g. 0pct (default, before any tuning), 20pct, 20+50pct
     request.json    the request exactly as sent (claude: argv + stdin; gemini: model, config, contents)
     response.json   the full raw response (answer incl. the reason per knob, token usage)
     space.json      {"fixed": {knob: value}, "ranges": {knob: {"min", "max"} | {"values"}},
@@ -142,7 +143,8 @@ def main():
     p.add_argument("--prompt", default=str(DEFAULT_PROMPT),
                    help="system prompt file (default: prompts/my-prompt.txt; alternative: prompts/p2-disasters.txt)")
     p.add_argument("--space-only", action="store_true", help="LLM call only: write space.json, do not tune")
-    p.add_argument("--warmup-frac", type=float, help="mid-run restrict: plain OpenTuner for this fraction of --budget-s first")
+    p.add_argument("--warmup-frac", default="0", help="restrict point(s) as fractions of --budget-s (default 0 = before "
+                   "any tuning); plain OpenTuner until the first one; several (e.g. 0.2,0.5) = a restrict call at each")
     p.add_argument("--budget-s", type=float, help="total tuning time in s (incl. warm-up and LLM call, not the baseline)")
     p.add_argument("--context-only", action="store_true", help="print the user message and exit (no API call)")
     a, tuner_args = p.parse_known_args()        # unknown args (--baseline, --stop-after, ...) go to the tuner
@@ -156,129 +158,148 @@ def main():
         print(json.dumps(build_context(a, wl, reg, space), indent=1, default=str))
         return
 
-    if a.warmup_frac and not (a.budget_s and 0 < a.warmup_frac < 1):
-        p.error("--warmup-frac needs --budget-s and must be between 0 and 1")
-    kind = f"llm-restrict-{round(a.warmup_frac * 100)}pct-{a.llm}" if a.warmup_frac else f"llm-restrict-{a.llm}"
+    # restrict points as fractions of the budget: "0" (default) = before any tuning; "0.2" = after 20%;
+    # "0.2,0.5" = at 20% and again at 50%
+    fracs = [float(f) for f in (a.warmup_frac or "0").split(",")]
+    if not (all(0 <= f < 1 for f in fracs) and fracs == sorted(set(fracs)) and (a.budget_s or fracs == [0])):
+        p.error("--warmup-frac: increasing fractions in [0, 1), e.g. 0, 0.2 or 0.2,0.5 (anything but 0 needs --budget-s)")
+    kind = f"llm-restrict-{'+'.join(str(round(f * 100)) for f in fracs)}pct-{a.llm}"
     out = R.run_dir(wl.model, a.platform, kind, a.objective + ("-system" if a.allow_system else ""))
+    R.tee_console(out / "console.log")            # LLM calls etc.; the tuner phases append their own output
     tuner = [sys.executable, str(Path(__file__).with_name("run_opentune_base.py")), "--platform", a.platform,
              *(["--model", a.model] if a.model else []), "-p", str(a.n_prompt), "-n", str(a.n_gen),
              "-d", str(a.n_depth), "--reps", str(a.reps), "--delay", str(a.delay), "--timeout", str(a.timeout),
              "--objective", a.objective, "--weight", str(a.weight), *(["--allow-system"] if a.allow_system else []),
              *tuner_args]
-    warmup, warmup_recs = out / "warmup", []
-    if a.warmup_frac and not a.space_only:
+    warmup = out / "warmup"
+    if fracs[0] > 0 and not a.space_only:          # plain OpenTuner until the first restrict point
         warmup.mkdir()
-        argv = tuner + ["--out", str(warmup), "--budget-s", str(round(a.warmup_frac * a.budget_s))]
+        argv = tuner + ["--out", str(warmup), "--budget-s", str(round(fracs[0] * a.budget_s))]
         print("[llm-restrict] warm-up: " + " ".join(argv[1:]), flush=True)
         subprocess.run(argv, check=True)
-        warmup_recs = [json.loads(l) for l in (warmup / "trials.jsonl").read_text().splitlines() if l.strip()]
-        a.history.append(str(warmup / "trials.jsonl"))
-    user = json.dumps(build_context(a, wl, reg, space), indent=1, default=str)
-
+        shutil.copy(warmup / "trials.jsonl", out / "trials.jsonl")     # one continuous trials.jsonl for the run
     model = a.llm_model or MODELS[a.llm]
-    print(f"[llm-restrict] {len(space)} knobs, {len(a.history)} history file(s), "
-          f"{len(user) // 1000} kB context -> {a.llm} {model} ...", flush=True)
-    t0, retry_wait_s = time.monotonic(), 0.0
-    if a.llm == "claude":
-        # Isolated one-shot call: fresh empty dir outside the project, our system prompt replaces Claude
-        # Code's, no tools / CLAUDE.md / memory / skills / plugins / MCP, prompt on stdin.
-        argv = ["claude", "-p", "--model", model, "--effort", EFFORT, "--system-prompt", system_prompt,
-                "--json-schema", json.dumps(schema(space)), "--output-format", "json",
-                "--tools", "", "--safe-mode", "--strict-mcp-config", "--no-session-persistence"]
-        with tempfile.TemporaryDirectory(prefix="llm-restrict-") as sandbox:
-            proc = subprocess.run(argv, input=user, capture_output=True, text=True, cwd=sandbox, timeout=1800)
-        request, raw = {"argv": argv, "stdin": user}, proc.stdout + proc.stderr
-        resp = json.loads(proc.stdout) if proc.returncode == 0 else {}
-        answer = None if resp.get("is_error", True) else resp.get("structured_output")
-        if answer:
-            u = resp["usage"]
-            usage = {"model": ", ".join(resp["modelUsage"]), "api_s": resp["duration_api_ms"] / 1000,
-                     "input_tokens": u["input_tokens"] + u["cache_read_input_tokens"] + u["cache_creation_input_tokens"],
-                     "output_tokens": u["output_tokens"],
-                     "thinking_tokens": u.get("output_tokens_details", {}).get("thinking_tokens"),
-                     "cost_usd": resp["total_cost_usd"]}   # API list price; billed to the subscription instead
-    else:
-        from google import genai
-        from google.genai import types
-        key = os.environ.get("GEMINI_API_KEY") or (Path.home() / ".config/gemini/api_key").read_text().strip()
-        config = {"system_instruction": system_prompt, "response_mime_type": "application/json",
-                  "response_json_schema": schema(space)}
-        request = {"model": model, "config": config, "contents": user}
-        from google.genai import errors
-        # keep a reference (an unreferenced client is closed mid-retry); 3 min per request, else one can hang forever
-        client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180_000))
-        # free tier: 503 (overloaded) and 429 (per-minute limit) are common. Only the successful attempt
-        # counts as LLM time (and against the tuning budget); the waiting before it is logged separately.
-        for attempt in range(1, 11):
-            t0 = time.monotonic()
-            try:
-                resp = client.models.generate_content(
-                    model=model, contents=user, config=types.GenerateContentConfig(**config))
-                break
-            except Exception as e:                      # 5xx, 429, timeouts, network errors: retry
-                code = getattr(e, "code", type(e).__name__)
-                if attempt == 10 or (isinstance(e, errors.ClientError) and e.code != 429):
-                    raise
-                print(f"[llm-restrict] gemini {code}, retry {attempt}/9 in 120 s", flush=True)
-                time.sleep(120)
-                retry_wait_s += time.monotonic() - t0
-        raw = resp.model_dump_json(indent=1)
-        answer = json.loads(resp.text) if resp.text else None
-        um = resp.usage_metadata
-        usage = {"model": resp.model_version, "api_s": None, "input_tokens": um.prompt_token_count,
-                 "output_tokens": (um.candidates_token_count or 0) + (um.thoughts_token_count or 0),
-                 "thinking_tokens": um.thoughts_token_count, "cost_usd": 0.0}   # free tier
-    llm_s = time.monotonic() - t0
+    user_history, called_at = list(a.history), ([0] if fracs[0] == 0 else [])
+    n_calls = len(fracs)
+    for k in range(n_calls):
+        # every call sees the FULL parameter space and every evaluation of this run so far
+        recs = [json.loads(l) for l in (out / "trials.jsonl").read_text().splitlines() if l.strip()] \
+            if (out / "trials.jsonl").exists() else []
+        a.history = user_history + ([str(out / "trials.jsonl")] if recs else [])
+        sfx = f"_{k + 1}" if n_calls > 1 else ""
+        user = json.dumps(build_context(a, wl, reg, space), indent=1, default=str)
+        print(f"[llm-restrict] call {k + 1}/{n_calls}: {len(space)} knobs, {len(recs)} evaluations of history, "
+              f"{len(user) // 1000} kB context -> {a.llm} {model} ...", flush=True)
+        t0, retry_wait_s = time.monotonic(), 0.0
+        if a.llm == "claude":
+            # Isolated one-shot call: fresh empty dir outside the project, our system prompt replaces Claude
+            # Code's, no tools / CLAUDE.md / memory / skills / plugins / MCP, prompt on stdin.
+            argv = ["claude", "-p", "--model", model, "--effort", EFFORT, "--system-prompt", system_prompt,
+                    "--json-schema", json.dumps(schema(space)), "--output-format", "json",
+                    "--tools", "", "--safe-mode", "--strict-mcp-config", "--no-session-persistence"]
+            with tempfile.TemporaryDirectory(prefix="llm-restrict-") as sandbox:
+                proc = subprocess.run(argv, input=user, capture_output=True, text=True, cwd=sandbox, timeout=1800)
+            request, raw = {"argv": argv, "stdin": user}, proc.stdout + proc.stderr
+            resp = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            answer = None if resp.get("is_error", True) else resp.get("structured_output")
+            if answer:
+                u = resp["usage"]
+                usage = {"model": ", ".join(resp["modelUsage"]), "api_s": resp["duration_api_ms"] / 1000,
+                         "input_tokens": u["input_tokens"] + u["cache_read_input_tokens"] + u["cache_creation_input_tokens"],
+                         "output_tokens": u["output_tokens"],
+                         "thinking_tokens": u.get("output_tokens_details", {}).get("thinking_tokens"),
+                         "cost_usd": resp["total_cost_usd"]}   # API list price; billed to the subscription instead
+        else:
+            from google import genai
+            from google.genai import types
+            key = os.environ.get("GEMINI_API_KEY") or (Path.home() / ".config/gemini/api_key").read_text().strip()
+            config = {"system_instruction": system_prompt, "response_mime_type": "application/json",
+                      "response_json_schema": schema(space)}
+            request = {"model": model, "config": config, "contents": user}
+            from google.genai import errors
+            # keep a reference (an unreferenced client is closed mid-retry); 3 min per request, else one can hang forever
+            client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180_000))
+            # free tier: 503 (overloaded) and 429 (per-minute limit) are common. Only the successful attempt
+            # counts as LLM time (and against the tuning budget); the waiting before it is logged separately.
+            for attempt in range(1, 11):
+                t0 = time.monotonic()
+                try:
+                    resp = client.models.generate_content(
+                        model=model, contents=user, config=types.GenerateContentConfig(**config))
+                    break
+                except Exception as e:                      # 5xx, 429, timeouts, network errors: retry
+                    code = getattr(e, "code", type(e).__name__)
+                    if attempt == 10 or (isinstance(e, errors.ClientError) and e.code != 429):
+                        raise
+                    print(f"[llm-restrict] gemini {code}, retry {attempt}/9 in 120 s", flush=True)
+                    time.sleep(120)
+                    retry_wait_s += time.monotonic() - t0
+            raw = resp.model_dump_json(indent=1)
+            answer = json.loads(resp.text) if resp.text else None
+            um = resp.usage_metadata
+            usage = {"model": resp.model_version, "api_s": None, "input_tokens": um.prompt_token_count,
+                     "output_tokens": (um.candidates_token_count or 0) + (um.thoughts_token_count or 0),
+                     "thinking_tokens": um.thoughts_token_count, "cost_usd": 0.0}   # free tier
+        llm_s = time.monotonic() - t0
 
-    dump(out / "request.json", request)
-    (out / "response.json").write_text(raw)
-    if not answer:
-        raise SystemExit(f"[llm-restrict] no answer from {a.llm}; see {out / 'response.json'}")
-    llm_call = {"llm": a.llm, "requested_model": model, **usage, "wall_s": round(llm_s, 1),
-                "llm_retry_wait_s": round(retry_wait_s, 1)}      # not in wall_s, not in the tuning budget
-    warmup_s = warmup_recs[-1]["elapsed_s"] if warmup_recs else 0.0
-    if warmup_recs:
-        llm_call.update(warmup_frac=a.warmup_frac, warmup_evals=len(warmup_recs), warmup_s=warmup_s)
-    space_file = {**to_space(answer, space), "source": llm_call}
-    if (warmup / "best_config.json").exists():      # phase 2 starts from the warm-up's best config
-        space_file["seeds"] = [json.loads((warmup / "best_config.json").read_text())]
-    dump(out / "space.json", space_file)
 
-    lines = [f"# {out.name}", "", f"**{R.RUN_TYPES['llm-restrict']}**", "",
-             f"- objective: `{a.objective}`; system knobs in the space: {'yes' if a.allow_system else 'no'}",
-             f"- LLM: {a.llm}, requested {model}" + (f" (effort {EFFORT}, via `claude -p`)" if a.llm == "claude" else "")
-             + f", answered by {usage['model']}",
-             f"- LLM wall time: {llm_s:.1f} s (+{retry_wait_s:.0f} s waiting on failed attempts, not counted); tokens: {usage['input_tokens']} in, {usage['output_tokens']} out "
-             f"(of which {usage['thinking_tokens']} thinking); cost: ${usage['cost_usd']:.4f}"
-             + (" (API list price; billed to the Claude subscription)" if a.llm == "claude" else " (free tier)"),
-             f"- history: {', '.join(a.history) or 'none'}; profile: {a.profile or 'none'}",
-             f"- system prompt: {a.prompt} (exact text in request.json)",
-             "", "## Pinned", "", "| knob | default | value | reason |", "|---|---|---|---|"]
-    lines += [f"| {e['knob']} | {space[e['knob']].default} | {space_file['fixed'][e['knob']]} | {e['reason']} |"
-              for e in answer["fixed"]]
-    lines += ["", "## Narrowed", "", "| knob | full domain | new | reason |", "|---|---|---|---|"]
-    for e in answer["narrowed_int"] + answer["narrowed_enum"]:
-        new = e["values"] if "values" in e else f"{e['min']}..{e['max']}"
-        lines.append(f"| {e['knob']} | {space[e['knob']].domain()} | {new} | {e['reason']} |")
-    untouched = set(space) - set(space_file["fixed"]) - set(space_file["ranges"])
-    lines += ["", f"## Unchanged (full range): {', '.join(sorted(untouched)) or 'none'}"]
-    R.write(out / "llm_restrict.md", lines)
-    print(f"[llm-restrict] {llm_s:.1f} s, {len(space_file['fixed'])} pinned, {len(space_file['ranges'])} narrowed"
-          f" -> {out / 'llm_restrict.md'}", flush=True)
-    if a.space_only:
-        return
-    if a.budget_s and warmup_s + llm_s >= a.budget_s:
-        raise SystemExit(f"[llm-restrict] no budget left after warm-up + LLM call ({warmup_s + llm_s:.0f} s)")
-    # the LLM call (and the warm-up) count toward the budget: elapsed_s of phase 2 starts after them
-    argv = tuner + ["--space", str(out / "space.json"), "--out", str(out), "--time-offset", str(round(warmup_s + llm_s, 1)),
-                    *(["--budget-s", str(a.budget_s)] if a.budget_s else [])]
-    if warmup_recs:                                   # one continuous trials.jsonl, same baseline as the warm-up
-        shutil.copy(warmup / "trials.jsonl", out / "trials.jsonl")
-        argv += ["--eval-offset", str(len(warmup_recs)),
-                 *(["--baseline", str(warmup / "baseline.json")] if (warmup / "baseline.json").exists() else [])]
-    print("[llm-restrict] tuning: " + " ".join(argv[1:]), flush=True)
-    sys.exit(subprocess.run(argv).returncode)
+        dump(out / f"request{sfx}.json", request)
+        (out / f"response{sfx}.json").write_text(raw)
+        if not answer:
+            raise SystemExit(f"[llm-restrict] no answer from {a.llm}; see {out / f'response{sfx}.json'}")
+        done_s = recs[-1]["elapsed_s"] if recs else 0.0               # tuning time used before this call
+        llm_call = {"llm": a.llm, "requested_model": model, **usage, "wall_s": round(llm_s, 1),
+                    "llm_retry_wait_s": round(retry_wait_s, 1)}       # not in wall_s, not in the tuning budget
+        if recs:
+            called_at.append(len(recs))
+            llm_call.update(call=k + 1, at_frac=fracs[k], warmup_frac=fracs[0], warmup_evals=len(recs), warmup_s=done_s,
+                            restrict_at_evals=list(called_at))
+        space_file = {**to_space(answer, space), "source": llm_call}
+        ok = [r for r in recs if r.get("score")]
+        if ok:                                         # the next phase starts from the best config so far
+            space_file["seeds"] = [max(ok, key=lambda r: r["score"])["config"]]
+        dump(out / f"space{sfx}.json", space_file)
 
+        lines = [f"# {out.name}" + (f" (restrict call {k + 1} of {n_calls})" if n_calls > 1 else ""), "",
+                 f"**{R.RUN_TYPES['llm-restrict']}**", "",
+                 f"- objective: `{a.objective}`; system knobs in the space: {'yes' if a.allow_system else 'no'}",
+                 f"- LLM: {a.llm}, requested {model}" + (f" (effort {EFFORT}, via `claude -p`)" if a.llm == "claude" else "")
+                 + f", answered by {usage['model']}",
+                 f"- LLM wall time: {llm_s:.1f} s (+{retry_wait_s:.0f} s waiting on failed attempts, not counted); tokens: {usage['input_tokens']} in, {usage['output_tokens']} out "
+                 f"(of which {usage['thinking_tokens']} thinking); cost: ${usage['cost_usd']:.4f}"
+                 + (" (API list price; billed to the Claude subscription)" if a.llm == "claude" else " (free tier)"),
+                 f"- history: {', '.join(a.history) or 'none'} ({len(recs)} evaluations of this run); profile: {a.profile or 'none'}",
+                 f"- system prompt: {a.prompt} (exact text in request{sfx}.json)",
+                 "", "## Pinned", "", "| knob | default | value | reason |", "|---|---|---|---|"]
+        lines += [f"| {e['knob']} | {space[e['knob']].default} | {space_file['fixed'][e['knob']]} | {e['reason']} |"
+                  for e in answer["fixed"]]
+        lines += ["", "## Narrowed", "", "| knob | full domain | new | reason |", "|---|---|---|---|"]
+        for e in answer["narrowed_int"] + answer["narrowed_enum"]:
+            new = e["values"] if "values" in e else f"{e['min']}..{e['max']}"
+            lines.append(f"| {e['knob']} | {space[e['knob']].domain()} | {new} | {e['reason']} |")
+        untouched = set(space) - set(space_file["fixed"]) - set(space_file["ranges"])
+        lines += ["", f"## Unchanged (full range): {', '.join(sorted(untouched)) or 'none'}"]
+        R.write(out / f"llm_restrict{sfx}.md", lines)
+        print(f"[llm-restrict] {llm_s:.1f} s, {len(space_file['fixed'])} pinned, {len(space_file['ranges'])} narrowed"
+              f" -> {out / f'llm_restrict{sfx}.md'}", flush=True)
+        if a.space_only:
+            continue
+        # this phase runs until the next restrict point (or the end of the budget); the LLM call and everything
+        # before it count toward the budget: elapsed_s continues from done_s + the call
+        phase_end = fracs[k + 1] * a.budget_s if k + 1 < len(fracs) else a.budget_s
+        if phase_end and done_s + llm_s >= phase_end:
+            raise SystemExit(f"[llm-restrict] no budget left for phase {k + 1} ({done_s + llm_s:.0f} s used)")
+        argv = tuner + ["--space", str(out / f"space{sfx}.json"), "--out", str(out),
+                        "--time-offset", str(round(done_s + llm_s, 1)),
+                        *(["--budget-s", str(round(phase_end))] if phase_end else [])]
+        if recs:
+            base = next((f for f in (warmup / "baseline.json", out / "baseline.json") if f.exists()), None)
+            argv += ["--eval-offset", str(len(recs)), *(["--baseline", str(base)] if base else [])]
+        (out / "best_config.json").unlink(missing_ok=True)    # each phase writes the best of its own evaluations
+        print(f"[llm-restrict] phase {k + 1}: " + " ".join(argv[1:]), flush=True)
+        rc = subprocess.run(argv).returncode
+        if rc:
+            sys.exit(rc)
 
 if __name__ == "__main__":
     main()
