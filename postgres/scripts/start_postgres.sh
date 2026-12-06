@@ -20,4 +20,4 @@ fi
 "$PG_BIN/psql" "${CONNECTION[@]}" -X -v ON_ERROR_STOP=1 -d postgres \
   -c "SELECT current_user, current_setting('data_directory');"
 
-echo "User-owned PostgreSQL is running on port 5432."
+echo "User-owned PostgreSQL is running on port $PG_PORT."

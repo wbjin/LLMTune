@@ -1,6 +1,7 @@
 """OpenTuner adapter for a fixed PostgreSQL pgbench workload."""
 
 import json
+from datetime import datetime, timezone
 import random
 from statistics import median
 import signal
@@ -17,13 +18,23 @@ from postgres_benchmark import PostgresBenchmark, SPACE, SEARCH_SPACES, positive
 
 
 class PostgresTuner(MeasurementInterface):
-    def __init__(self, args, benchmark):
+    def __init__(self, args, benchmark, search_started=None):
         super().__init__(args=args, project_name="postgres",
                          program_name="pgbench", program_version="14")
         self.benchmark = benchmark
         self.evaluations = 0
         self.requests = 0
         self.cache = {}
+        self.trial_for_key = {}
+        self.search_started = search_started if search_started is not None else time.monotonic()
+
+    def extra_convergence_criteria(self, _results):
+        return (self.args.evaluation_limit is not None
+                and self.evaluations >= self.args.evaluation_limit)
+
+    def append(self, filename, record):
+        with (self.benchmark.output / filename).open("a") as handle:
+            handle.write(json.dumps(record) + "\n")
 
     def manipulator(self):
         manipulator = ConfigurationManipulator()
@@ -37,13 +48,35 @@ class PostgresTuner(MeasurementInterface):
         config = desired_result.configuration.data
         key = tuple(config[name] for name in self.benchmark.space)
         self.requests += 1
-        if key not in self.cache:
-            self.evaluations += 1
-            self.cache[key] = self.benchmark.evaluate(
-                config, f"trial-{self.evaluations:04d}"
-            )
+        cached = key in self.cache
+        if not cached:
+            trial = self.evaluations + 1
+            result = self.benchmark.evaluate(config, f"trial-{trial:04d}")
+            self.evaluations = trial
+            completed = {
+                "trial": trial,
+                "request": self.requests,
+                "search_elapsed_seconds": time.monotonic() - self.search_started,
+                "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+                "median_tps": result["median_tps"],
+                "trial_elapsed_seconds": result["elapsed_seconds"],
+                "config": config,
+            }
+            self.benchmark.save(self.benchmark.output / f"trial-{trial:04d}" / "result.json",
+                                {**result, **completed})
+            self.append("trials.jsonl", completed)
+            self.cache[key] = result
+            self.trial_for_key[key] = trial
         else:
             print("Reusing this configuration's search measurement.", flush=True)
+        self.append("requests.jsonl", {
+            "request": self.requests,
+            "trial": self.trial_for_key[key],
+            "cached": cached,
+            "search_elapsed_seconds": time.monotonic() - self.search_started,
+            "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+            "median_tps": self.cache[key]["median_tps"],
+        })
         self.benchmark.save(self.benchmark.output / "search-counts.json", {
             "adapter_requests": self.requests,
             "unique_evaluations": self.evaluations,
@@ -122,6 +155,8 @@ def main(default_search_space="original"):
     parser.add_argument("--scale", type=positive, default=None)
     parser.add_argument("--search-space", choices=SEARCH_SPACES, default=default_search_space)
     parser.add_argument("--search-seed", type=int, default=1)
+    parser.add_argument("--evaluation-limit", type=positive, default=None,
+                        help="Stop after this many distinct measured configurations")
     parser.add_argument("--output", default=None)
     parser.add_argument("--manual-summary", type=Path,
                         help="Seed search from a hand-tuned summary.json")
@@ -129,7 +164,7 @@ def main(default_search_space="original"):
                         help="Compare selection against manual seed using fresh alternating runs")
     parser.add_argument("--validation-duration", type=positive, default=60)
     parser.add_argument("--validation-rounds", type=positive, default=3)
-    parser.set_defaults(parallelism=1, test_limit=12)
+    parser.set_defaults(parallelism=1, test_limit=None)
     args = parser.parse_args()
     defaults = (30, 5, 1, 10) if args.fast else (600, 120, 3, 100)
     for name, default in zip(("duration", "warmup", "repeats", "scale"), defaults):
@@ -137,8 +172,14 @@ def main(default_search_space="original"):
             setattr(args, name, default)
     if args.parallelism != 1 or args.parallel_compile or args.pipelining:
         parser.error("Only serial, non-pipelined evaluation is supported")
-    if args.test_limit is None or args.test_limit <= 0:
-        parser.error("--test-limit must be positive")
+    if args.evaluation_limit is not None:
+        if args.test_limit is not None:
+            parser.error("Use either --evaluation-limit or --test-limit")
+        args.test_limit = 0  # OpenTuner uses extra_convergence_criteria instead.
+    else:
+        args.test_limit = 12 if args.test_limit is None else args.test_limit
+        if args.test_limit <= 0:
+            parser.error("--test-limit must be positive")
     if args.validate and not args.manual_summary:
         parser.error("--validate requires --manual-summary")
     random.seed(args.search_seed)
@@ -166,13 +207,19 @@ def main(default_search_space="original"):
             args.seed_configuration = [str(seed_path), *args.seed_configuration]
         benchmark.save(benchmark.output / "arguments.json", vars(args))
         search_started = time.monotonic()
-        tuner = PostgresTuner(args, benchmark)
-        TuningRunMain(tuner, args).main()
+        tuner = PostgresTuner(args, benchmark, search_started)
+        runner = TuningRunMain(tuner, args)
+        runner.main()
         benchmark.save(benchmark.output / "search-summary.json", {
             "elapsed_seconds": time.monotonic() - search_started,
             "unique_evaluations": tuner.evaluations,
+            "adapter_requests": tuner.requests,
+            "optimizer_requests": runner.search_driver.test_count,
             "manual_seeded": manual is not None,
-            "request_budget": args.test_limit,
+            "request_budget": args.test_limit or None,
+            "evaluation_budget": args.evaluation_limit,
+            "status": ("complete" if args.evaluation_limit is None
+                       or tuner.evaluations == args.evaluation_limit else "incomplete"),
         })
         if args.validate:
             selected = json.loads((benchmark.output / "best-config.json").read_text())

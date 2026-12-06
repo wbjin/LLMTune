@@ -13,6 +13,9 @@ import statistics
 import subprocess
 import time
 
+from host_config import (CONNECTION, PG_BIN, PG_CTL, PG_DATA, PG_LOG, PG_USER,
+                         usable_cpu_count, usable_memory_bytes)
+
 SPACE = {
     "shared_buffers": ["128MB", "1GB", "2GB", "4GB", "8GB", "16GB"],
     "max_wal_size": ["1GB", "2GB", "4GB", "8GB"],
@@ -43,11 +46,17 @@ CHALLENGING_SPACE = {
 SEARCH_SPACES = {"original": SPACE, "expanded": EXPANDED_SPACE,
                  "challenging": CHALLENGING_SPACE}
 
-CONNECTION = ["-h", "/users/wbjin/pgsocket", "-p", "5432", "-U", "wbjin"]
-PG_CTL = "/usr/lib/postgresql/14/bin/pg_ctl"
-PG_DATA = Path("/users/wbjin/pgdata")
-PG_LOG = "/users/wbjin/postgres.log"
 DATABASE = "pgbench_opentuner"
+
+
+def size_bytes(value):
+    amount, unit = int(value[:-2]), value[-2:]
+    return amount * (1024**3 if unit == "GB" else 1024**2)
+
+
+def disk_reserve(path):
+    """Keep at least 10% of a filesystem, or 1 GiB, free during a run."""
+    return max(1024**3, shutil.disk_usage(path).total // 10)
 
 
 def positive(value):
@@ -68,17 +77,23 @@ class PostgresBenchmark:
         self.reuse_dataset = reuse_dataset
         self.space = {name: choices.copy()
                       for name, choices in SEARCH_SPACES[search_space].items()}
-        memory_kib = int(next(line.split()[1] for line in
-                              Path("/proc/meminfo").read_text().splitlines()
-                              if line.startswith("MemTotal:")))
-        memory_bytes = memory_kib * 1024
+        memory_bytes = usable_memory_bytes()
         self.space["shared_buffers"] = [
             value for value in self.space["shared_buffers"]
-            if int(value[:-2]) * (1024**3 if value.endswith("GB") else 1024**2)
-            <= memory_bytes * 0.4
+            if size_bytes(value) <= memory_bytes * 0.4
         ]
         if not self.space["shared_buffers"]:
             raise RuntimeError("No shared_buffers values fit within 40% of RAM")
+        if PG_DATA.exists():
+            wal_path = (PG_DATA / "pg_wal").resolve()
+            if wal_path.exists():
+                free = shutil.disk_usage(wal_path).free - disk_reserve(wal_path)
+                self.space["max_wal_size"] = [
+                    value for value in self.space["max_wal_size"]
+                    if 2 * size_bytes(value) <= free
+                ]
+                if not self.space["max_wal_size"]:
+                    raise RuntimeError("No max_wal_size values fit on the WAL filesystem")
         self.sequence = 0
         self.environment = {
             k: v for k, v in os.environ.items() if not k.startswith("PG")
@@ -114,7 +129,7 @@ class PostgresBenchmark:
 
     def sql(self, query):
         return self.command(
-            ["psql", *CONNECTION, "-X", "-At", "-v", "ON_ERROR_STOP=1",
+            [str(PG_BIN / "psql"), *CONNECTION, "-X", "-At", "-v", "ON_ERROR_STOP=1",
              "-d", "postgres", "-c", query],
             postgres=True,
         )
@@ -130,17 +145,18 @@ class PostgresBenchmark:
             [PG_CTL, "-D", str(PG_DATA), "-l", PG_LOG,
              "-m", "fast", "-w", "restart"], timeout=180,
         )
-        self.command(["pg_isready", *CONNECTION], postgres=True)
+        self.command([str(PG_BIN / "pg_isready"), *CONNECTION], postgres=True)
 
     def check_space(self):
         for path in (self.data, (self.data / "pg_wal").resolve()):
-            if shutil.disk_usage(path).free < 20 * 1024**3:
-                raise RuntimeError(f"Need at least 20 GiB free on {path}")
+            reserve = disk_reserve(path)
+            if shutil.disk_usage(path).free < reserve:
+                raise RuntimeError(f"Need at least {reserve / 1024**3:.1f} GiB free on {path}")
 
     @contextmanager
     def session(self):
         if os.geteuid() == 0:
-            raise RuntimeError("Run as wbjin, without sudo")
+            raise RuntimeError("Run as the PostgreSQL instance owner, without sudo")
         if PG_DATA.stat().st_uid != os.geteuid():
             raise RuntimeError("Run as the owner of the PostgreSQL data directory")
         with open(PG_DATA / "tuning.lock", "a") as lock:
@@ -150,7 +166,7 @@ class PostgresBenchmark:
             self.data = Path(initial["data_directory"])
             if (not initial["server_version"].startswith("14.")
                     or self.data != PG_DATA):
-                raise RuntimeError("Expected the wbjin-owned PostgreSQL 14 instance")
+                raise RuntimeError("Expected the configured PostgreSQL 14 instance")
             for name in ("fsync", "synchronous_commit", "full_page_writes",
                          "autovacuum"):
                 if initial[name] != "on":
@@ -160,6 +176,12 @@ class PostgresBenchmark:
             ) == "t":
                 raise RuntimeError("Resolve pending restarts before tuning")
             self.check_space()
+            self.save(self.output / "host-resources.json", {
+                "usable_memory_bytes": usable_memory_bytes(),
+                "usable_cpu_count": usable_cpu_count(),
+                "data_disk": shutil.disk_usage(self.data)._asdict(),
+                "wal_disk": shutil.disk_usage((self.data / "pg_wal").resolve())._asdict(),
+            })
             self.save(self.output / "initial-settings.json", initial)
             for command in (["lscpu"], ["free", "-h"],
                             ["df", "-h", str(self.data)]):
@@ -174,7 +196,7 @@ class PostgresBenchmark:
                 "originally_existed": original_stat is not None,
                 "instructions": (
                     "If terminated without cleanup, restore the original file "
-                    "(or remove it if originally absent), preserving wbjin "
+                    f"(or remove it if originally absent), preserving {PG_USER} "
                     f"ownership, then run {PG_CTL} -D {PG_DATA} "
                     f"-l {PG_LOG} -w restart."
                 ),
@@ -183,11 +205,11 @@ class PostgresBenchmark:
                 if self.sql(
                     f"SELECT 1 FROM pg_database WHERE datname = '{self.database}'"
                 ) != "1":
-                    self.command(["createdb", *CONNECTION, self.database], True)
+                    self.command([str(PG_BIN / "createdb"), *CONNECTION, self.database], True)
                 if self.reuse_dataset:
                     print("Initializing dataset once for fast search...", flush=True)
                     self.command(
-                        ["pgbench", *CONNECTION, "-i", "-s",
+                        [str(PG_BIN / "pgbench"), *CONNECTION, "-i", "-s",
                          str(self.scale), self.database],
                         True, timeout=1800,
                     )
@@ -239,13 +261,13 @@ class PostgresBenchmark:
             if any(effective[name] != value for name, value in config.items()):
                 raise RuntimeError("Effective configuration does not match candidate")
             measurements = []
-            command = ["pgbench", *CONNECTION, "-c", "16", "-j", "4",
+            command = [str(PG_BIN / "pgbench"), *CONNECTION, "-c", "16", "-j", "4",
                        "-M", "simple", "-P", "5"]
             for repetition in range(1, self.repeats + 1):
                 self.check_space()
                 if not self.reuse_dataset:
                     self.command(
-                        ["pgbench", *CONNECTION, "-i", "-s",
+                        [str(PG_BIN / "pgbench"), *CONNECTION, "-i", "-s",
                          str(self.scale), self.database],
                         True, timeout=1800,
                     )

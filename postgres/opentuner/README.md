@@ -1,5 +1,28 @@
 # OpenTuner integration for PostgreSQL
 
+## Report collection with an equal database evaluation budget
+
+From `postgres/opentuner`, run the unguided tuner on the same fast workload as
+the scale-10 baseline:
+
+```bash
+uv run tune_postgres.py --fast --search-space=challenging \
+  --evaluation-limit=50 --search-seed=1
+```
+
+`--evaluation-limit=50` stops after 50 distinct configurations have completed
+pgbench. OpenTuner may make more than 50 requests because it can repeat a
+configuration; `--test-limit=50` instead caps OpenTuner requests and can produce
+fewer than 50 database measurements. Keep the same measured-evaluation budget
+for the other tuning methods and record LLM calls and elapsed time separately.
+
+Each completed trial writes `trial-XXXX/result.json` and a row in
+`trials.jsonl` with `trial`, `request`, `median_tps`,
+`search_elapsed_seconds`, and `completed_at_utc`. `requests.jsonl` records
+repeated requests too. `search-summary.json` records optimizer requests,
+adapter requests, unique evaluations, and elapsed search time. Elapsed time
+starts when OpenTuner search begins, after the instance preflight.
+
 ## Plain OpenTuner baseline for LLM restrict
 
 Run `run_opentune_base.py` from this directory for an OpenTuner-only comparison
@@ -258,9 +281,11 @@ runs before claiming an improvement. The search holds `fsync`,
 `synchronous_commit`, `full_page_writes`, and `autovacuum` enabled. It also
 keeps client count, thread count, query mode, and dataset scale fixed. These
 choices preserve crash recovery, acknowledged-commit durability, and workload
-comparability. At startup, the tuner reads total RAM from `/proc/meminfo` and removes
-`shared_buffers` choices above 40% of that machine’s RAM. The effective
-choices are saved in `search-space.json`. Disk space is checked before each
-trial. This adapts the memory range to the host but does not normalize TPS
+comparability. At startup, the tuner detects RAM available to this process,
+including a cgroup limit, and removes `shared_buffers` choices above 40% of
+that amount. It also removes `max_wal_size` choices that exceed WAL filesystem
+headroom. The effective choices are saved in `search-space.json`, and detected
+resources in `host-resources.json`. Free disk space is checked before each
+trial. This adapts the resource range to the host but does not normalize TPS
 across machines. Compare methods on the same host with the same workload,
 budget, and independent validation.

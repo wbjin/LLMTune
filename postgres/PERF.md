@@ -1,26 +1,25 @@
-# Profile PostgreSQL on node0
+# Profile PostgreSQL on the experiment host
 
 From the LLMTune repository root, preview the paired run (no database changes):
 
     cd postgres
-    uv run --with matplotlib python scripts/run_perf.py --dry-run
+    uv run --with matplotlib python scripts/run_perf.py --config PATH/TO/best-config.json --dry-run
 
-Run it as wbjin with the user-owned PostgreSQL 14 instance already online. The
-comparison uses the recorded expanded-space winner from trial 6; pass
-`--config /path/to/best-config.json` if that result directory is not present.
+Run it as the instance owner with the user-owned PostgreSQL 14 instance already
+online. Pass an expanded-space `best-config.json` measured on this host.
 Only the five search knobs are changed. The baseline explicitly sets their
 PostgreSQL 14 defaults; all other settings are shared across the two conditions.
 
-    uv run --with matplotlib python scripts/run_perf.py
+    uv run --with matplotlib python scripts/run_perf.py --config PATH/TO/best-config.json
 
-If the attach probe reports insufficient permissions (node0 was observed at
-perf_event_paranoid=4), use an authorized perf capability or:
+If the attach probe reports insufficient permissions, use an authorized perf
+capability or:
 
     sudo -v
-    uv run --with matplotlib python scripts/run_perf.py --sudo-perf
+    uv run --with matplotlib python scripts/run_perf.py --config PATH/TO/best-config.json --sudo-perf
 
 Do not sudo the Python script. In this mode only the perf wrapper elevates;
-its timed pgbench child drops back to wbjin. The script does not change sysctls.
+its timed pgbench child drops back to the instance owner. The script does not change sysctls.
 Do not run other workloads or tuners against this instance during collection.
 Each condition restarts it and rebuilds the benchmark tables in pgbench_perf.
 The OpenTuner lock, configuration backup, recovery instructions and restore

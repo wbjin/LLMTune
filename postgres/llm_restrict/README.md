@@ -2,7 +2,7 @@
 
 This runs one Codex advice call **before** OpenTuner. Codex sees the fixed
 PostgreSQL 14 pgbench workload, the chosen discrete search space after the
-existing RAM cap, host CPU and memory, optional earlier trials, and an optional
+usable RAM cap, host CPU and memory, optional earlier trials, and an optional
 profile. It returns knobs to fix and smaller allowed-value sets. The response
 is checked against the original legal values before any database work starts.
 Knobs it leaves out retain their full set of values.
@@ -13,7 +13,7 @@ checks effective settings, rebuilds the pgbench dataset, measures TPS, and
 restores the original PostgreSQL settings when the session ends. Fixed knobs
 are included in every trial and in `best-config.json`.
 
-On node0, from `postgres/llm_restrict`, after `uv sync` in `postgres`:
+On the experiment host, from `postgres/llm_restrict`, after `uv sync` in `postgres`:
 
 ```bash
 uv run tune_postgres.py --fast --search-space=challenging --test-limit=48
@@ -24,13 +24,33 @@ The defaults match the existing tuner except that this command chooses the
 30-second measurement, and one repetition. The default test limit is 12.
 Run as the owner of the project PostgreSQL instance, without sudo. Sign in to
 the local `codex` CLI first, or pass `--codex-command`, `--codex-model`,
-`--codex-reasoning`, and `--advisor-timeout` as needed.
+`--codex-reasoning`, and `--advisor-timeout` as needed. The default advisor is
+`gpt-6-luna` at medium reasoning effort.
 
 Review the advisor's input without calling Codex or touching PostgreSQL:
 
 ```bash
 uv run tune_postgres.py --fast --context-only
 ```
+
+To inspect or run the underlying Codex request yourself, first write the
+prompt and JSON schema without calling Codex or PostgreSQL:
+
+```bash
+uv run tune_postgres.py --fast --search-space=challenging --test-limit=48 \
+  --request-only
+codex exec --skip-git-repo-check --sandbox read-only \
+  --output-schema "$PWD/schema.json" --output-last-message "$PWD/response.json" \
+  --model gpt-6-luna --config model_reasoning_effort=medium - < prompt.txt
+cat response.json
+```
+
+Run these commands from `postgres/llm_restrict`. `--request-only` writes
+`prompt.txt`, `schema.json`, and `request.json` in the current directory; it
+replaces those three files if they already exist. `restrict_prompt.txt` is the default
+prompt; `--prompt-file=PATH` lets you try another version. The response now
+includes a top-level `rationale`, so an empty restriction should have an
+explanation. The script still accepts older saved responses without that field.
 
 Generate and inspect a restriction without touching PostgreSQL:
 
@@ -49,7 +69,8 @@ call. The expected object has `fixed` and `narrowed` lists. For example:
 }
 ```
 
-The run writes `request.json`, `response.json`, `advisor.log`, and `space.json`,
+The run writes `request.json`, `prompt.txt`, `schema.json`, `response.json`,
+`advisor.log`, and `space.json`,
 alongside the normal OpenTuner result files. `space.json` records the original
 space, fixed values, reduced space, reasons, and advisor time. OpenTuner's
 `--stop-after` clock starts after the advice call; `search-summary.json` records

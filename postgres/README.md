@@ -1,10 +1,14 @@
 # Postgres Tuning
 
-## Set up PostgreSQL 14 on node0
+## Set up PostgreSQL 14 on a Linux host
 
-Run these commands in your remote shell on `node0`. The project scripts expect
-the Linux account `wbjin`, PostgreSQL 14 binaries in
-`/usr/lib/postgresql/14/bin`, and a writable `/users/wbjin` directory.
+Run these commands on the host that will run the experiments. The scripts use
+the current non-root account and default to `~/pgdata`, `~/pgsocket`,
+`~/postgres.log`, and port 5432. They find PostgreSQL 14 tools in the Ubuntu
+package path or on `PATH`. Set `PG_TUNE_USER`, `PG_TUNE_BIN`, `PG_TUNE_DATA`,
+`PG_TUNE_SOCKET`, `PG_TUNE_LOG`, or `PG_TUNE_PORT` to override these defaults.
+Export overrides in the shell before running any setup, benchmark, or tuning
+command so every component selects the same instance.
 
 On Ubuntu 24.04 (Noble), enable the [PostgreSQL Apt Repository](https://www.postgresql.org/download/linux/ubuntu/) to install version 14. On Ubuntu 22.04, skip the repository setup if the Ubuntu repositories already provide version 14.
 
@@ -22,10 +26,11 @@ The package installer may start a default cluster on port 5432. Run
 `pg_lsclusters` to check. If `14 main` is online on port 5432 and is the
 unused cluster just created by the installer, stop it with
 `sudo pg_ctlcluster 14 main stop`. If another workload uses that port, leave
-it running and choose a free port for the project before continuing.
+it running and set `PG_TUNE_PORT` to a free port before initializing the project
+instance.
 
 From the remote checkout, initialize and start the user-owned instance as
-`wbjin` without `sudo`. Startup prints `accepting connections`, the database
+its owner without `sudo`. Startup prints `accepting connections`, the database
 user, and the data directory. Rerunning the startup script restarts the instance.
 
 ```bash
@@ -33,6 +38,14 @@ cd ~/LLMTune/postgres
 bash scripts/install_postgres.sh
 bash scripts/start_postgres.sh
 ```
+
+The tuners detect usable RAM (including a cgroup limit), usable CPUs, and
+filesystem capacity. They remove `shared_buffers` choices above 40% of usable
+RAM and `max_wal_size` choices that exceed the WAL disk headroom. The resulting
+choices appear in `search-space.json`; `host-resources.json` records the
+detected resources. Pgbench still uses 16 clients and 4 worker threads for
+comparison across methods. Keep the workload and budget the same for every
+method on a given host; do not compare TPS from different hosts as a speedup.
 
 ## Benchmarking
 

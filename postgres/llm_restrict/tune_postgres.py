@@ -20,7 +20,12 @@ from opentuner.tuningrunmain import TuningRunMain
 # Reuse the benchmark and its safety/restore protocol without changing that code.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "opentuner"))
 from postgres_benchmark import PostgresBenchmark, SEARCH_SPACES, positive  # noqa: E402
+from host_config import usable_cpu_count, usable_memory_bytes  # noqa: E402
 from tune_postgres import interrupted  # noqa: E402
+
+DEFAULT_PROMPT = Path(__file__).with_name("restrict_prompt.txt")
+DEFAULT_CODEX_MODEL = "gpt-6-luna"
+DEFAULT_CODEX_REASONING = "medium"
 
 KNOB_NOTES = {
     "shared_buffers": "PostgreSQL buffer cache; larger values consume RAM.",
@@ -43,14 +48,14 @@ def context(benchmark, args):
     """The exact workload and legal space presented to the LLM."""
     return {
         "objective": "Maximize median pgbench transactions per second (TPS).",
+        "search_budget_requests": args.test_limit,
         "workload": {"postgresql_version": "14", "pgbench": "TPC-B-like read/write",
                      "query_mode": "simple", "clients": 16, "threads": 4,
                      "scale": args.scale, "duration_s": args.duration,
                      "warmup_s": args.warmup, "repetitions": args.repeats,
                      "dataset_rebuilt_each_repetition": True},
-        "host": {"machine": platform.machine(), "cpu_count": os.cpu_count(),
-                 "memory": next((line for line in Path("/proc/meminfo").read_text().splitlines()
-                                 if line.startswith("MemTotal:")), None)},
+        "host": {"machine": platform.machine(), "cpu_count": usable_cpu_count(),
+                 "usable_memory_bytes": usable_memory_bytes()},
         "knobs": [{"name": name, "values": values, "note": KNOB_NOTES[name]}
                   for name, values in benchmark.space.items()],
         "constraints": ["Only the listed values are legal; shared_buffers is already capped at 40% of RAM.",
@@ -66,6 +71,7 @@ def response_schema(space):
     names = list(space)
     return {"type": "object", "additionalProperties": False,
             "properties": {
+                "rationale": {"type": "string"},
                 "fixed": {"type": "array", "items": {"type": "object", "additionalProperties": False,
                           "properties": {"knob": {"type": "string", "enum": names},
                                          "value": {"type": "string"}, "reason": {"type": "string"}},
@@ -75,14 +81,17 @@ def response_schema(space):
                                             "values": {"type": "array", "items": {"type": "string"}},
                                             "reason": {"type": "string"}},
                              "required": ["knob", "values", "reason"]}}},
-            "required": ["fixed", "narrowed"]}
+            "required": ["rationale", "fixed", "narrowed"]}
 
 
 def validate_advice(answer, space):
     """Return fixed values and searchable subsets, or reject the whole answer."""
-    if not isinstance(answer, dict) or set(answer) != {"fixed", "narrowed"}:
+    if (not isinstance(answer, dict) or not {"fixed", "narrowed"} <= set(answer)
+            or set(answer) - {"rationale", "fixed", "narrowed"}):
         raise ValueError("Response needs fixed and narrowed lists")
-    if not all(isinstance(answer[key], list) for key in answer):
+    if "rationale" in answer and not isinstance(answer["rationale"], str):
+        raise ValueError("rationale must be text")
+    if not all(isinstance(answer[key], list) for key in ("fixed", "narrowed")):
         raise ValueError("fixed and narrowed must be lists")
     fixed, narrowed, seen = {}, {}, set()
     for item in answer["fixed"] + answer["narrowed"]:
@@ -111,15 +120,17 @@ def validate_advice(answer, space):
     return fixed, reduced
 
 
-def call_codex(ctx, space, output, args):
+def write_request(ctx, space, output, prompt_file):
     schema = response_schema(space)
-    prompt = ("Help autotune PostgreSQL 14 for the supplied pgbench workload. "
-              "Select only settings that are highly likely to perform poorly to eliminate. "
-              "Put a knob in fixed only when one value is justified; put it in narrowed "
-              "when a subset should remain searchable. Leave uncertain knobs out of both lists. "
-              "Use only supplied values. Give a short reason for every decision. "
-              "Do not run commands or change the database.\n\n" + json.dumps(ctx, indent=2))
+    prompt = prompt_file.read_text().strip() + "\n\n" + json.dumps(ctx, indent=2)
     (output / "request.json").write_text(json.dumps({"prompt": prompt, "schema": schema}, indent=2) + "\n")
+    (output / "prompt.txt").write_text(prompt + "\n")
+    (output / "schema.json").write_text(json.dumps(schema, indent=2) + "\n")
+    return prompt, schema
+
+
+def call_codex(ctx, space, output, args):
+    prompt, schema = write_request(ctx, space, output, args.prompt_file)
     with tempfile.TemporaryDirectory(prefix="pg-llm-restrict-") as workdir:
         schema_path = Path(workdir) / "schema.json"
         response_path = Path(workdir) / "response.json"
@@ -185,12 +196,16 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--history", type=Path, help="Optional JSONL of earlier trials for the advisor")
     parser.add_argument("--profile", type=Path, help="Optional text performance profile")
+    parser.add_argument("--prompt-file", type=Path, default=DEFAULT_PROMPT,
+                        help="System instructions for the one-shot Codex advisor")
     parser.add_argument("--context-only", action="store_true", help="Print LLM context; do not call LLM or PostgreSQL")
+    parser.add_argument("--request-only", action="store_true", help="Write prompt and schema; do not call Codex or PostgreSQL")
     parser.add_argument("--space-only", action="store_true", help="Write space.json; do not run PostgreSQL")
     parser.add_argument("--advice-file", type=Path, help="Use a saved response JSON instead of calling Codex")
     parser.add_argument("--codex-command", default="codex")
-    parser.add_argument("--codex-model")
-    parser.add_argument("--codex-reasoning", choices=("low", "medium", "high", "xhigh", "max"))
+    parser.add_argument("--codex-model", default=DEFAULT_CODEX_MODEL)
+    parser.add_argument("--codex-reasoning", choices=("low", "medium", "high", "xhigh", "max"),
+                        default=DEFAULT_CODEX_REASONING)
     parser.add_argument("--advisor-timeout", type=positive, default=180)
     parser.set_defaults(parallelism=1, test_limit=12)
     args = parser.parse_args()
@@ -204,14 +219,22 @@ def main():
         parser.error("--test-limit must be positive")
     random.seed(args.search_seed)
     np.random.seed(args.search_seed)
-    output = (args.output or Path(time.strftime("llm-restrict-results-%Y%m%d-%H%M%S"))).resolve()
-    if output.exists() and not args.context_only:
+    default_output = Path.cwd() if args.request_only else Path(time.strftime("llm-restrict-results-%Y%m%d-%H%M%S"))
+    output = (args.output or default_output).resolve()
+    if output.exists() and not (args.context_only or args.request_only):
         parser.error(f"Output already exists: {output}")
+    if args.request_only and output.exists() and not output.is_dir():
+        parser.error(f"Request output is not a directory: {output}")
     benchmark = PostgresBenchmark(output, args.duration, args.warmup, args.repeats,
                                   args.scale, reuse_dataset=False, search_space=args.search_space)
     ctx = context(benchmark, args)
     if args.context_only:
         print(json.dumps(ctx, indent=2))
+        return
+    if args.request_only:
+        output.mkdir(parents=True, exist_ok=True)
+        write_request(ctx, benchmark.space, output, args.prompt_file)
+        print(f"Codex request: {output}")
         return
     # benchmark.session() creates the result directory with exist_ok=False.
     # Stage the advice separately so it can be preserved when the session begins.

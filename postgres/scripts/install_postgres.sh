@@ -9,12 +9,12 @@ mkdir -p "$PG_SOCKET"
 chmod 700 "$PG_SOCKET"
 if [[ ! -e "$PG_DATA" ]]; then
   umask 077
-  "$PG_BIN/initdb" -D "$PG_DATA" -U wbjin \
+  "$PG_BIN/initdb" -D "$PG_DATA" -U "$PG_USER" \
     --auth-local=peer --auth-host=scram-sha-256
-  cat >> "$PG_DATA/postgresql.conf" <<'CONF'
+  cat >> "$PG_DATA/postgresql.conf" <<CONF
 listen_addresses = 'localhost'
-port = 5432
-unix_socket_directories = '/users/wbjin/pgsocket'
+port = $PG_PORT
+unix_socket_directories = '$PG_SOCKET'
 unix_socket_permissions = 0700
 CONF
 elif [[ ! -f "$PG_DATA/PG_VERSION" ]]; then

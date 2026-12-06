@@ -16,6 +16,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "postgres/opentuner"))
 from postgres_benchmark import PostgresBenchmark, EXPANDED_SPACE, PG_DATA, positive
+from host_config import PG_BIN, PG_USER
 from perf_intervals import EVENTS, parse_intervals, time_series
 
 IO_TRACEPOINTS = tuple("syscalls:sys_enter_" + call for call in
@@ -24,7 +25,6 @@ POSTGRES_EVENTS = ",".join((EVENTS, *IO_TRACEPOINTS))
 
 DEFAULT = dict(shared_buffers="128MB", max_wal_size="1GB", wal_compression="off",
                commit_delay="0", commit_siblings="5")
-WINNER = ROOT / "postgres/opentuner/opentuner-results-20261102-192337/best-config.json"
 PLOT = Path(__file__).with_name("plot_perf_stat.py")
 
 
@@ -57,7 +57,7 @@ def perf_argv(args, pids, output, workload):
     # The timing command is pgbench, but the counter target is the server PID list.
     # With sudo, immediately drop privileges for the client; never run the harness as root.
     prefix = ["sudo", "-n", "--"] if args.sudo_perf else []
-    client = ["/usr/sbin/runuser", "-u", "wbjin", "--"] if args.sudo_perf else []
+    client = ["/usr/sbin/runuser", "-u", PG_USER, "--"] if args.sudo_perf else []
     return [*prefix, "perf", "stat", "--no-big-num", "-x", ",", "-I", str(args.interval),
             "-e", args.events, "-p", pids, "-o", str(output), "--", *client, *workload]
 
@@ -67,8 +67,8 @@ class Profile(PostgresBenchmark):
 
     def measure(self, argv, timeout, trial, repetition):
         raw = trial / "perf_stat.csv"
-        raw.touch(mode=0o600)  # File remains owned by wbjin with --sudo-perf.
-        argv = ["/usr/lib/postgresql/14/bin/pgbench", *argv[1:]]
+        raw.touch(mode=0o600)  # File remains owned by the instance user with --sudo-perf.
+        argv = [str(PG_BIN / "pgbench"), *argv[1:]]
         cmd = perf_argv(self.args, server_pids(), raw, argv)
         output = self.command(cmd, timeout=timeout)
         (trial / "pgbench.log").write_text(output + "\n")
@@ -129,7 +129,7 @@ def report(out, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=WINNER, help="OpenTuner best-config.json")
+    parser.add_argument("--config", type=Path, required=True, help="OpenTuner best-config.json from this host")
     for name, default in (("duration", 30), ("warmup", 5), ("scale", 10), ("rounds", 2),
                           ("interval", 1000)):
         parser.add_argument("--" + name, type=positive, default=default)
@@ -155,7 +155,7 @@ def main():
                                    ["pgbench", "-c", "16", "-j", "4", "-T", str(args.duration), "pgbench_perf"])))
         return
     if os.geteuid() == 0:
-        parser.error("Run as wbjin; use --sudo-perf if needed")
+        parser.error(f"Run as {PG_USER}; use --sudo-perf if needed")
     if not shutil.which("perf"):
         parser.error("Install the Linux perf tool matching the node's kernel")
     # Fail before restarting PostgreSQL if the node denies attaching to it.

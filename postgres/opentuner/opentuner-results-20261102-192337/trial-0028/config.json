@@ -1,7 +1,0 @@
-{
-  "commit_delay": "10",
-  "max_wal_size": "4GB",
-  "wal_compression": "off",
-  "shared_buffers": "2GB",
-  "commit_siblings": "10"
-}
