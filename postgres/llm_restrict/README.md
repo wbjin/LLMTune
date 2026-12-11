@@ -1,6 +1,64 @@
 # LLM restrict for PostgreSQL
 
-This runs one Codex advice call **before** OpenTuner. Codex sees the fixed
+## Restrict partway through a fixed evaluation budget
+
+`tune_phased.py` adds the mid-run restriction schedule used by `ai_workloads`.
+The percentages refer to **distinct PostgreSQL configurations measured**, so
+20% of a 50-evaluation budget means 10 completed pgbench evaluations before
+the selected LLM is called. This keeps the database measurement budget comparable to the
+plain OpenTuner run. Multiple points make multiple LLM calls:
+
+```bash
+# One call before tuning (the 0% case):
+uv run --no-sync tune_phased.py --fast --search-space=challenging \
+  --evaluation-limit=50 --restrict-at=0
+
+# Search the full space for 10 evaluations, then call the LLM once:
+uv run --no-sync tune_phased.py --fast --search-space=challenging \
+  --evaluation-limit=50 --restrict-at=20
+
+# Call the LLM after 10 and 25 evaluations:
+uv run --no-sync tune_phased.py --fast --search-space=challenging \
+  --evaluation-limit=50 --restrict-at=20,50
+```
+
+For a Claude CLI run with the same 50-evaluation budget, add `--llm=claude`:
+
+```bash
+cd ~/LLMTune/postgres/llm_restrict
+uv run --no-sync tune_phased.py --fast --search-space=challenging \
+  --evaluation-limit=50 --restrict-at=10 --llm=claude
+```
+
+The default Claude model is `claude-opus-5-5` at high effort, matching
+`ai_workloads`. Change it with `--claude-model`, `--claude-effort`, or
+`--claude-command`. Sign in to the CLI with `claude auth login` first.
+Claude's exact request, structured response, raw CLI envelope, usage, and
+estimated cost are saved under `advice-XX/`. The default remains Codex.
+
+The run keeps one PostgreSQL lock, settings backup, and 50-evaluation budget.
+Each OpenTuner phase gets a separate search database because its parameter
+space changes after advice. Each LLM call sees the full original legal space
+and all earlier trials in this run; later calls may revise earlier restrictions.
+The next phase is seeded with the best earlier configuration that remains
+legal. No configuration is benchmarked twice merely because a phase changed.
+
+Outputs include `trials.jsonl` (trial number, phase, TPS, and cumulative tuning
+time), `requests.jsonl`, `restriction-events.jsonl` (evaluation and elapsed-time
+checkpoint), `advice-XX/` (exact request, response, and space), `phase-XX/`
+(separate OpenTuner database and summary), `best-config.json`, and
+`search-summary.json`. The latter records LLM calls and time separately from
+database evaluations. `--advice-file` can be repeated once per checkpoint to
+replay saved answers. The original `tune_postgres.py` remains the one-shot
+pre-run implementation; its `--test-limit` counts OpenTuner requests. The
+phased runner uses `--evaluation-limit` and rejects `--test-limit`.
+
+The `--fast` protocol is the same scale-10, five-second warm-up, 30-second
+measurement, 16-client, four-pgbench-thread protocol as the pure OpenTuner
+run. Each candidate is measured once during search; validate selected
+configurations independently before reporting a speedup.
+
+The one-shot `tune_postgres.py` runs one LLM advice call **before** OpenTuner. The LLM sees the fixed
 PostgreSQL 14 pgbench workload, the chosen discrete search space after the
 usable RAM cap, host CPU and memory, optional earlier trials, and an optional
 profile. It returns knobs to fix and smaller allowed-value sets. The response
@@ -23,7 +81,7 @@ The defaults match the existing tuner except that this command chooses the
 `challenging` space. `--fast` means a scale-10 dataset, 5-second warm-up,
 30-second measurement, and one repetition. The default test limit is 12.
 Run as the owner of the project PostgreSQL instance, without sudo. Sign in to
-the local `codex` CLI first, or pass `--codex-command`, `--codex-model`,
+the local `codex` CLI first for the default backend, or pass `--codex-command`, `--codex-model`,
 `--codex-reasoning`, and `--advisor-timeout` as needed. The default advisor is
 `gpt-6-luna` at medium reasoning effort.
 
@@ -51,6 +109,8 @@ replaces those three files if they already exist. `restrict_prompt.txt` is the d
 prompt; `--prompt-file=PATH` lets you try another version. The response now
 includes a top-level `rationale`, so an empty restriction should have an
 explanation. The script still accepts older saved responses without that field.
+With `--llm=claude`, `--request-only` instead writes `system-prompt.txt`,
+`context.json`, `schema.json`, and the exact CLI arguments in `request.json`.
 
 Generate and inspect a restriction without touching PostgreSQL:
 

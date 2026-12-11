@@ -1,11 +1,13 @@
-"""LLM-only PostgreSQL search: Codex chooses every configuration to benchmark."""
+"""LLM-only PostgreSQL search: the selected model chooses every configuration."""
 
 import argparse
+from datetime import datetime, timezone
 import json
 import math
 import os
 from pathlib import Path
 import platform
+import random
 import signal
 import statistics
 import subprocess
@@ -17,8 +19,15 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "opentuner"))
 from postgres_benchmark import PG_DATA, PostgresBenchmark, SEARCH_SPACES, positive  # noqa: E402
 from host_config import usable_cpu_count, usable_memory_bytes  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from llm_cli import DEFAULT_CLAUDE_EFFORT, DEFAULT_CLAUDE_MODEL, call_claude  # noqa: E402
 
 PROMPT = Path(__file__).with_name("search_prompt.txt")
+RECOVERY_PROMPT = """The previous proposal was rejected. Choose exactly one candidate_id from
+candidate_options in the context. Every listed configuration is legal and has not been measured.
+Compare the options with the measured history, then return candidate_id and a concise reason.
+The candidate_id, not a configuration described in the reason, determines the next trial.
+Do not return a full configuration or invent another candidate_id."""
 KNOB_NOTES = {
     "shared_buffers": "PostgreSQL buffer cache; uses RAM.",
     "max_wal_size": "WAL size allowed before checkpoint pressure; uses disk.",
@@ -186,12 +195,82 @@ def validate_answer(answer, space, seen):
     return config, key
 
 
-def ask_codex(ctx, schema, call_dir, args):
+def candidate_options(space, seen, trials, rejected, seed, limit=40):
+    """Offer the LLM distinct unmeasured local alternatives and exploratory options."""
+    rng = random.Random(seed)
+    names = list(space)
+    options, offered = [], set()
+
+    def add(config):
+        key = tuple(config[name] for name in names)
+        if key not in seen and key not in offered:
+            offered.add(key)
+            options.append({"candidate_id": str(len(options) + 1), "config": config.copy()})
+
+    anchors = []
+    for item in reversed(rejected):
+        config = item.get("config")
+        if isinstance(config, dict) and set(config) == set(space) and all(
+                config[name] in space[name] for name in names):
+            anchors.append(config)
+    if trials:
+        anchors.append(max(trials, key=lambda row: row["median_tps"])["config"])
+        anchors.append(trials[-1]["config"])
+    for anchor in anchors:
+        neighbors = []
+        for name in names:
+            for value in space[name]:
+                if value != anchor[name]:
+                    neighbors.append({**anchor, name: value})
+        rng.shuffle(neighbors)
+        for config in neighbors:
+            if len(options) >= limit - 8:
+                break
+            add(config)
+        if len(options) >= limit - 8:
+            break
+    # Keep room for proposals across the full legal space, not only near one trial.
+    for _ in range(1000):
+        if len(options) >= limit:
+            break
+        add({name: rng.choice(space[name]) for name in names})
+    if not options:
+        raise RuntimeError("No unmeasured configurations available for recovery")
+    return options
+
+
+def choice_schema(options):
+    return {"type": "object", "additionalProperties": False,
+            "properties": {"candidate_id": {"type": "string", "enum":
+                                          [item["candidate_id"] for item in options]},
+                           "reason": {"type": "string"}},
+            "required": ["candidate_id", "reason"]}
+
+
+def validate_choice(answer, options, space, seen):
+    if not isinstance(answer, dict) or set(answer) != {"candidate_id", "reason"}:
+        raise ValueError("Recovery answer needs candidate_id and reason")
+    if not isinstance(answer["reason"], str) or not answer["reason"].strip():
+        raise ValueError("Reason must be nonempty text")
+    by_id = {item["candidate_id"]: item["config"] for item in options}
+    if answer["candidate_id"] not in by_id:
+        raise ValueError("Unknown recovery candidate_id")
+    return validate_answer({"config": by_id[answer["candidate_id"]],
+                            "reason": answer["reason"]}, space, seen)
+
+
+def ask_llm(ctx, schema, call_dir, args, recovery=False):
     """One isolated structured-output call. Never substitutes a random config."""
     call_dir.mkdir()
-    prompt = args.prompt.read_text().strip() + "\n\n" + json.dumps(ctx, indent=2, default=str)
+    instructions = RECOVERY_PROMPT if recovery else args.prompt.read_text().strip()
+    prompt = instructions + "\n\n" + json.dumps(ctx, indent=2, default=str)
     (call_dir / "prompt.txt").write_text(prompt + "\n")
     save(call_dir / "schema.json", schema)
+    if args.llm == "claude":
+        answer, elapsed, _ = call_claude(
+            ctx, instructions, schema, call_dir, args.claude_command,
+            args.claude_model, args.claude_effort, args.advisor_timeout)
+        return answer, elapsed
     with tempfile.TemporaryDirectory(prefix="pg-llm-search-") as workdir:
         schema_path = Path(workdir) / "schema.json"
         response_path = Path(workdir) / "response.json"
@@ -233,16 +312,24 @@ def main():
                         help="Number of distinct benchmark configurations (default: 12)")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--prompt", type=Path, default=PROMPT)
+    parser.add_argument("--llm", choices=("codex", "claude"), default="codex")
     parser.add_argument("--codex-command", default="codex")
     parser.add_argument("--codex-model", default="gpt-6-luna")
     parser.add_argument("--codex-reasoning", choices=("low", "medium", "high", "xhigh", "max"),
                         default="medium")
-    parser.add_argument("--advisor-timeout", type=positive, default=180)
+    parser.add_argument("--claude-command", default="claude")
+    parser.add_argument("--claude-model", default=DEFAULT_CLAUDE_MODEL)
+    parser.add_argument("--claude-effort", choices=("low", "medium", "high", "max"),
+                        default=DEFAULT_CLAUDE_EFFORT)
+    parser.add_argument("--advisor-timeout", type=positive,
+                        help="Seconds per LLM call (default: Codex 180, Claude 600)")
     parser.add_argument("--max-proposal-attempts", type=positive, default=3,
-                        help="Maximum Codex calls to get one new valid config")
+                        help="Maximum LLM calls to get one new valid config")
     parser.add_argument("--context-only", action="store_true",
-                        help="Print the first-call context without calling Codex or PostgreSQL")
+                        help="Print the first-call context without calling the LLM or PostgreSQL")
     args = parser.parse_args()
+    if args.advisor_timeout is None:
+        args.advisor_timeout = 600 if args.llm == "claude" else 180
     defaults = (30, 5, 1, 10) if args.fast else (600, 120, 3, 100)
     for name, default in zip(("duration", "warmup", "repeats", "scale"), defaults):
         if getattr(args, name) is None:
@@ -260,6 +347,7 @@ def main():
     previous_sigterm = signal.getsignal(signal.SIGTERM)
     signal.signal(signal.SIGTERM, interrupted)
     trials, seen, call_count = [], set(), 0
+    recovery_calls, llm_seconds, claude_cost_usd = 0, 0.0, 0.0
     try:
         with benchmark.session():
             save(output / "arguments.json", {name: str(value) if isinstance(value, Path) else value
@@ -276,31 +364,55 @@ def main():
             try:
                 while len(trials) < args.test_limit:
                     rejected = []
+                    recovery = False
                     for attempt in range(1, args.max_proposal_attempts + 1):
                         call_count += 1
                         call_dir = calls_dir / f"{call_count:04d}"
                         ctx = context(benchmark, args, initial, trials, rejected, hardware)
-                        answer, llm_s = ask_codex(ctx, schema, call_dir, args)
+                        options = None
+                        if recovery:
+                            options = candidate_options(
+                                benchmark.space, seen, trials, rejected,
+                                seed=call_count * 1000003 + len(trials))
+                            ctx["candidate_options"] = options
+                            recovery_calls += 1
+                        answer, llm_s = ask_llm(
+                            ctx, choice_schema(options) if options else schema,
+                            call_dir, args, recovery=recovery)
+                        llm_seconds += llm_s
+                        usage = (json.loads((call_dir / "usage.json").read_text())
+                                 if args.llm == "claude" else None)
+                        if usage and isinstance(usage.get("cost_usd"), (int, float)):
+                            claude_cost_usd += usage["cost_usd"]
+                        if options:
+                            save(call_dir / "candidate-options.json", options)
                         error = None
                         try:
-                            config, key = validate_answer(answer, benchmark.space, seen)
+                            config, key = (validate_choice(answer, options, benchmark.space, seen)
+                                           if options else validate_answer(answer, benchmark.space, seen))
                         except ValueError as invalid:
                             error = str(invalid)
                             rejected.append({"config": answer.get("config") if isinstance(answer, dict) else None,
                                              "error": error})
                         append_jsonl(output / "llm_calls.jsonl", {
                             "call": call_count, "for_trial": len(trials) + 1, "attempt": attempt,
-                            "wall_s": round(llm_s, 2), "model": args.codex_model,
-                            "reasoning": args.codex_reasoning,
-                            "config": answer.get("config") if isinstance(answer, dict) else None,
+                            "mode": "candidate_choice" if options else "full_config",
+                            "candidate_id": answer.get("candidate_id") if options and isinstance(answer, dict) else None,
+                            "wall_s": round(llm_s, 2), "llm": args.llm,
+                            "model": args.claude_model if args.llm == "claude" else args.codex_model,
+                            "reasoning": args.claude_effort if args.llm == "claude" else args.codex_reasoning,
+                            "usage": usage,
+                            "config": config if error is None else
+                                      answer.get("config") if isinstance(answer, dict) else None,
                             "reason": answer.get("reason") if isinstance(answer, dict) else None,
                             "accepted": error is None, "error": error})
                         if error is None:
                             break
+                        recovery = True
                         print(f"[llm-search] call {call_count}: {error}; retry {attempt}/{args.max_proposal_attempts}",
                               flush=True)
                     else:
-                        raise RuntimeError(f"Codex did not provide a new legal configuration for trial "
+                        raise RuntimeError(f"{args.llm} did not provide a new legal configuration for trial "
                                            f"{len(trials) + 1}; see {output / 'llm_calls.jsonl'}")
                     trial_num = len(trials) + 1
                     seen.add(key)
@@ -310,6 +422,9 @@ def main():
                            "median_tps": result["median_tps"],
                            "median_latency_ms": statistics.median(m["latency_ms"] for m in measurement),
                            "elapsed_seconds": result["elapsed_seconds"],
+                           "trial_elapsed_seconds": result["elapsed_seconds"],
+                           "search_elapsed_seconds": time.monotonic() - started,
+                           "completed_at_utc": datetime.now(timezone.utc).isoformat(),
                            "counter_deltas": counter_deltas(measurement)}
                     trials.append(rec)
                     append_jsonl(output / "trials.jsonl", rec)
@@ -323,7 +438,10 @@ def main():
                 save(output / "search-summary.json", {
                     "status": status, "elapsed_seconds": time.monotonic() - started,
                     "llm_calls": call_count, "unique_evaluations": len(trials),
+                    "recovery_calls": recovery_calls, "advisor_seconds": llm_seconds,
+                    "llm": args.llm, "claude_cost_usd": claude_cost_usd if args.llm == "claude" else None,
                     "request_budget": args.test_limit,
+                    "evaluation_budget": args.test_limit,
                     "best_tps": max((trial["median_tps"] for trial in trials), default=None)})
     finally:
         signal.signal(signal.SIGTERM, previous_sigterm)

@@ -1,0 +1,9 @@
+You are designing a smaller OpenTuner search space for the PostgreSQL workload below. The goal is to find a good measured TPS configuration within the stated number of measured database evaluations.
+
+Use the completed trials when provided, including their measured TPS and latency. Recommend specific search-space reductions, not just values that are certain to perform badly. A knob may be fixed when its alternatives are unlikely to affect this measured workload, or narrowed when some values are less promising. In particular, compare time-based settings with the measurement duration and consider whether their triggering event is likely to occur. Preserve multiple values for knobs with plausible performance tradeoffs. Treat every reduction as a testable hypothesis, not a proven fact.
+
+Aim for a meaningful reduction in the number of configurations, preferably at least 5x, using a small number of defensible decisions. Make at least one recommendation if the workload timing or supplied measurements support one. If no reduction is defensible, return empty lists and explain why in rationale. Do not invent benchmark results, system settings, or hardware facts.
+
+Use only the supplied legal values. Put each knob in at most one list. For fixed, choose one allowed value. For narrowed, return a nonempty subset in the original order. Leave other knobs fully searchable. Give a short, concrete reason for each decision, including its uncertainty. In rationale, explain the overall strategy and what evidence is missing.
+
+Do not run commands, browse, inspect files, or change PostgreSQL. Return only the JSON object required by the schema.

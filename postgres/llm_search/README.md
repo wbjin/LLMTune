@@ -2,7 +2,7 @@
 
 This adapts the per-turn prompt, structured full-configuration answer, history,
 and call logging from `ai_workloads/run_llm_search.py` to the PostgreSQL
-benchmark. Codex chooses **every** configuration. This version does not use
+benchmark. Codex or Claude chooses **every** configuration. This version does not use
 OpenTuner's bandit or its other search techniques. The benchmark and its
 lock, safety checks, dataset rebuild, measurement, and settings restoration
 come from `../opentuner/postgres_benchmark.py`.
@@ -10,47 +10,64 @@ come from `../opentuner/postgres_benchmark.py`.
 On the experiment host, from `postgres/llm_search`, run as the PostgreSQL instance owner:
 
 ```bash
-uv run tune_postgres.py --fast --search-space=challenging --test-limit=24
+uv run --no-sync tune_postgres.py --fast --search-space=challenging --test-limit=50
 ```
+
+For Claude CLI instead, on a host where `claude auth login` has completed:
+
+```bash
+uv run --no-sync tune_postgres.py --fast --search-space=challenging \
+  --test-limit=50 --llm=claude
+```
+
+This uses `claude-opus-5-5` at high effort by default, like `ai_workloads`.
+Override it with `--claude-model`, `--claude-effort`, or `--claude-command`.
+The default backend remains Codex; both use the same benchmark and distinct
+evaluation budget. Claude's raw CLI envelope and usage are saved for every
+call, and `search-summary.json` records its estimated API cost.
 
 `--fast` uses the same scale-10, 5-second warm-up, one 30-second repetition,
 16 clients, and 4 pgbench threads as the OpenTuner comparison. The model
-defaults to `gpt-6-luna` at medium reasoning. Override with `--codex-model`,
+defaults to `gpt-6-luna` at medium reasoning when using Codex. Override with `--codex-model`,
 `--codex-reasoning`, `--codex-command`, `--advisor-timeout`, or `--prompt`.
-`--context-only` prints the first-call context without contacting Codex or
+`--context-only` prints the first-call context without contacting the LLM or
 PostgreSQL.
 
 The first call sees the complete legal space, host and workload details, and
 the instance's current searched settings. Later calls also see every completed
 trial, the best so far, measured PostgreSQL counter changes, and any rejected
-proposal for the current trial. Codex returns one full configuration and a
-reason. The script rejects missing, out-of-space, or repeated configurations
-and asks Codex again (up to `--max-proposal-attempts`, default 3). It never
-replaces an invalid answer with a random OpenTuner candidate. The
+proposal for the current trial. The LLM normally returns one full configuration
+and a reason. If that answer is invalid or repeated, the next call asks it
+to choose from logged, legal, unmeasured configurations near prior proposals
+and across the full space. The script validates the chosen ID before measuring;
+the LLM still chooses every measured configuration. At most
+`--max-proposal-attempts` calls (default 3) are made per trial. The
 `--test-limit` budget counts distinct benchmark evaluations; failed or
 repeated LLM proposals consume calls and time but no benchmark slot.
 
 Hardware details are captured once, saved in `hardware.json`, and included in
-every Codex request. They include selected `lscpu` fields (CPU model, core and
+every LLM request. They include selected `lscpu` fields (CPU model, core and
 thread topology, caches, and NUMA information), total and available memory,
 usable CPU and RAM limits, `lsblk` device size and rotational status, and the database filesystem from
 `df`. Missing utilities leave those fields empty instead of stopping a run.
 
 The run directory contains:
 
-- `llm_calls/0001/`, etc.: exact prompt, schema, command, raw response, and CLI log.
+- `llm_calls/0001/`, etc.: exact prompt, schema, command, raw response, and CLI log;
+  recovery calls also save `candidate-options.json`.
 - `llm_calls.jsonl`: all accepted and rejected proposals, reasons, and call time.
 - `trial-0001/`, etc.: the existing benchmark's configuration, effective
   settings, repetition measurements, counters, and result or failure.
-- `trials.jsonl`: compact trial history sent to later calls.
+- `trials.jsonl`: compact trial history sent to later calls, including trial
+  number, TPS, cumulative search time, and completion timestamp.
 - `best-config.json`, `search-space.json`, `arguments.json`, and
   `hardware.json` and `search-summary.json`.
 
-`search-summary.json` includes the elapsed LLM plus benchmark search time.
+`search-summary.json` includes total elapsed time, LLM time, and recovery call count.
 The PostgreSQL instance is restored by the benchmark session on exit or
 failure; recovery instructions are written in the run directory. A benchmark
 failure stops the run so database issues are not silently treated as poor
 scores. Each candidate uses one measured repetition in `--fast` mode, so
 independently repeat and alternate leading configurations before claiming a
-speedup. The existing `../plot_experiment_comparison.py` can compare this
-run's trial TPS with another experiment.
+speedup. The report figures and table are generated by
+`../analysis/final_collection/plot_results.py`.

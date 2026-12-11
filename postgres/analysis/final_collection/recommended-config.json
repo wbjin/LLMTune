@@ -1,0 +1,15 @@
+{
+  "shared_buffers": "16GB",
+  "max_wal_size": "2GB",
+  "wal_compression": "off",
+  "commit_delay": "0",
+  "commit_siblings": "5",
+  "min_wal_size": "256MB",
+  "wal_buffers": "4MB",
+  "checkpoint_timeout": "30min",
+  "checkpoint_completion_target": "0.9",
+  "bgwriter_delay": "200ms",
+  "bgwriter_lru_maxpages": "100",
+  "bgwriter_lru_multiplier": "2",
+  "wal_writer_delay": "10ms"
+}

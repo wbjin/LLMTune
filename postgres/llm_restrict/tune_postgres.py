@@ -22,6 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "opentuner"))
 from postgres_benchmark import PostgresBenchmark, SEARCH_SPACES, positive  # noqa: E402
 from host_config import usable_cpu_count, usable_memory_bytes  # noqa: E402
 from tune_postgres import interrupted  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from llm_cli import (DEFAULT_CLAUDE_EFFORT, DEFAULT_CLAUDE_MODEL,
+                     call_claude, prepare_claude_request)  # noqa: E402
 
 DEFAULT_PROMPT = Path(__file__).with_name("restrict_prompt.txt")
 DEFAULT_CODEX_MODEL = "gpt-6-luna"
@@ -155,6 +158,16 @@ def call_codex(ctx, space, output, args):
     return json.loads(raw), elapsed
 
 
+def call_advisor(ctx, space, output, args):
+    if args.llm == "claude":
+        answer, elapsed, _ = call_claude(
+            ctx, args.prompt_file.read_text().strip(), response_schema(space), output,
+            args.claude_command, args.claude_model, args.claude_effort,
+            args.advisor_timeout)
+        return answer, elapsed
+    return call_codex(ctx, space, output, args)
+
+
 class RestrictedTuner(MeasurementInterface):
     def __init__(self, args, benchmark, fixed, reduced):
         super().__init__(args=args, project_name="postgres", program_name="pgbench", program_version="14")
@@ -197,18 +210,26 @@ def main():
     parser.add_argument("--history", type=Path, help="Optional JSONL of earlier trials for the advisor")
     parser.add_argument("--profile", type=Path, help="Optional text performance profile")
     parser.add_argument("--prompt-file", type=Path, default=DEFAULT_PROMPT,
-                        help="System instructions for the one-shot Codex advisor")
+                        help="System instructions for the one-shot LLM advisor")
     parser.add_argument("--context-only", action="store_true", help="Print LLM context; do not call LLM or PostgreSQL")
-    parser.add_argument("--request-only", action="store_true", help="Write prompt and schema; do not call Codex or PostgreSQL")
+    parser.add_argument("--request-only", action="store_true", help="Write prompt and schema; do not call LLM or PostgreSQL")
     parser.add_argument("--space-only", action="store_true", help="Write space.json; do not run PostgreSQL")
-    parser.add_argument("--advice-file", type=Path, help="Use a saved response JSON instead of calling Codex")
+    parser.add_argument("--advice-file", type=Path, help="Use a saved response JSON instead of calling the LLM")
+    parser.add_argument("--llm", choices=("codex", "claude"), default="codex")
     parser.add_argument("--codex-command", default="codex")
     parser.add_argument("--codex-model", default=DEFAULT_CODEX_MODEL)
     parser.add_argument("--codex-reasoning", choices=("low", "medium", "high", "xhigh", "max"),
                         default=DEFAULT_CODEX_REASONING)
-    parser.add_argument("--advisor-timeout", type=positive, default=180)
+    parser.add_argument("--claude-command", default="claude")
+    parser.add_argument("--claude-model", default=DEFAULT_CLAUDE_MODEL)
+    parser.add_argument("--claude-effort", choices=("low", "medium", "high", "max"),
+                        default=DEFAULT_CLAUDE_EFFORT)
+    parser.add_argument("--advisor-timeout", type=positive,
+                        help="Seconds per LLM call (default: Codex 180, Claude 1800)")
     parser.set_defaults(parallelism=1, test_limit=12)
     args = parser.parse_args()
+    if args.advisor_timeout is None:
+        args.advisor_timeout = 1800 if args.llm == "claude" else 180
     defaults = (30, 5, 1, 10) if args.fast else (600, 120, 3, 100)
     for name, default in zip(("duration", "warmup", "repeats", "scale"), defaults):
         if getattr(args, name) is None:
@@ -233,8 +254,13 @@ def main():
         return
     if args.request_only:
         output.mkdir(parents=True, exist_ok=True)
-        write_request(ctx, benchmark.space, output, args.prompt_file)
-        print(f"Codex request: {output}")
+        if args.llm == "claude":
+            prepare_claude_request(ctx, args.prompt_file.read_text().strip(),
+                                   response_schema(benchmark.space), output,
+                                   args.claude_command, args.claude_model, args.claude_effort)
+        else:
+            write_request(ctx, benchmark.space, output, args.prompt_file)
+        print(f"{args.llm} request: {output}")
         return
     # benchmark.session() creates the result directory with exist_ok=False.
     # Stage the advice separately so it can be preserved when the session begins.
@@ -246,7 +272,7 @@ def main():
                 (staging / "response.json").write_text(raw)
                 answer, advisor_s = json.loads(raw), 0.0
             else:
-                answer, advisor_s = call_codex(ctx, benchmark.space, staging, args)
+                answer, advisor_s = call_advisor(ctx, benchmark.space, staging, args)
             fixed, reduced = validate_advice(answer, benchmark.space)
         except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as error:
             output.mkdir(parents=True)
@@ -276,6 +302,7 @@ def main():
             benchmark.save(output / "search-summary.json", {
                 "elapsed_seconds": time.monotonic() - started,
                 "advisor_seconds": advisor_s, "unique_evaluations": tuner.evaluations,
+                "llm": args.llm,
                 "request_budget": args.test_limit})
     print(f"Results: {output}")
 
