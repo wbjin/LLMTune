@@ -1,0 +1,96 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 07:35:55 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=15237",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Only one GPU device option ('Vulkan0') is available on this platform.\"\n    }\n  ],\n  \"narrowed_int\": [],\n  \"narrowed_enum\": []\n}",
+      "thought": null,
+      "thought_signature": "EsgVCsUVAVjVB3vg1aqqqAOVBF_SDH1faB9pKaXhcQwNEcQbze2mq5_zX4Iulxe0j7jYFQ-GcpIArp-lY4_5pKaZeW9aJteXJuKRHlxfBOh8J4c5bdubG-zgZkpXaOuaw9ZN0XTIMbS3f_AtERL3ShuFcNp7p6d_43uX_Sa5vg5PUNaPagDMUzpS4xBxa3Tr2L9gFrbCZfYupTIAHY7edpCi-UtUjmsNM81RecA97JmWB-hdFNSZrlD8SZ835gXVhilCMzligkpQmnMTq4MVz0Pk-UFWR4DuKDYyrYzdBy3rs9XmB3S50VN6DaZnEvMUCoe1p54vBPvXPyBgXZvBaMTVIVr4X1Gowwgdd3pSZenQx3EQOU8YzDK7_VcslC8Q0YkCi_fbgUtr6BDq_6yWU3fgPonZqUgXWAjIXoUViTYZLUFarmtEsM6Q9dJeSPN1IIa7A7dP7l3awKcWYHkz4ykaKvXsSGENvOLHTrYQcKJcmuc1hE3pGMrvL86jdnjd45Pq1krlEFqPcMeengC_plwjhUoC9CfTxpo2RZq2-JLTNx1e_0BGcEFShH_EspKQUL3jBEbu_FE6fHKlJI2DUT81oZQxkT_Uko3jWpphn96vHbTt_dsQ5vLdzSlwX_NDFOqpSxVvt7ulZD0rDgRvOuajUITb5JkeHeo2CAN4QIE11sKAsy2NA5m8sfvG0lEmhf7OjPX-JIP8UF0uIpFeXb6uotjvIg4f3FPLH5mU0h30A7rT1bXB3V7hGYsCOsgBGorQ5PO29w1YjH6txTld-yvfjDIYuxbCCVMwRQFElo8PFTE-gwXIo8AUSDwmymjSvW6Dsk4wFZi-ggd8ulaNdwLyXpiE5WYSFkOIN5PEZmmlCzgzYYTs_Sr6UFWeGM9K5zdux4WlXOAVY0xnKmwiFq4nYcKmo71uV2Rnx802prPeVHqzm2eI8Y2LEOF5__I-jmNZlabUZPwssDrQdGIdfyYNPhA5M8H47V6klW2HP1aaL6Sy9pm18ZgUxYXIiaT1T51J_ajjOK_lfc_bRNTSnAhBMDAZvLdqaE6ZQjvZj5d6j9HjaCO7sEZ6OptmcDSTidqOwjfGs_gsSIjC-2Y5we9eZoCVi4Z3OozPJrNEF5PU954vvKjYUTpIaxrKv2XMTUMdkosMgC6zkjVT6tEs36HADhyeJA_rT8IJCRrTamxCE4jbEcC8YY-zGTYi2HQ1wzDsGDVWSmK9TLJXnkppQaNSA-WPvlkI6Y92-4_xDCtpnC7iC2uqYCkiHCbU68S78Q0uKIlsUCknL6fcTT4J38YgerkKyOrcDw3CWJmWVNeuKezJ1YRU2LLlk0jvRqYaOiaqhIWALA65sHHTfQb4kkYdxbrQjOmJq0M0m3OnU0ZPKMaQHa6iNrSbHGt9lw5q84xd5kGqZ5KJjCxcZ-SluXAOiXDwNxVhcQeuuUiQeX6t9l847iLfa9dTkedCWh1IlfeEgnLhd2BDJ6_s8HSh3y80GpExBp5Nm2Gulcxrgf8DSqVm39bvNrOTQAzH4IsmN9BSkBI6OMTajfr62u4Y5oxFI7z8O947xsVhIsNKrCxI5IzfAgX3u1FrYusFheZVY46fsRGKHPswZiqOhqOIwFt8KlKpIxLddUkK5OqtsEvvpdlIRwLXvTim36LKXJSJvYuyq34I3RJiAdlqTqSJ3aDmABTEcetaEuNHQFSLMlinYknFNuBQe95IQnzAQTRoJ0reIE4LCoHfldd4Pwiw1GnProFiatwYIHNY9PDDRlvc3kyR4O_tqxG8jHUbSjUyt5jIoP0Bse4H_9TnIABAqxT_IjtlrYUHhgYpYm_iinN85X513K1Gb3vQ0WUe9VGIQsF12UTogrAyk91iSgBxn50WcmLNEjUSrPIOi9rw-IUGrHpqY9kjCXm6BjIUqM6p3jEBZS4nDswTpDeyynE2PwXo9sqYsnD6s3ohppnXAqYkA9Oh-MkYcc-5mGKydmPg02keDpbwe1UezpoW_6ddQOnggkOrcSImNtxIsf8Ld0Ebh7hqkI9P2qZm5hi1xxvbROVVrPie--T8vsyt7JasqfuwZqiM5o6BP4ddEBrJlcV5wRiFXerMSTp1lD7cu3zq8EDtJ2fkO6l1neHP4UU6zCTb1FGONp8HuNfVdbT4WXG52e1nDn72x03mGYDserObyobXhczcsQEhME7TMBsUK7pYb2ECXlFS0eUY7WekxzMOHGgw4ZHD3VLZB15CFdp1U0aHKErXGNObcUbm2K5cgn6mUXGXNkZo1Skw6QoJGV-4115cpOWNIQOcV8XjoPoxVIGogREy7WZY1A2h4tLnT_uZ_U1xpbphSDC_J4hjs8feKMQHL7JJ53QaaluDNCnKBoHzc_9mVDoYo1Qof3Vh-0Ad2UR1_h9zqbwSEJb2HTZ-Z3Y7wOJyfyP15BN-wMZ-QhfAjBQ9_nS2_MBMzqreSEoZdFoCZjYtlJYSeaDMYRpGBnEFp_kcbgsrY1z_cZ75-JLl0lyPKCF8RJErmwiToB0CiylDGWC4xd9y9xTY6L5S9ELonCfhmCzLM_vKd3ZhU4touUC7Llx_pBkx1RL_dFHMczaYc1g0pin4Nnfgjzj3fBNC4oPjV-aBGM1x18a0KdSc3i407ovYEldJqiLYnUpmyfT1zY2sTNj-C3WtQMjVbKifw7bwadX9IZfOnhus9JoNS2MxPtDzeb1ZVnta85LPIFdSfaHk047Pxbg065X9etxk4uYIVNKAjKSwCKZJ1dkLTQM7Mug2Bahi1QY_lQGGFAay7-M21Bl7ne0NVGaKKa98-84P2AAaKONIQK6_LObfn5WO0aP8fLJs3EgEQEnIZ36cMMeysnRtz0bEa6ZU_5rzmiFubqSEQXHAMNFi1q3cy7EEVg9PkMwnNYlJ4dw2pwrG0NIeMQX6WX9yp9D9izsb3juSz1IMq-KRKWo3gsVHoCv99Ncmfclioy2CPqZ98j2SfT59sVa2hVXYbzeDcB-ugcyLVUC0Vw_Ohk3quBz--EhmGoB1L0P019g6Jk4zwO566CeHLRoo1lzW3zv7F1Y5ZBnxtD70iW-KN3pZhq4xlInj4Llfn8A7MixRV35MXnrOBcOdTRMhwFDdRw77SNV5VV830608m4AjJtPve7OBH_mdYGF6dmHKE277gAnuquBeaxbV_1298rCNKXm8ShLZJNtewRk4V05jQIMNL3CGTtcAyCh_tcK5vpL76q7lEOBzoVJ3dfW-Y-JxjUWk7s77iKV7YQjwwna1mst38SkDWM6OtTPVdjZlxVOsXF7u6ldWTFDPuTPi8RCXBIKkJAeZ8I0nlSyXjfQ8X88YMJ0DyT6x6OOWeM4GRaOfSV_X9se7ckzw634zcP-kwrGnr5MRZbSMyaPff7nlvTPE6_pZ0xNWdv5XEIiMh1iO3G_emdNneYhnNrfNB_y7HmTQInF3txNlZo6dcMGjvJasjvNgwA4_Z-v7vS9Z_ie9zG7SU3E6CNMudIORr6VIH0Pxh4-QyVDWCHrXDoIWeb0oqUCEtolXeCdNJcm7G-fOR3LRHj9wAlRTUtQgHCYb2SRXcIcELvGWSNPCLSe4rfftQtdTHMfDJBeSpL1LFC_u9FrxSlr7KyuKgN20WIqjUK6h5bGnd-_6impbzhOt_ERRb6QA3GGERVZpkQCC4Y5dY9YJhvCbmWMuyn9h",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "SycNa6awN-7Q_uMPtbjHgAM",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 77,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 4663,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4663
+   }
+  ],
+  "thoughts_token_count": 892,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 5632,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Only one GPU device option ('Vulkan0') is available on this platform."
+   }
+  ],
+  "narrowed_int": [],
+  "narrowed_enum": []
+ }
+}

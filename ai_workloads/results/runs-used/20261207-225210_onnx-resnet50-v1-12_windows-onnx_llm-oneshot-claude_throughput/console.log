@@ -1,0 +1,9 @@
+[llm-oneshot] warm-up (discarded):    332.6 images/s | latency   3.01 ms | wall    5 s
+[llm-oneshot] baseline 1/5:    334.2 images/s | latency   2.99 ms | wall   14 s
+[llm-oneshot] baseline 2/5:    333.1 images/s | latency   3.00 ms | wall   14 s
+[llm-oneshot] baseline 3/5:    331.6 images/s | latency   3.02 ms | wall   14 s
+[llm-oneshot] baseline 4/5:    336.9 images/s | latency   2.97 ms | wall   14 s
+[llm-oneshot] baseline 5/5:    336.7 images/s | latency   2.97 ms | wall   14 s
+[llm-oneshot] baseline 334.52 tok/s; agent starts in /home/USER/llmtune-agent/20261207-225210_onnx-resnet50-v1-12_windows-onnx_llm-oneshot-claude_throughput for 30 min
+[llm-oneshot] agent finished by itself after 28.7 min (exit 0)
+[llm-oneshot] 45 benchmarks, best 453.15 tok/s (score 1.355) at 14.9 min: {'args': ['--io-binding', '1', '--dml-perf-pref', 'high_performance', '--dml-disable-metacommands', '1', '--execution-mode', 'parallel'], 'env': {}}

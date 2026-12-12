@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""bench [ort_bench.py options] : one benchmark of the fixed workload with your options. Prints the result; every
+call is logged."""
+import json, os, subprocess, sys, time
+from datetime import datetime
+PY, SCRIPT, MODEL, REPS, FIXED_ARGS, TIMEOUT = '<downloads>/python312/python.exe', '\\\\wsl.localhost\\Ubuntu-26.04\\home\\USER\\llmtune-agent\\20261207-225210_onnx-resnet50-v1-12_windows-onnx_llm-oneshot-claude_throughput\\ort_bench.py', '<downloads>\\models\\resnet50-v1-12.onnx', 5, ['--batch', '1', '--rep-s', '2.0', '--warmup-s', '2.0'], 65
+BASE, T0_FILE, LOG, BUDGET_S = 334.5197759708875, '/home/USER/llmtune-agent/20261207-225210_onnx-resnet50-v1-12_windows-onnx_llm-oneshot-claude_throughput/.t0', '/home/USER/llmtune-agent/20261207-225210_onnx-resnet50-v1-12_windows-onnx_llm-oneshot-claude_throughput/trials.jsonl', 1800.0
+FIXED = {"--model", "--reps", "--rep-s", "--warmup-s", "--batch", "--info"}
+args = sys.argv[1:]
+if bad := [a for a in args if a.split("=")[0] in FIXED]:
+    sys.exit(f"bench: {bad} are part of the fixed workload and cannot be changed")
+if any(a in ("-h", "--help") for a in args):
+    os.execv(PY, [PY, SCRIPT, "--help"])
+argv = [PY, SCRIPT, "--model", MODEL, "--reps", str(REPS), *FIXED_ARGS, *args]
+t = time.monotonic()
+m, err = {"ok": False}, None
+try:
+    p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        out, errout = p.communicate(timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        p.terminate()                     # SIGTERM first, SIGKILL only after 10 s
+        try:
+            p.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.communicate()
+        raise
+    if p.returncode != 0:
+        err = (errout.strip().splitlines() or ["failed"])[-1]
+    else:
+        r = json.loads(out.strip().splitlines()[-1])
+        m = {"ok": True, "tg_tps": r["ips_mean"], "tg_tps_sd": r["ips_sd"], "tpot_ms": r["latency_ms"],
+             "ttft_s": r["latency_ms"] / 1000}
+except subprocess.TimeoutExpired:
+    err = f"timeout ({TIMEOUT} s)"
+except (json.JSONDecodeError, KeyError, IndexError) as e:
+    err = f"could not parse ort_bench.py output: {e}"
+m["wall_s"] = round(time.monotonic() - t, 1)
+score = m["tg_tps"] / BASE if m["ok"] else 0.0
+n = sum(1 for _ in open(LOG)) if os.path.exists(LOG) else 0
+elapsed = time.time() - float(open(T0_FILE).read())
+rec = {"eval": n + 1, "requestor": "LLMAgent", "config": {"args": args, "env": {}},
+       "changed_vs_default": {"args": " ".join(args)} if args else {}, "measurement": m,
+       "score": score, "error": err, "elapsed_s": round(elapsed, 2),
+       "finished_at": datetime.now().isoformat(timespec="seconds")}
+with open(LOG, "a") as f:
+    f.write(json.dumps(rec) + "\n")
+if m["ok"]:
+    print(f"throughput {m['tg_tps']:.1f} images/s (sd {m['tg_tps_sd']:.1f}), score {score:.3f} x baseline; "
+          f"latency {m['tpot_ms']:.2f} ms per image; {m['wall_s']} s")
+else:
+    print(f"FAILED: {err} ({m['wall_s']} s)")
+print(f"time left: {max(0, BUDGET_S - elapsed) / 60:.1f} min")

@@ -1,0 +1,13 @@
+{
+  "args": [
+    "--io-binding",
+    "1",
+    "--dml-perf-pref",
+    "high_performance",
+    "--dml-disable-metacommands",
+    "1",
+    "--execution-mode",
+    "parallel"
+  ],
+  "env": {}
+}

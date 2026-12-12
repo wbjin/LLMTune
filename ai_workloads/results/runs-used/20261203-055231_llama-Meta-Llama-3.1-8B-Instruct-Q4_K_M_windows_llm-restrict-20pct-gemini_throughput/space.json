@@ -1,0 +1,65 @@
+{
+  "fixed": {
+    "device": "Vulkan0",
+    "no_kv_offload": false
+  },
+  "ranges": {
+    "n_gpu_layers": {
+      "min": 32,
+      "max": 99
+    },
+    "threads": {
+      "min": 4,
+      "max": 32
+    }
+  },
+  "source": {
+    "llm": "gemini",
+    "requested_model": "gemini-3.6-flash",
+    "model": "gemini-3.6-flash",
+    "api_s": null,
+    "input_tokens": 13690,
+    "output_tokens": 1529,
+    "thinking_tokens": 1270,
+    "cost_usd": 0.0,
+    "wall_s": 20.9,
+    "llm_retry_wait_s": 911.6,
+    "call": 1,
+    "at_frac": 0.2,
+    "warmup_frac": 0.2,
+    "warmup_evals": 17,
+    "warmup_s": 398.68,
+    "restrict_at_evals": [
+      17
+    ]
+  },
+  "seeds": [
+    {
+      "threads": 15,
+      "cpu_mask": "0x0",
+      "cpu_strict": true,
+      "poll": 50,
+      "prio": "0",
+      "batch": 4096,
+      "ubatch": 256,
+      "n_gpu_layers": 90,
+      "device": "Vulkan0",
+      "flash_attn": "auto",
+      "no_kv_offload": false,
+      "no_op_offload": false,
+      "no_host": true,
+      "repack": true,
+      "load_mode": "auto",
+      "cpu_tiled_mm": false,
+      "cpu_disable_fusion": false,
+      "vk_prefer_host_memory": false,
+      "vk_disable_host_visible_vidmem": false,
+      "vk_disable_f16": false,
+      "vk_disable_fusion": false,
+      "vk_disable_graph_optimize": false,
+      "vk_disable_async": false,
+      "vk_disable_mmvq": false,
+      "vk_force_mmvq": false
+    }
+  ]
+}

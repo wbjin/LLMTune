@@ -1,0 +1,119 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 07:33:34 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=7979",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Vulkan0 is the only available hardware execution target on this system.\"\n    },\n    {\n      \"knob\": \"no_kv_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Storing the KV cache on host memory severely impacts throughput due to PCIe transfer overhead on discrete GPUs.\"\n    },\n    {\n      \"knob\": \"vk_prefer_host_memory\",\n      \"value\": \"false\",\n      \"reason\": \"Preferring host memory degrades performance on discrete GPUs with dedicated VRAM like the RX 6750 XT.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"min\": 24,\n      \"max\": 99,\n      \"reason\": \"The 0.8B model fits completely in GPU VRAM; restricting to full or near-full offload prevents slow CPU layer fallback.\"\n    },\n    {\n      \"knob\": \"threads\",\n      \"min\": 2,\n      \"max\": 16,\n      \"reason\": \"Limits CPU worker threads to physical core counts to avoid context switching and SMT contention during Vulkan dispatch.\"\n    }\n  ],\n  \"narrowed_enum\": []\n}",
+      "thought": null,
+      "thought_signature": "EsolCsclAVjVB3uFOr2kC2iamQHmb6UNEvWV2Z9UOmdaA90gw1Sz85sAI1Qj7itsZHSwrlsYJz_Pe8CGoE1UaV5Fcje72ePwFykItsLxQT5zXxKDQNobqaNO731TahSMUiF-UBvIkgPtVboYCuLVcV3NnTd4MZLLYFkHLMzciR35Zm3PrEYUfKs0gdCkBRoKmQtRWLu24G4d9kkh0emGetNwYAuaUA0dQTZ_iZbHCFKQO61QJydJKznk8YYwwbatTFsNASjuqr6lP_pCX0zG8nhQJbvz8MbhH4FuItBY35X9zajHjWJ7RJIHoHRkpc1Sa1bX_x9qKQxAZIKW7DF6C51vKt5dr-PQ1dru-Y8J3JX2SvF_wrq2i6tNAFOGot-XV2YPtUjXKvcyc3yKWZqXYpY9sEzua_9YoYI_vNG7uCpeQad8uJpeIZaOvsuviADjGapISe1g6zFMbpYkReEZDll0JY7R9_-Mlb-7VSeszGaSC4YoE16cVtgf6ULFziH_pNsYA9oTtcdhgQlhNG5yHZDzIgFBIsaKTDsT6eUljXQLQDMSD1rg-0F-u8-7HZxkLU0OeXfWTgVcowOSPScyl2nCVInXZo-QRlVvEiwofsDxN2vxsphYSkNrx2slIBw3jsV6o1lMoSavl8qOMVXjWyCDa1i4JadhYb7GRUyNDSTcY93aJBDVYu1LvTeJdsdZNNkuT2mIvBP-Ibi0QHEr1MNdENuraGZ1GR93IMQs99KHA2hWBcURIPNtb5KOei5ACdq2_wU73IIC33-aaqV3je1e_ZqgGHI0wamJcrk-qYtPWAWf-HFvNfgp21gzG_gA_0rTrvSQbCSk_bhs8TBe4SpQcjoviAA4cy-yxTOcRFZqsF2Zzd10rPb4Sxr1hxVEfQAb3eTFlPjTcZe4bHYUUqpWYI8zpBYwSiawfVPYMHeNgr5w3F-uvmp1Gl3jMkWyMQt5i2w-5vje6ufVVdd-epEAAepYPLLZBZG-PsiPXxNYxGqnR-cl5b8ww8Qk7_60dl2uwUE4nkkUQ-1OCyZzjjLUs68Q7BuzHnty7IbN0rWz_NDx1nHbnzdxQ_yhYnYZMxGqvja0l-1NFQA0U00njzWYxwXHgZ-GqZca4mTG6z5ULUU4-gj6kmAM5yRMTJL7N9WuzqhcPRPbGJlx2akA-RqqNBoVGg5LjFT-FSkEhSE4j9SpzNBMHg-lDFoBrxIhaF1H1xUF2t-qb1_uFk3FFqMcuNz_sw3fA1oP1yvluwy1bpD5nDoiSNEmvPK5VfVyz951-2pNV_EG6v3DyDpZ1SrYsTgp9jL14XeIGHhHis9k-NQclWJ4WMw6Bm9DU7jN9azzgEYv5TXPvvBek2bw17oW8sEnMRlpPVjfiqeIsr6Wq6aCX1n3Wo6PBqjqfKMynbGIaEWG-_0dIqJcM9KVgMzfzLKoIZOtDLoXeJt3m9QrYhRINZrbQKoDjvFRXOUf-Q2YepUgaOZz0KNX6WNkcCcBob1bz_YkwslvzmBp8G1ZD66sswEuJrVrKVu7Kb7djzT_J8kEVLHHPBI4PYeELg51JB-kPI0lQU1rIIs9Qun9sNn2S9iZpsBYanbuwha9mCmWpQA_jv340_YQJ4s0Zkk9xwXqHt0LeVQHqgBbIur1rADS0ALX0SF82Evd7KDZFCpRA0gG3nbim4PNqn_hi0egUO-WmaitQzf7W1gayR5sy8Uh2XIzE0NdluBFnE3LDBJ3qzWn7_PrKETNRPqXwF8skVhPs5d8MPc68ZlmcbdBIJVnkilnfsG6GOBDEhozccJJmXH5ZlinynYxDSTpgaRI4jDxlNnekelgGDHP3iBPErTEHAd-O9ftdrw_xTbuG2ZD3WywnXS4Dzn2lzn6_chOMTJmHu3Ffu5Bii1pW5dYl2ep6UkEQhrAQXoBd83j_oFMx36odKRFfp3Y_AsQxmxHrz3rRe5bsZPyPIK7ledabs4oW8Iw_kyHtzidOrSkA-qBpz-mvx6s-Q52xcRf4VRNnzoXYKCuDQNFTJJHZL7NLMEYF9BOJB2ZSj1TIrBhLC6UVWXH_yKbH-A1qTNXXCWN76hT6YhsT-5Nz5g6ZAVvSD7wGloHJ7A6mzhACmGC0uWatK0X09UUyPr43dsDzouB0xS7pWfqB8Eys3VT8hGCOIGVVmCBpBdZB3ZVQIZaFpO5wDeNvRxykDlKPbOw5pwnbh9jrPPBHXRPtYLFJHnQJCkR3W4vjVxwT4AcfBdJX5Gdu6gTGR1Crp9Es0NFdGhLVbtqCLj3HO3uLwHVblWNy8fXsQhc9KzAN-1mP6krQ7W8LqP_P1aiXZJmb4ZrIBdT_eZKqhUb6V0xS4kPnZXz3wgzmPu6wHae-UVOPtZfFvz4qXiplLQUUQ3oMXKhmP3Wu0neQgxkvCuRz0-4tukwpV2PqOCgl060r2VPKR3Tpq7Hcbvwos92pwx5hdQQqRjzX1yMFNWFpr74JAMUL2sy0LoAx6SzcJLlh8fhsMY_J-D1Nr4KspsrDgxAjhYZOLiBF-kQZCJ9xLYk93c45VDDTff940LN36dQeMkRNhAk7QJ1A0Ev2kmGFBQ67L1Mbi_pXuc2cVu52VTedysVKw87pxtUS79Yx3DSWCAd_f1ryYCPDm2v2z3D2ml09Wv0dLT7UY6lMtZZ5pkvnZe7yc62CSaQuTIYrO7UDbv8ITGQqSqt2uJBvCKKDBO9GDd2qIW0Q4r9mxioUFVFn_jub7NMXcxIIlpub39OOfwnCf_NmAmjmnxhibFX-p6RNGXXF7jJ-zqcXPibR4cR6WhfQlnB5ONSGVGPYF4cTtkSWs6uVSBFIK_v8jBLTpbLUHWURbZYgYD9rcbxn123SyOEVQHiNu_GFMh4jfYYhUz6XkUGcq7h9RUYM3OHZyWRDRamXdsGRz20yDwud8zDkjowgUhv7z9LA37pDL582hT4A2ZpWJ6aDGf9dGtXw8s5lk8vllIXxal8GtHCrE6hx7GEFSrxc8vzpvzHUrJJNabwFLb4tjEGMtUpzAyudnztp55NspvXWsxeF9Jv4kBUmRUlXBtAraXfnseR7SH-HZ7eEkACSJMDYr8055safxMBSC4paLKwmRqAMQT38hdoHapExBjZeaa3_Gub76cCksv2FuQA-BnNSe65yH2XI7UzhPbikKM5GpxuiLnbKt1K-YwywliIr50WdIIuc3Ywa0NUu4jDpvjvezirO73VeGvoj3sR4FY8lNKS2o8OrfQWJHPUp2XyEOuAXR4bddpGP-2qXcXvLIE7yxwo89neVl5ZIObwn0TohA_vfDLOJa73bJ_3xqu52BlSR28NcErJs2U50sh9YonwXU8WX4FlKNCrR8Up_z7l6BdyGedvi55eNGq0bouwTZfr7XsApntkBI42mkQzK4g1LCoqRhXDB0EoMGVaJTovaKLrDTFuKlH-4QCg6XyUUH9zG9hahE27uD5bR0-1AwbchkmL_aPHPrJqjlHM2g7uiCF0xMY3wSZ8biwDM9nytFml6XpyVUpADne21e6Puwds301bWjdJ0Vnofz5JbwBgm9yRuknsVvnKkSB7KOBDxB4GP1ybWqxorJsIhlLNAadCxnrqB0BDo9d9wJaRZGnGT9WCMHoM6_CUQmCpnzRLcBh1L6wjHdAMTLzJXUC6JzQ8b3jXBR63RhJ-lmBbzWWu0WG0WcFrijWNjSp2X_7NudP_z1YI1GMccYVxDqfR4WvacMPYBthfYDjDAuDWrnlgSNFC_IyRfQJr67M_A5dmhf3i4zlz8lbpAtK5j6Q8K-Rhg13QSk4W9RD1zJFBIe_zNfy7sWQ85CNy25U9A4hL3ZvCIL4jE57XWGvmJagBKeHzYe-St94Az3YiqwjIHEAaLjzwbO2x1pGWs8-J8KtmvuXUOB3fvjAoO27ZEYBPxEKTaXOro7woQaSeytdAgW7ZQUTDTKDAuktlXv2R3Ii_hta2kNk20aTan8xbzBmv-rYll58eSU1bVpgWCBXOExRNiBprHHOSfzQ0hnOIAFuESTX0qRsfb7xW0Zy6U3mkovS077ZBAr3Uxd0x7qAPh8ZOsuMQob4jwed1a9CZpU4kRxbDShJL7GNAWRKXX04Z6PCMdDFauXmukYWhlpgeUDxM_PS0hayxF6mU4NSfr-3DBuRxSpnFSd8ImRur6VFwOaH2Bk7E8wLfLlZS_wYFiItQ-TvMJpTdWvQmr4FCNBo3tF2QWREFJGPc9PMvT7bemxIPNu6kJxrrCmb5sGf6TFuSRDe4qByoJJ2yw2tpdGJBoD0qNRXqMAQ__3k2tZEH7OSpB3K246yA_hr1cAgB9tmixvXtT5dI3HddxiglLBWyve7TRwA5qjdW2Hd-MVa3q-ZSdmnOXqwMwp16kBmOfnu9kT-EvLq8f3LFd57CHSm5Z6Cbx9r6Gvj4lUc2un2nE6_KlyFlCkenrjlJhP-pCwBgneLMNRamBMO5_hPsD8v9mmqjYq1clKFJmqPUjS75uPCVT0DgmDXyLeFhLk1iwTaxvQ09JZgl_ODUopygKQphzo9b8akLksTwZ4384dDXTlwT3nlr9jWP9tNgoClFJBAPg2HQgQQwgJT8uC-xtUf80tBJKilYbz1A5lXQZ3GVOPj3FqsvDxblQ5fq3ln0EX6mD2e-0EcOVFveL_FXy44HOm272xw4o6R3HA04AJgTz83uvuix1dDzA41Y9r0_x9AmZdqeBuXQ-mLmBiJYV_JND4cfLn9VqoxnXa6T0Rjz0kcscTAnMWij_0zGldsz_-eBuW1QEnqQO4EW_O541B0Zq_hNs4Vb7FXj8uXVTzLqo-sWqietYItGL4l0FdRu5PaMBGnbdfJ54_tLME9xfQ7DfboNUHRanComUzL2fcMGBUCGChnhfsc3AeMznHL3v-_MTekw8-A-geJNyfAiHFhrFnv8jVWpY7Fj5UbqllksEsCmorMkaOEt7JaoIzpRf38y0A_zSQhQeSZNS5wd0oQbs0UtiaxnSGdLKLJNaeyy77eqmT0Ezymiab8FVOXxqXX2PRfH0Kr2pi025d0exrNnk8poSEEGHsiJ_b3ikzK21daMoyGDU6QTUDsL0z5xTxayTXejUkGCZ3GHbtD4dX2LHvqo_1fxIHKOU8nDsKMqwhEsvQnikhJvp1qo8UcDJ4GO86oHhAiEOm3x4634XoBqgGy8ktDZWKNP3HuIk5Dm3n-H68LKEU0DZzClZFdek7bcThRWYIzjdQtU3dsbXfbhtTzfWW1k3Hy31nPQkC28NJAwgSBchW-YuVCdX57tU3E0juS5xYUNagP58zXuPtxLxZzNQY1O1MrfrgQzWOte0ABCxdTSF3Xhg-77-wgGTwRwmFMw8aCDg5OwdPK53DGkgS8YLzOfdFBaeNOEnUPOXoySGrO0UgAylKq7Roya-rY778lXztrE1CUuXYPbA27VtQZ1H7mXykBob85xyWG5hmRkzZnFpuhxDb6stey4uD0d2FCiJSxPyhJUOg_nFy079uCq8iqpZFdgDcDCwIJ2ZUuCPZIv_3TxqK_L3GSM-Svk8R9XiOCreKxMhWdOJSna3EvrfKxt9m6S71BjnBSrMv-IPxYHaRXmbPGwJTIq54fdIhJ9bKrcFgg2TVqEpJyFzAhWEVZpR4-0DUxJr9qd8PRcQdmeoTbYKtYgz4WWAHw1q-WxNGWMDbVjVLMCBBpB5GyqtLLFjlKCk6jpMHNLzHKaaXgiUpJ77Da4ALpLTqE2TDsZSImWV3ZnxqURFirIxv9VGzTdQ4oOvTJGl9wOEfo5DFf1KD9TxX9p2tikMGz6aYJCcGIPGhHjQim1CRKuA8w7ge3fhhQjSquAq3SzxVG16caq9N2Nvu8YzlYWF3lHfjhPbtzSDQA6ODH-hmeySPA_7fJwWDKzCi0m5LuBG90ikG-F5pDLMqdtMKxPKH2pZaLUDL3s0vHmvef38jCxm5NGneLomZbfCgFomFfq3GXA6aUIoCiLRgjw5Eni3dhVD1tBK2E27zzs3fOL4-JW0cZpMn3n55TR001cpL0Z5z-t7wVlJBUwhjb9pqaHMK9SJT3qEm-q7Ustoo24H-cw74wqiUWDk3Hxx6QYOjoTXUeD791sqGDvnifBgHTwYZuh4lYJuSqyAcUdpq7GRqg0EKozxx_CHl8gZPpk6_OH7zPUCEFPSoYYwcu17XOWsZ1k6PHcntmlFjihM5cdB6OwvayHWjKGEa1waTh3_4P4X_Czu0JjgZ_2uMM9ZUA312ZhIanOV4mKqEJeGVLp6lJHkja572R5ZaSdLBqE5Q_lpsGkLnoB_fFYqT_hnoZGV0xdC1iK2tR3IWm1hP4NCrRU-BvWRLD5b4jspgexWsnsCCT6RhYLxiDC_-bbx4Rc8QLsJCijSDvtw9LYVU999iK8KLCdG8UekaUnIKwium7jm8NNh-PVCUaVJAuwLQ==",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "xiYNa8OgE9eojrEPtr7-yAI",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 321,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 4802,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4802
+   }
+  ],
+  "thoughts_token_count": 1462,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 6585,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only available hardware execution target on this system."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Storing the KV cache on host memory severely impacts throughput due to PCIe transfer overhead on discrete GPUs."
+   },
+   {
+    "knob": "vk_prefer_host_memory",
+    "value": "false",
+    "reason": "Preferring host memory degrades performance on discrete GPUs with dedicated VRAM like the RX 6750 XT."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 24,
+    "max": 99,
+    "reason": "The 0.8B model fits completely in GPU VRAM; restricting to full or near-full offload prevents slow CPU layer fallback."
+   },
+   {
+    "knob": "threads",
+    "min": 2,
+    "max": 16,
+    "reason": "Limits CPU worker threads to physical core counts to avoid context switching and SMT contention during Vulkan dispatch."
+   }
+  ],
+  "narrowed_enum": []
+ }
+}

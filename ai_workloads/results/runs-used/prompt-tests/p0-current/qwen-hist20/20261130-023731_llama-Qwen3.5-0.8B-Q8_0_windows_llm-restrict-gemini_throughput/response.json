@@ -1,0 +1,125 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 07:37:57 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=23785",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Vulkan0 is the only GPU device available on this host.\"\n    },\n    {\n      \"knob\": \"no_kv_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Keeping KV cache on CPU host causes severe throughput regressions when offloading execution to Vulkan GPU.\"\n    },\n    {\n      \"knob\": \"no_op_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling offload of host-resident tensor operations to GPU degrades overall execution speed.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"min\": 24,\n      \"max\": 99,\n      \"reason\": \"Qwen3.5-0.8B has fewer than 30 layers; setting n_gpu_layers >= 24 guarantees full GPU offload, avoiding slow CPU layer fallbacks.\"\n    },\n    {\n      \"knob\": \"batch\",\n      \"min\": 512,\n      \"max\": 4096,\n      \"reason\": \"Very small logical batch sizes cause constraint violations with micro-batching and underutilize GPU throughput.\"\n    },\n    {\n      \"knob\": \"ubatch\",\n      \"min\": 256,\n      \"max\": 2048,\n      \"reason\": \"Physical batch sizes of 512-1024 show best prompt processing and token generation performance on this GPU workload.\"\n    }\n  ],\n  \"narrowed_enum\": []\n}",
+      "thought": null,
+      "thought_signature": "EpwiCpkiAVjVB3vI3zVunj-GLbdrGQx_oV5_QjCgg5YlYwKQm49h-yGO2zhmt_0fQhSWUqKFdOpZiiTmIoKgM4Txt951DUgOaT4fNacnXzVMchULB6FoAVRQd3GOhOO_0w059Cy9ewLQBSjaAvGEc86h59eIdjSekOZsKyGZ2laB7GntUvBgGuIPdJwCluYf3gG3hWmyqqeRxPgTkBvK0zFfwJjXhH3WMoOGfC1h507DjfSKVfjRvgHZmfr7PIoyZDJQE92umvT0PjqeCDfPyAuZQvTn3FXh68W273CivxhMf1oS7XyiIwpW4K-nvnO0FWrH7_GeU4ANxJ1b56joxUjfHN2ELVBA4P4jtOuB-yjdoSZFUTOpYP47XDoPN95zMkGUXoJ4nYz6L-Xf012-5ZkQl8Hoqa8mlolvlGdetKwMm72uZtWhWvpoKMY9v08mNtidh55ONZlyWxwd0SY2vQaVF3040LqNzCGL-3ihFmU-SlixkzDHCepbuF2XYFSYLpMGEg6Boiyz2tJk09A0W1QaBMT19CbVL_oAJqqtal5vc6fO5AGIMDbBWd8UsxMooaCTeRR0Is8jf7GDfhSkwKjuAGQgyQsvOxyK57SwkJcnGZUFv3VWcwDM0GTUkFlAaWk638XzJeGRBMCFrHvdbYX3bT5q-Wlwy8Ttf0gb8YH2ogGF-5o6S-qyQJ1YXfX03N9YmYin6aKOQy51RtilPCg-yhWV5JwBz8CDYRq8jWXLlzJg2MPngEcM6lM0rHLvza41fv2vc7DqG-j5mVddcUiD9oUCKvAjGG6BiIvWnoyN9vS6FlwKD0ggA7DGoU4ya41Lw6jb-2Cr4CKHW2UoLBA6yuSELGKgpyNl3SHcKYex8a3-qJOlyrTc5JI8pP-yRL_Ru59Hjkmx1hzvw9yMVSzkNanHuEcjRWr7c1BmlAA2XX5FURZA0p0wRI9JAD2xPKnlz-lgxZpZ0nBNyX-kxzfQ_5JSClft0DS44y32ObDm4Ij9J5vAUxSTSNlXJXOjiE76zpLu_l4xdEzLa0QpmExjTSOYz03Z5MlPC94Q63iH_LOuFgoGaHDYPR4bVAEnf1HlXLVpVX_5hfK1YaHDxk_5of9x-IDGFKHEP-bOo637DGPFVdmhLNXMcBw2lcLlC0SgSQU6qe4V3SC7RZxuZdiKCxLDcnBsYMsLNTJI_NDi5GsNPiH--a7HCDDy5A1V1anCwL4hmfFqEj2vYCJeclPW0V4MG2SMit2otlKXVN91hZR4yBnpdyow5nPtU6N2xbCd9LszvK6pbVUACZ8_pU9BhFxSm_v_VZ8uTvOz9f4pP2lFfUJ4qoNhfBBM3az4V6t7TsitZqCVKBINPMii-lChJK8LkJdeQSsZUyj0ZPezlEkt13C2Nkx6d4PwgOSBeTEV1JcijQZqQQQodKDt182kkwnEKtZYTWmFJrT5xZZDxly0RJ2eTlJwfPqHjIkEh4iseWJOuuujkNARnujkufNpoM17uXTqDrEC3FefIVug9qAXOVU9PDGxojpcKt7ySwSo8tIrNVDZSFAH0Km6hr_8VPyB2xZTrsbtcXaOTfWLyk-4Q_b30WsLhsU8tiS-GC-wOI9TZHZUDTNpx1HQSDsNtj02bcAPSbxZqVJV5rdhbvOnSdJWhcjUFG9iXCJDwQ-4lQ_CaL4GbR0Gk163EszQBmEH9Row6_DqiXzoYma-l6NFg1v0V4oOqTTgUyMlj7zCIVpRbHn_qF_ItsZ7sM_FxCGpfaeRtg5Gi48sXy8qZ-L4ibw8b9a8VT7FlPfTn5Ahd4zJXRzdRC_DSTeWJNqdvLh8SSTxQZ-7xKQ8KqkEPH3I0mJ7FghsWoJmoMDf-e2AsRPqafFo7pnnz_wr4gUcj-JIZodb2LMDDZwSaFowm5MHQyf7Qx0z-DLUqoLsM2os6iKsZT1n8mIMuVK7nOxS5D9Hvzo9C2FxCG5gzl_6qIfyYieeAwIx2SV9pHd0qNT7IfueZ1uJg-SRAzSY_S0uf1R5d4tZpbBXbqKF6fkw_itOvuiDq-a4k6_SriVQxKAjLAfDT_oKZ6CcKACUwmgEX2V880O9WaxBZQhsn18y3TLRgeRXZV4iqJfX2sRaa13m8tJLkJsXxM3QYX8b1yghbmfl-oDonGBihrGWluPJbTJXoq0sZA-RQxvtnHdlqDgSM3SAqfW_ZTpMnKtq0zJCeLA0E_67hLXT6JgxE4ILQH7yGNNAEZro96LgD3r0sQHDOFq9ss36NVwHhJLPOz6gKf5ugwg8Q1rJUBhYTwbPtqXmiKq-W43xTLukvMel0Eu-nvZcWA7i5rHtlqSRtvIVITvZQvPeQqdEIapJdcjUBdUK96MCcm54Y9lSccaBF5KbVTVaIjAybpx9cVzGJ6vOpsQQlnc02pB45b74A4wzh_egkWUAIsi2F4PnHGAkf3eTzatr_VtoaeI8gX7YEyWMsfNOOkImYFRY44CdUtqUAaUszrVxY50dpJBIJdTRdowjImMB4PThWQjKWHg_BKrMAbzumLbNP-3r12FzBplTP8MTNEJJfOFNHBLOJBNNXWn4OXotClduuN1eL1Igkl6vDuY_VPw4gU7swYS4nQx4lGhu-j-SPQJV66ex3hcH1TiYnFoG6zA9-l0MNy-Hkwp6a-ZC9cBDw8YsM5a2ec1e35nOxGiy6PuJ2AQN0sYDXgksKZLYjIbt_AmdFC3VP0qiTOwtYsLik2LSoavEiLUNEyXPTr50j41oaOUpYZ0hquMfPEiQkju16fiyvTJ4-brZngs_aGROLy9tR3M6n9K9Ze_Y3fzLFeRDwzWQ2g_Sw64IuN_BKreg-E2zgkMehUrnYoDyQvOKE_iFqLN0PiNTEhnY1Glw-KGwGblqN5Qq7Y4tIEVH24-nnD02G0E7tvHE0MWGz-Wd07wXMeGgVdGR6Fql_tBAotiMaD3KxtVLZrrXeqUcLXbTnAGLO4UuFTeaUDTNPrCmhBYp_zAyaxG9hFLazudDisWEQuK7xw0n1e3IniLc4co2LqDkh-_mMs6cRbSXjST9zM0_RSxGJlfMl6b9kw4RY_pOPY9tBnztG-KpkWMnVOlayEsEQwRr1B1uSGXN5xX6Dpsauk-gOogY0ddSMV_BPhH0bzDPqgD7IO-qvbWpnRpWr5FpwA67HbS9M85LO82PDmczQk-uT7g-cPbCArhJouejFd78azyYQ5OmoHUUoEIDGq05msYiJZPHowBEW4wBStXH9ccb9XgApIzKFG5MO1OXesD4IawdWBfhaUR7F4WWBFCdvWaQHjTZSIVJMKhVhtpXv1nU9fuiX0FZjpJDwt2TKVXvCXcXO9AVqed2h4oJF8os-E9gCddDE2f6-L1lgNlN_65rbt5KrmMnGUc0DvxSap6VIMkssu6LXUenJ3S3whQ32HRjBaVC-NoyaFMphDBZJmnVReKVIiOGzXX6OT--sRKwaFXa_OgsyKXwbd4PV9EgGwZej0uS6lwbgxeN1vIALJKZgVj7q093ru3EK8x7k5OFeaotPjfnpnjCFvCZllHBy4PMFHeOqSaThMg7OK6vGIbtwtJjdtBsmTNIy06G4IXjdXc41LEJH6U6wEk8T2F8OuKUOAsyMZmh6vQSgt-k-Q2hPqfAnkqxfk_w9FuYQsMYs4pnGmTLK3o2LwZ2jSI80qW5q1ti2L4BTVorKJPEgNWEd_9wji4_tsiAj__XsYMmXs8S6Evf1WzTiqXNObiV73123e074EpJjjDqyvE6eN-xxYKrAy-6eTW81EYVjdgME6HtwXLJ5nwmO4T09tal8rLli3u1KyItnY5ItMYLYAKUCAZYM3L2m1lywwziESaio0u_YztX-G356g33Cw-ifNZkr6OICl7zBqCxwAj3skCZjUEoMmZ8hMfGZ4A-pJnqEeNe_aIX7PWsct-0NjYGpM9P3S37uerMvXTa4D4zAznE2Yf2OYAyOBz5U-QTXTHIDI3dHGfVdS-e7qi-jEZ2M6G06c7g7BK2aoe1hPlXHjVQmZ4yfGrGhiVYsrV4ujKBhbv_8yIpFImffDJp1x9zt0o8vAH2hXUCwiiLy3X29C-X1iHkORLGDzzUI_1wK590is1V45xMuSJrHJwyzBUzDE-0Tw-M6GcXvAs8aFHuPBOdk-3OyPE0-mg8fUGQo-zwnGMBHApNf7n7ij4XSXpRJ2klSGZ3eCfWRMsQWZTHY9OizUazVNKIW3k3_dWd5F43hqEdFvWvRgt3dWNjCRdEosZ-uHilUqt4-76FEvuR5EwSEnwwHQOUsunKjtHEulvZ0e8zg21po8idqxRk6ISsBnurBe6QlKsyB0jxGX-ejMuYK7IAJMkgaiaTDW42555gETIIPiAH125dqMbWiiFs8F1dHAJONAmfaT79-fEcbzkcb8iN2amfKH20tDt98yHZEI-CPDAuCKGLjd9TXNoldi4q2b6SJFZ_Qf-hza6hiIQ4S91dEXjOXBfsiUgNYfULlg6cOrHM9PeV-toyoOMHuXNZ3jFlbya6KmzLmv73OALtpkq8raN4h3haJR_qa9TSKMd32zS4I6usIJlyA2cNjBiwYLKcomqPdSEEdSVyvtl61Dwx6zJwZXnrVuRD1N4SRHcuwbdMRMMKn9J4Rsr5XVV4-7OulYp9rxDeQ1fTZnnTbDtymxuUHJUs-9KSRp0kpad5kJszYVoodRo_o3DFcv9Caa-AdiwbqPYur3UjcVs2brMFuA60CSeqZrqzoAmbwhZL_gibOQyCkn-nU9SqjFKBlkzg3Q3KsjRkGUzEcp8LQaDzw7zr_Dcg630mWDl7E5RT2Yfa4xH9uBhMZyPVW2xJe4B454gOHewasd-a9QB5OOmkOHSM22sCn8Q6P5lpN4w8VoUDt_CJrNkNwZDyN4nrgD70iNL6Igdr4E4mF05ldBYfveR82rYopxS0pKR-xMMNlz15a__U6R9_YRTZM0lGvjqjebjF4m2FcsnIipbTSPixD_OFDXemNWno1jpTglQ6rP8AoshLItK2fsLmSidTrkGNVw5JvuJR1X_qhCbCHCCHNvzlCv8kReDEIfnn-tx6ihmdVdFWD4wOZWHg1qPXOjUCjDELGoGUbXkMHdNiPO7-TBLsB2V0ICzf1zXFGqCO7b0gJftw8Gb6qkPhfeCf6TfKo0Yc_9zACw12I3t-9tYnRILiVW4Y8mn6RSL84WHgTTJuv1BXlqtGdzr63UQel5Ir_rT4fQu0OgjTmZ7ryd-qwi73R1xE73ezwbo_r8EKgkY9t0h3fAkmIMi1p0jR2A6KTO4h2ffW7y8FDpzCBitHZvUprLC8KCw9-jqiADHQnNXtXxk8VG1TgqrKiVp3BQRf1nagrtN5E73l0oSfGu-9ERDll7iqbrfH_LZTRey9IPqjqkiPOXUkGZ1ZckWxFEkXHFKQN6TfF_aSuFg4Qq05Ck_3v3eZXV14YoHWSrhXO_j44DKf0sSgarIMkaI5f2l4VWi9-mWP75e9DGzAzzbUjF8wjeEvOKaWnxy6cBxISmQ4kGDSt_4q4Y6DTRayhMZskS6UTfkagFZPwZLoCxCW8OFSDxUDzLyMWzn8tbzTKSpjhAzco7Z0C8xeKElfpzRnf-pLEzGBcyW5HxwO8ab8ew4qZiOhDzctqyI_EGk-8gsE9ySvbEo_D64-QYr7fVhjK29HdfOW8s5HVy9CpUfayVvPoGmYpA633dgtXhsW2NyuHcvQzaZdrcERYJ8_3-7mF2dlxBJBB_RObKBVCepQxXvXT07irCUHjVgy-r13ZxHDMGFGaee6EnaMI-ABMR1xrN1fMteuSwbi4mEdNyjWi_kMWpzujAmdyfjjUOI56QdZWCbuwk-JNsEJD92o",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "vicNa6ieFYbB_uMP4eK6gQU",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 396,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 15344,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15344
+   }
+  ],
+  "thoughts_token_count": 1524,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 17264,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only GPU device available on this host."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Keeping KV cache on CPU host causes severe throughput regressions when offloading execution to Vulkan GPU."
+   },
+   {
+    "knob": "no_op_offload",
+    "value": "false",
+    "reason": "Disabling offload of host-resident tensor operations to GPU degrades overall execution speed."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 24,
+    "max": 99,
+    "reason": "Qwen3.5-0.8B has fewer than 30 layers; setting n_gpu_layers >= 24 guarantees full GPU offload, avoiding slow CPU layer fallbacks."
+   },
+   {
+    "knob": "batch",
+    "min": 512,
+    "max": 4096,
+    "reason": "Very small logical batch sizes cause constraint violations with micro-batching and underutilize GPU throughput."
+   },
+   {
+    "knob": "ubatch",
+    "min": 256,
+    "max": 2048,
+    "reason": "Physical batch sizes of 512-1024 show best prompt processing and token generation performance on this GPU workload."
+   }
+  ],
+  "narrowed_enum": []
+ }
+}

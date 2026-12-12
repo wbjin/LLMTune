@@ -1,0 +1,9 @@
+[llm-oneshot] warm-up (discarded): gen   69.03 tok/s | prompt    751.7 tok/s | TTFT  0.681 s |   14.5 ms/token | wall    6 s
+[llm-oneshot] baseline 1/5: gen   69.01 tok/s | prompt    750.2 tok/s | TTFT  0.682 s |   14.5 ms/token | wall   15 s
+[llm-oneshot] baseline 2/5: gen   69.00 tok/s | prompt    750.2 tok/s | TTFT  0.682 s |   14.5 ms/token | wall   15 s
+[llm-oneshot] baseline 3/5: gen   68.99 tok/s | prompt    750.0 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   15 s
+[llm-oneshot] baseline 4/5: gen   68.97 tok/s | prompt    750.6 tok/s | TTFT  0.682 s |   14.5 ms/token | wall   15 s
+[llm-oneshot] baseline 5/5: gen   68.95 tok/s | prompt    750.3 tok/s | TTFT  0.682 s |   14.5 ms/token | wall   15 s
+[llm-oneshot] baseline 68.98 tok/s; agent starts in /home/USER/llmtune-agent/20261203-001434_llama-Meta-Llama-3.1-8B-Instruct-Q4_K_M_windows_llm-oneshot-claude_throughput for 30 min
+[llm-oneshot] agent finished by itself after 28.4 min (exit 0)
+[llm-oneshot] 99 benchmarks, best 69.57 tok/s (score 1.009) at 27.8 min: {'args': ['-ctk', 'q8_0', '-ctv', 'q8_0'], 'env': {'GGML_VK_FA_SPARSE_DISABLE': '1', 'GGML_VK_DISABLE_F16': '1', 'GGML_VK_DISABLE_MULTI_ADD': '1', 'GGML_VK_MAX_NODES_PER_SUBMIT': '500'}}

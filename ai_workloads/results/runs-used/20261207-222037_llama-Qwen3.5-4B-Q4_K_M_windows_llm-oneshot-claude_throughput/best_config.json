@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-fa",
+    "off",
+    "-ot",
+    "token_embd=Vulkan0",
+    "-sm",
+    "none"
+  ],
+  "env": {
+    "GGML_VK_MAX_NODES_PER_SUBMIT": "1500",
+    "GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM": "1",
+    "GGML_VK_DISABLE_MMVQ": "1"
+  }
+}

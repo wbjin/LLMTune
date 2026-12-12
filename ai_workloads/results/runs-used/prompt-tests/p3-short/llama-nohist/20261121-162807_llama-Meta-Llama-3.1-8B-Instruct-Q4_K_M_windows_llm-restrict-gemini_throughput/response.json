@@ -1,0 +1,126 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Sat, 21 Nov 2026 21:28:23 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=14101",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Vulkan0 (AMD Radeon RX 6750 XT) is the only available accelerator device.\"\n    },\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"value\": \"99\",\n      \"reason\": \"Meta-Llama-3.1-8B Q4_K_M (~4.9 GB) fits fully within the 12 GB VRAM of the RX 6750 XT, so offloading all layers provides maximum speed.\"\n    },\n    {\n      \"knob\": \"no_kv_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Offloading the KV cache to discrete GPU VRAM avoids PCIe memory bandwidth bottlenecks during generation.\"\n    },\n    {\n      \"knob\": \"no_op_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling operator offloading forces execution back to host CPU, severely bottlenecking throughput.\"\n    },\n    {\n      \"knob\": \"vk_prefer_host_memory\",\n      \"value\": \"false\",\n      \"reason\": \"The RX 6750 XT is a discrete GPU; allocating buffers in host system RAM across PCIe is significantly slower than using VRAM.\"\n    },\n    {\n      \"knob\": \"vk_disable_fusion\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling Vulkan kernel fusion prevents operator merging and increases GPU kernel execution overhead.\"\n    },\n    {\n      \"knob\": \"vk_disable_async\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling async compute queues prevents concurrent kernel execution on AMD RDNA2 architecture.\"\n    }\n  ],\n  \"narrowed_int\": [],\n  \"narrowed_enum\": []\n}",
+      "thought": null,
+      "thought_signature": "EqEfCp4fAWkUfROzznHrB2ZLOrDqoeIqKchbiyycW-go4qb4weZqqanjGxdP7Prj7GxWrcknb9jXjPKkCEaJJTKFDR0sPNrYGbnAJ9zKNYhmCqM-eShofVvGFC6eFNw-urnciuLKJKPXPyDApi2lfPGsDKI_F1VxDmDf9-hlDYgG_5NFySgoi_kzVzD1VOgYpBnBtwJuXpJ3tSn8hw42xSiEzjfP3yV-tci_4SnxvMnNUJ6Ha38A4f-CVwmxUSkqeeEARcFjF03Krh4iujCejRDCRRw4gW_wpO2b8z69-o8aond4SjwIbv5eXU-VlzumHfIvXej74qHXEDC6UtYPNrnGOEpsesX90lhTcjZlFcIwC0pCKt9s5duZVfk12JMC7q-w5eSiAmCLvhufKCSzsu142ZmKCc26SlCz-xtAk-HK33FRe_I3YKPPFTmkRebIm-JxQcf17dcvW9eeaCcg8Kkn_ZpgfqKh3z5wAbUCmXehb-10aZLyPZXaqkdjrcLxbj5vHhLr_ZvJ9Wz-4oxIiYOqBMxmq8qX8g_9zTdzH5eEQIUdHNqGWw3fdTlUk000hJJf1dwROFCJUfYYwnBG0fJFKgRQ1ja-wZQ-i4GAv8SQtNCPv6Kxeee2GyZWAgkpuwu2lLgCF7mRkyuCy3dgW1SxshZFPVaLPZUR_8AKShUw4jR4YQDdwCJIfKLDzcrBIm9P6guybvUzI5Aw640dlZ7GPVBCWkgedNXQgYZqW6BoWFJnse7Hmj0gObYzqICEmiDWV1Ge40xjjQ9MjDPFod-h_5rswDbX8ZPs5fIdp-TLWWmdYgUNaEL8v3JQg3oc13V85mQPhqDQmQM_lfKyTelT_MfFWl2k7lvHMCedMzVLPgLWsO-tupLYgXyIBWSxypRsScMTe2HQLWYh6UYZvkWp0rXRL6ChS3G1EcXeM5KvJuSpMB2mNVX2zaWzuZcrrz_uYtCsBZ-DCE8m0exQh_JHJ75BkdcZWwhgf3gZM9FHFEPmXKtyQDhGUtH48_40LCmwvEuTby0VWv4iH8BtBrBh1FpER8Yzw33q8HgeyvGQVpNmtBPEai8K6tPEeGyw-AcGZ1FujfLk40t_Am8zjBmuoC6FcgY50J5WL4GaJVhA5GtSMtmPl0Oxzxo74apurbKmet4O95OrJDxJvE3jhFwvBjumpiI8aFA2hyr4-Pbk-64RgF5asdFGFeeu3SMBGEYzxD1L10SHSM5rmt88BJAA4J_xiH-k4RNfY1H0aai0DCORnffCNSzpTIoIgqKPkqz36oVT_XZoDmakD69FP8cluf6MmxFmvtKkSCzUi7F11SfraRoC_xtAeryPxgLaB8i5qJbm7LaMwMMwV7MkggrRknMdRy1MeO_wQAifnjESxA3lnV9Kiu4ePKmcBiGhxQi4cA2gADakABRBlxTaOjIK4ZrezF9gEmX8TgzJ7wjwRRaQW52vBROV9MBuRZB908OIAj74PbuYQWXKJ08kwAc9wvLvhcXNsjMSEqfvetxs6nyNRarfP5hQ6hMl5dgdOV0Iu4jahNdZqWuEdsOI8wEiAGuhDNK69_KOlpuYgiLiASE_rGDCyPuPAwXE1qj5kjWazKi3LduNE3CcJXW9t7DNRXkgtBfsXPbTog95soGKheCrIrPHQT-Cbdp-mZ6nw2ZKLiuTgO52fVNKpuRgawC551Trfwwo3MDrJcZfAvkG8lVXxbI6ALYN1IT_-WhzmOXVF8V2VnMGu9PEYDFOn4zw1WPvFqtdhZ7HMxIGgOMqTAQKJ_RLk-5yaXWJcA_JJ8ky8Cd84QmfXkMLOm4JMasL-AXgEtirjKbEQFdJmY2rLk-j4w5LyPKxuRnKb3plBo2Qw9D1YxJJHtGj8n-b_ekrFckiZxaSYWX0vmhsG6l7ubNG0avnIV9Sevo0bogkrP_UAuscAbvH5DtbdQ9RFpbNoSorFjUWMt8zeV5Nki6gh26c1I3H7Ymy-6Pu7sa7pbOjODcoYymPCwZa8tEiaLalRUktpgm8oxv0Gqk59VJB0ixfLBNXKv3H63iag79PHqoKGtnV1eh-XSyUk9MeavZI5cIq3B6bVLKR3qpVBveaMKhpuu6KiQyUjxktF8IIgCeUdqEgSGPCj7TVO31xGu2AgHWCSkWKnCj6rQ8BHFbPbGuXTuK3mWRkcY_MKt6Q1Aq4QiGWaQu0ak1rsWq7HdICb765EIwB430o04eB2yt8kekDBnIa_pueHasro9kPZRAEK6PHciPdj0Dp-mI0bkRwVsRPLM-qa9TsFPVh_jcbBwPqJ4pkQRBexP3xrftuM5z8QzatePhE8rVv-TNYFn6ZqXQblcSvguVnw7of6aWX4oXTYqNzZfO2or7FHMERSkWG8oWbtrhrHiufYgWiKmR-pO-Dn_pM5vOuBa53qiekEQkGiHyfrfs_v2crseXf0vHINI1FMl8n1xNsFm5iv2KQ6naRCH6XwBgPEnc_u0fh5wPVHdgtsgQScXWtRzVerWtvTHCcbAH3tNPoSBYyAL8MNUpNQvOP6s_vHYKb8t-reyXmi2HT3lWmJsRAjrwZ65Z4Vc3VzUuWkgMbvb4PjkQSbFBxnqMP7Dn35pJccema3FbsZVI6Ruz391fL5FBWvKWv0f7l_DaK9Cq53rlmy_4YX1sPVOYC1a14gX_POd-e9I09RXfAzOqFeZ02KPoaOVcR_ZLrrRI4MusaKw72XeG33BPI59CQkAaoChTEBkpgOmfQMI58MVTslYZ9IWQki13obJDEehWZCMpOmG78PjEwB6S3lS0ROQF2B3oZDa9ashhmSpo5qr1c9oCpgYtl3FK9VVkxx3kNAN6v_g2r4d7tzogBwIlim8ZqBQAknoJfCNOZi49-Pqy8eTrlPVt62eOItPp0ICvoOjMu7v-i39Rro-RjFZybqIm9UMza6O-QcPKx-2iQTRGgdaFmI97vmvqFzzcL9iWqR29iiH2NPlstg2VRwCNrQhlhCoE9W1UpSx1BsvpFKQYMvh444mrHV44G-GaRq-oapmmlcyyCzI4mqDBUyKaMuC1DRypLwBMavacp9MAbREjgolNVzviFtQQiEw76BQQFIt-5_Xv0eVtGU9nLKsBjjkW7M7zd-knj6odBCRR39dS4taIvfrWpZuvcPlhfpwAqU4XroNVaoUm02iGWuST-lMGX34nyCl3RNDuazckSURDeAAMuHMmgGKPl9uyDujSKXcGg41g7kI8i3SvHXK7_eO6aJSD4L1AHI0neVspEC8YFtJnYBDjJL-s_t0Jx907OielaXY1PPaB6a8vXkTF34ncv3ttzboD9ZEgzORHinwtJdnTv4j5OWF38eQFXYx0TJ3lLQtRRary5GM07tQ0mtmo67XwDmUL0rmp4jUscyRbyw2b_7UmLLlSPFyVd-1QcA5tudG8ZyrcH40lWqu9xCh_re8uUbVE70A8SC6676spD0hDiDBEEgN30E4IQR8UNJKU500TwB-xj9ZJ6V6Buqf2oqZmEgxagL7z3F4J1XlYjVrmzzX19DVntrBX5w3OdVL-9V3weAXnqBfs7PQv6ppPOdx0fooVlYGLH1tc_0le6FfWTddBT2Bdfg8147OkcS0U5eqPzeS2gQh_2t8MgqEC68m9Ztfb_VaW7kQXWhCoUFm0sbYMAL8sUeiSp65zP-6VDVrzzyYic55yNpZpm_XhfyitpJOHiI_u34cjOvm-q3HjN0uKGypipptwhH_1eINXUgMQmXvZQgmFfpvJNRNu5GcaKSwrJljByrWKR-fekF1vKsPnIOZPfu-yDxk5mu2D-nxzN3SuXcpu4Yo5nH475xdbYZclr9U1-3mziF4gCiWx5QWGLUlXaO1C3Jx8aX5blpQU0gsTeYZgG_mwKt2RzBuChWyM6jWlEUQiK8Wo5ic54XdTGtIujj-uPqGWliNJul3cKg0xyIEOYiUjVVeBetCUUj352hZbDCBzQqIj6eiCgKRmE6VA_ZdveleUMPiWQSGTv06qajgAe0EsMMNY_rQq4yRPyLxF46tfWjwLOLRjMuZDNbK4UZjfNd7RSxhVN8C_qzm8OnB-29yhwyxvDFJBHsfqEsqAEOUoIf98QKiploIS_sQyF2_EHWFphJ9X7-u77Y0wBKCZLkjoCngSjo-RnemZXBYmhWzGeXqX-PtnJxupD4tm_xQnhSTo9czx65zdSTOGzbKTxGmNfESJuSAqPJhHaUKplBrTFVRd2xhPtiH17b2NBwhrq54YcXGiblmRXyC6TY2-_6ePkKQ7OyluJLX7a074zUNJiuKvXjKokMSRc7r9ze6oamSE56eBoxRoI07p6FcKk1wfV9xSKAy68Qq1lSQX8EGbatkmDAdNAloxQ489YXtMsM-ctuVcu0Ba1u-hICD6oMYOblC-8-A0at3D42RWuaYS3xLFeeKPYsXbiK7kdX795u-8LuU55LfSLnb6ja5S_fKITHQjYCMnpfmqajIaP8OwJ3RkAhtjM0X2B96xMhnuNE5EhGlBIS1K5ON3oq5Nef-LD4zgrMXDEbFzzrkYqhp5rlaaakR_k6dFqDajEVBBKAwo6ive5NxNCe2YvZCovLeqomJJvKWK-5wgSM2e2q-zSGObZcfUYCZ7T8O5cPNyaxuzEbvLzXtopCcRfMb63fPVXarHjshj9waPIC8Px1-bQIye04IsN-cZX7CKOXxDtdzLuTgaWMXIBIjIz8at4aNQ_2xT7c0WMrBMems1v1RPul5bfeHBS17EkAID2T1I4TUyC94S0upZ5dc1_XD78W28XkZq2JYWMgs_uXWQbPw5-EUPL7Ajsh8h7XiYBLbGELIelcuYBBd5I88ubdrfIMnO_X7SYvy_3JjsHqbN1y8eQA1T8sq-EqQfdnf5axGRkl2LgtPomKn9E3wY6_0Rqq2BhxrxA7drBKuD8ZxSZJIzHfjdCFAwv9Lt0CjTA0TxTKVArRqwoCMluXj69g40vkDNkw-kH-fOSjcD23xceq6DyabxrzxAU61gcZvZLIfrOBFn0FCKq34be7R49I3f7I-BUl3ex1nM4DRltLcnaA4zfe0LwpQplXAaGQNxXhI5rc1NCzzkblCJE2IWS2I1JLQPVSW9WfBhnjh9nkbuoMfZLZ654lxQEgqqVRYWjsBCgpXZNUZAuhwXkBqfiUspWdP9Vt7vm4ajpa2osw4YCdcEXodgu1sZrmy5WQoBNd-_6dWVKh_0Wc4bVejLw4KaYt4HhkQ6XhrADtxLZP7ErQeeUFRkJ5pzLe7CzUm9tLNI7zdsYbB8nD4-GyATNa9p1c3b0mJln_xjyq3O9JWV_O48Q165Br7Bavtva1wcHdK-_4WUC1HAeKMDFy98hoZI=",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "6QwCa7PpBLeN1MkPoYzdyAw",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 433,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 4513,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4513
+   }
+  ],
+  "thoughts_token_count": 1215,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 6161,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 (AMD Radeon RX 6750 XT) is the only available accelerator device."
+   },
+   {
+    "knob": "n_gpu_layers",
+    "value": "99",
+    "reason": "Meta-Llama-3.1-8B Q4_K_M (~4.9 GB) fits fully within the 12 GB VRAM of the RX 6750 XT, so offloading all layers provides maximum speed."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Offloading the KV cache to discrete GPU VRAM avoids PCIe memory bandwidth bottlenecks during generation."
+   },
+   {
+    "knob": "no_op_offload",
+    "value": "false",
+    "reason": "Disabling operator offloading forces execution back to host CPU, severely bottlenecking throughput."
+   },
+   {
+    "knob": "vk_prefer_host_memory",
+    "value": "false",
+    "reason": "The RX 6750 XT is a discrete GPU; allocating buffers in host system RAM across PCIe is significantly slower than using VRAM."
+   },
+   {
+    "knob": "vk_disable_fusion",
+    "value": "false",
+    "reason": "Disabling Vulkan kernel fusion prevents operator merging and increases GPU kernel execution overhead."
+   },
+   {
+    "knob": "vk_disable_async",
+    "value": "false",
+    "reason": "Disabling async compute queues prevents concurrent kernel execution on AMD RDNA2 architecture."
+   }
+  ],
+  "narrowed_int": [],
+  "narrowed_enum": []
+ }
+}

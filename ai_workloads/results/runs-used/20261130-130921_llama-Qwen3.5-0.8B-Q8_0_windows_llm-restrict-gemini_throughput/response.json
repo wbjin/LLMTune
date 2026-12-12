@@ -1,0 +1,96 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 18:14:09 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=35921",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Vulkan0 is the only available device option listed for this system.\"\n    }\n  ],\n  \"narrowed_int\": [],\n  \"narrowed_enum\": []\n}",
+      "thought": null,
+      "thought_signature": "Et8RCtwRAVjVB3v3TQJXC0BwEVOaWkXCdCvBDYhg8OBzW3xMddeOqSjXMd9bneqWRFwpf9AE9cCKSmvI6veMxM92gHKn7HelPjMTj2HZaPHVuDRwbNbuy-4oBd5tKAEIDOa4-xIRvpYws7g2Z3U7WtYTcvXFqnhZ61AvCf_8LyM3xagoLBrZo7aQZ4VanuCPaiWqjZ1dK3TZe218YiwEEfYZ92wbvY0dKH20q9ojKWH1NBcHDxJ_W5GUupdYLTcih2jXgnvSoNN3YyNmkgFzI-xlIl9Q6LS6sdG1lZc4p59MB-_8zQecuRJozhK44gRzw9r2ujnI6nYWpkmnagQRpIiXR35LMpO1uvi9JpCiOE7z5hr52NT_NHSK2WXFAaOQtj_kN-54hL0OY-rar4Br7STOCoejZ4_tqDE3KCmDmmZUxr4E6YYnfncm-P3ULNf00Qb8Q4NUlMQ6C5dXv_he37GPBmfmnTEIkrffFS9lBZ6o0Fn1vs-x7hSb5EXuAHvtw6GsbTPxGtZp5Hefrwt_An1eBesXm3iZZFFnR9IrTF_K0qUcR9xh11Mfs7q3B2-bs-QntgCc1JTlnZx2qTQOC1qT_7YNBEuXLGeKGPFKAAGdQfon6u9QMYGZ28WClMGi3kf6xT5UY6e0mNiNAo9vGpx0LOXPwzB-St-GlpSOAE4ZBvDRsSkBEHJAxqT_zrlnczMKEpsMdYQm6dhr5yKAawdPOHDCOufAt7rNtnDm0Kd07ZT2mYSsPXxykaQuwHFkl_bf7JlGQ_TfCkC90ixxXZiBWKV50IBjPyTUcodPDgwH4rVDSk2hwEeJP6NKRjXToXjkJ1PR3G-O8M0phTRniSaUWB-G71rsMlgE0xlthadoRVn2UTpPm0t7mVthSeVy8C8HWbTYaWZqIsfORLstQHq1yvy-BliFkcYB5wIcuddttTQ7dQnIBKLBnvaCpXJGRtdIG_s8m80y-QKVI4_5SmBUiIitqJBzvJaSMpj2BhzfZk68VmniVCn9hc1jQBSlF5EnTbzdxpDf7Y6ur_5_2s8LE7nHFEYdLXfGXc9H8w0ovzrBUY8Zo_fMA98xZFPJaNVtZD8klA_GLo06_9ahJ61WawyLSKA20nT1Xi5i0QRfef7pgRR_f1rk1MAn67O0G41Pk42CktQBEQUl8TEan5shzMXOe6cl2k7dtZsK4p6KP_D8ZqmHRf_DuQSmUyWvyntTXj4aaHeS6TfzBoib7SVx-RP8015OjgP0jnzpiMEU3bJq5EBzlrQHw6pwt3hjVQxqx1PP9D5-m6hyxu39N2s_QXXD8MYgEaAjiDbzM8wlgwxXNt55bOtbEIR7HMb9lCHDRofhd5FDxjATyqDDet0zCEAhxNr79V-Dsf7onR5xZ0fVBzvufXSZTpg5zsGhFrcZZJwn2VMTNVfkevDdq5ulBPM_z-botM3KkyKG-D6HP9HmMvVO5hztDiveJP9uS5ajTaLKffWIzb4A4bhUcj8AcHTgZhVjFW1RglSrHZAsYTpV3PcnVBHYAap_buLqPrEGGuTQP8wahmw_Nh8g7W2AUIEI4UtnmSI63GgAEz48D-Kv21PhWxJIL0MFCWmW7fOVPz29sFrGVm88CqOPZGvW-72qTsSs8Vxt90IStv7iSdPNkvdQJOaNwSnXRa8bViN-EjvlR19RlIEEIy1iteTe6IQFzYE5AD6fUuJtecw190RHm3EVPY--lWeR5_QlTTlagv4ZrAqkQktstCMMkO7mBstlrJXzNHBSCjcy7JJlxgDrP-HLAzeALj-20Dcu1mk0v4CQaJRjlcHuhrYb7pPE9ML4xMcAFmX8hdeGDkWQzOiYsUschraed3njWaYJszqhyst8U4JxXK73AhiXGvNl4OdGrhkYjq148-Z2kJj7QAcDRWhz_E9g7fBP5Yg85bwJ_-wScuHo9BUJlvQPUrc38F6I0soXGcb9yHGcJQODoVvvphIdnQNYIP-rc3hQH75n1idTvxWuMtA_1u7bf1xfdrisStA4EGM_NsmaPQXyY2uH3njK2ii3i0ofY7kabxn6Pml7TH5YMgj9RaQtbHwQ_AhJT-0XC6Mhqj7CVkdalOdtGQR7b_IW03n6HmeV7O-TA8zC_yAuuhP9Muh0eRyhkdlsyP-mX9tkq3e_UWO0i9cgmeupdBXJQNJrqp9r1uH84cIAaetqwEa1Avr3e92F_2HYawK4fsTUQmmz6Io6FJ4L6MpDmjN-_wRPn1ZbV3Xy8D9FIZXJXo6_tvKGExWF-LqPOn1zDjsaj3I7HmkeINmgPCf4ZZzZyyURJdCHk26VY1uO4DyGK3JHqAE-5AxYpy2jVhxrDUltB3HUcN8Dj5niloyu5POdqtHBlufzZZ7LTGliqt1vbSySu41dKeg9YnL_7a5ScA5hERPg8mj_k6xnpYuZVUOvxmuw1Fcv-P8M3gcn-tEa_rfJkoZLrb1-39dgGK7bz8snfRdgVXmQNvhkKbqWbsMKkO3KMgjMXB6EESBmAZh0u3Q6KSvTCOvNQoG3Bq025adrOyND__w-kU2QOZQHWYuFTwT7K84ODRG9vPRiXJzQ8eSY9-6ICw1gncv2cT9x0POV4pElho9dhLFcED_tgDrwfODYYHNH2yrTdy31US2co2RdC4KlO2x6eahSXHbB_Y9Z1TvZq1Qjrydj0hU0KzQ5gXIm6DNmRYZNCKe5YAsCjtdcJ1SfPU5ck7Jz0g0RrU4UrhIeRcnnp6M4PPFviIPaNojbJvHwBTw9vmB-oHnS-1_Gc2amcvPetYjZqoXt0KNiWBKOwhJrSDifRDvzPH8nQ4MGtwqENfsQeiNUIx1Y55tjauAXooAVakb6fFho31BbZSjeNsc_4nIaLEevwPY_Cun6O9bYCw5MiCdcXLKbDLE4rtCjIkC_9c8EqL9lietGrfO1JItjKEyJwTdhsUtUehPy82JrOtLl5SAyhYD-5KA24uL7-zKorAMPSx2M-2eXNqGmmpufJOuM6NzsZWP9FTFJfYFk3OwxM7_XTN-92ANiOII3nqTh",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "zbwNa5GOJMWt1MkPquCSsQU",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 75,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 4662,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4662
+   }
+  ],
+  "thoughts_token_count": 603,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 5340,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only available device option listed for this system."
+   }
+  ],
+  "narrowed_int": [],
+  "narrowed_enum": []
+ }
+}

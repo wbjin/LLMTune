@@ -1,0 +1,28 @@
+{
+  "fixed": {
+    "n_gpu_layers": 99,
+    "no_kv_offload": false,
+    "vk_prefer_host_memory": false,
+    "device": "Vulkan0"
+  },
+  "ranges": {
+    "load_mode": {
+      "values": [
+        "auto",
+        "none",
+        "mmap"
+      ]
+    }
+  },
+  "source": {
+    "llm": "claude",
+    "requested_model": "claude-opus-5-5",
+    "model": "claude-opus-5-5",
+    "api_s": 12.551,
+    "input_tokens": 7096,
+    "output_tokens": 1171,
+    "thinking_tokens": 701,
+    "cost_usd": 0.0697514,
+    "wall_s": 13.5
+  }
+}

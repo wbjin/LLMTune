@@ -1,0 +1,128 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 07:37:33 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=34026",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Vulkan0 is the only Vulkan compute device available on this host.\"\n    },\n    {\n      \"knob\": \"no_kv_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Offloading KV cache to host memory causes severe throughput regression (score drops from ~2.08 to <0.37).\"\n    },\n    {\n      \"knob\": \"no_op_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling GPU operator offloading transfers computation to CPU and severely drops throughput.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"min\": 32,\n      \"max\": 99,\n      \"reason\": \"The 0.8B model has fewer than 32 layers; keeping offload layers high ensures full GPU offload.\"\n    },\n    {\n      \"knob\": \"batch\",\n      \"min\": 512,\n      \"max\": 4096,\n      \"reason\": \"Higher logical batch size avoids evaluation failures due to the ubatch <= batch constraint.\"\n    }\n  ],\n  \"narrowed_enum\": [\n    {\n      \"knob\": \"flash_attn\",\n      \"values\": [\n        \"auto\",\n        \"on\"\n      ],\n      \"reason\": \"Flash attention provides optimized attention processing for Vulkan backends.\"\n    }\n  ]\n}",
+      "thought": null,
+      "thought_signature": "EtYgCtMgAVjVB3tuwS_GDRT4g3vOqUJP0A_7dwfCiQCNGPjT27q8HJZN-l_lEUBscozH3PlPfnYd7lKjsfn3BW8S2nJWMGQm3C8Z_jiae-qhEPPlmkeJ8UJzmJYUf8xPPaebkHfhThmIAeQmldX7FHqjTHYgnvDrcJwpPKwlFrAiOFHZ5_Z9oxNIIp3UF3fh2EQAC0V63GqpbqHwmANY1tEQLhaNhyjvJ3asVeqD1Ci4zMjcldjgiy-2GYQqXFE-fTPoIwnEBpWpLNaKoaXf3sWQHVt4vPiLkAq33lRpfqKwPRAV0ckjikbPPUVDN5JrzSgv_xfL1KhJqmrmOPVYlcixDuGvyNLlLaIZX1IjHbCyx22wQ_k10YBc7inkJj98UW9rB46aw4wiTUXK1ULBaTcflogNXQ4QLiXqRPt45mz_WPYJ-luzRDA5uPL3ug_BKJrpsakUjYitT66PXCsmdgdsbgnMEWNek_USmMWwBN978djpKKq0HvZxAKrCxXVTZT4sEt8Brl9mGx5C8o_u8NN2_u7P24UHFF6PfDKDIDhtumFOm-KutDrrV7861tWa2uehgRmanGEM4q3GIFqGM7_DrNZcgsWPKpsem0Jch-8KSeWeXRz6aoPir4PAvGUAF_5_Cl7FpfzYjMqqM6kO6h73jmswZQgbWTyC5eCg8SeJ7MUiVznFHMtmb4clMxICU9W0wik3Uq95_dLkdKVUgxgdxQ-ipq1PDVt483Avq-RYZhiUlP0hJF1kf57Wut5kyU_DAtcRrnrHuXXXO76pEuXm6LpOFb2OI8k7Yicb40SDWPyIF7PdXJOPY2Hm_pNaK5Mb6E2W-4XrqeDq3OjAvNqn3-t6gPmvrBjjtBvBpeFSAXtV6Y-vmNaXX4kKVdS24mxpYfxBHjOqTwK4PwoN9MGxxGkcfMKuVH8eFA7mYcHzmItTmZK47HJsbRZGligFOzO4KO1W_pFsDZpxOV_8eMxDLSu978UMfkRpYJe4G-FwYlfD15e3StG0AJoW_UvcTAZrxF1EmU-qfULk0gfxLx4l7nK5qW2MoGIfWKAjfvNNCQS-KP_AQNXEcIPht4k1RNqRrGr5o5Ovr4bfqRAdwB_svy7PeecF0KosVgt6a5bYgcGeX3Bc95qrV8mVi6KH9Uq93_nAavIo5RxtgEKf072EkKO3vHqLR2pGMxkfoNczjuWPj6hoBWK61-2_E1bQhv2Q1ZHISMW6Lxgh47dDnJi936bWfbT-Chkn2SUzZ7eJvVCXl2ukHnflxJ8gBhldAmIubb0Nx_LIDxDoWOcEW3MRj0XDKmHxLHpUjDDAQ3bgGm5nEiAsfK2xS9rMoqT9cY-qHPAOrnGrpwOd-ne0f_ljlUMWY-TxeMbRiLtciy5JouEI9iQYI7e8fPstmweoRxKTNJpSTtJLM4-B2hjbyeSEqEEWB1VJmx-AgDM5bDxv4vgYSXa1w0vIEJxWXoP8-JTiEbrW_t_JC_t7JcQMLPr_PIJKGNvFmWOg0t0sqQu9C5Dy86csPEjYSP6gW_LAot3DsUKZjcbN3F5MoZqmLnZOTACom03v71gPRiNsRw07wdiqD6NosIdTemIk9cGE-D_RYUEKyUtCUhlYuQS4lTadFqTR2VMuShyJc1iiENBWktzDpyTOwd24ztTFL_jvzH4H7JF6Csbru1IPXd37_7mf4s3-DVcplKz3JFpupa5k6W-qsSICehF5YroqYb_kpqQEaX5n6xnqCYSH35bVw8tqrSkRnpnS8i6p_uEviLjtWfWQNAW3ECpZ9TrNFObGL93Hb_8zXZuAgogMV1mQGKzNxmoNru9S9KtHhqS6rdWNhgWAdR8E4fq91c-S6QccD0O_P_wl9A1gGxbIEtvoDLsiAjFLj3B0ZL_mLBxIJIZ_8s-EKF_o4QMaWhYkJwViPN4D8utWR1rq73CMik3ObUlWksJ6bBEOQ7kfLiHMieA1Rez48GaEclOLGitlB6stfqrQXW85dNnzB5UwrDc8eSaBgUJkQB5wYJqywaiIwfYSIliQ6uFzilPIxCG7M0_pGNEhrlbQE6-AR_vTd07SWwbc8qYCkmIca_cJNhvZa31-e-JOXHme9A7o4Dezo9aw9xEB3VfqXBVo_2n5R6TwbbzqUKsMtXOPly1c8RVB2JQnrvMFHMWGCC8xWUVNxmxVN8CGsO7Crax6Vn5KILG1wy8Dnq-yeYFXc2hMdVenDGOMhqngaWEDo50bBx5yuFYpO1wBONATirxvBU9qTdauQFebqjdXoHqKyOHfXfHXN3Rx9jhQsveiks9U1PwZ2DK1Kc665PxxczfK3tnQE3W4VztXlikZg_GJgbbu1WSC9SchujABh0NACSIwKjHknWDBXEDxZc4FHSpJPvxh0Xq0xEwZDoH1vA1ZcYkX3d31Smco3_ZpOt0yFZIYzd0b028NgyRz5JZKquypvcO48z2ACHbRPbsv_pHfKlgQ-uDf7h2z_OvbOhMblkRjZQwJteLRb5assn0Y6IHEeG2ZofoTbstjzly7Od89w5v8zdMAUWhjQ7F_Zn9ltgrY3m-QSnrG0ZCxX4wGG22bivJWIfhmEOmUTr_p1TceVicqr7XJOnz8YOMeYH3wgxE8yghGQXiGeZjoOZLVVO_C4cUGnkCB8BydjGmLn05Iks8VzUgeBQjtQVwLjTRoJoAHd2Exo2TKDbiyQmb9HTYXuW8M03vLeEGqkqZ89vasmPyj5mPmyq3NQCOFGS26EMHbfhB7HvxtzXj8Wi-vWjYnnJ8rqF81Vezn7IwE65KtaEEuR0n4Ntd5VInCw6vSwpMGbYdLekQJqwaaPE_bLT6JdtclBQUIOzp-HJJaqAP5rm_yS_LkcCBRQnYOo2qf1OX7ScNq-HBqjxZOKZhAVz8jii4d9LE54jfa7-GzZ4DSqm4y8lPnC3YX5kpaaT5axwAvJT84evw_tUz7-DTHrhTZ-ZnlC3PmzA4wbQwA83sYa-YOpfgOzoyy2ikiTXk1YhP6kxogcDN1YtnQi9aRSfUBFB7zYYaLn4mEJkAa9L_tK7uO1dqhI9F7_3uj76r2W7pWs9fV4u8iAXBECCdX-YX4KffmQiFdoYCqoXjwx9RadbEjQ0War0pXS2djYPfY5wrrWo7VkV19MXAwJFH2vpwtWrao0RmJfrVe_dV43YSPg_1a-MGdRiGxv6LhyzUXQuyhl828pkOBBNFKJYMtQrxAwuoncopNLDXts02ScsvrCP1tcBIgeGVRVQjUQ6UCrsx6GW7fpzAE_A0fxmHPRw6eQyMnwbDHnhrli_3RuM3om8SPbuPSRSQI-YFXthpXZk1oH8q_nhNomSktraPSQ81MLBccIRIDHM89mDyjLkQZ-4jVYJyOALKo9mcOGEFRvtrvzNz8x6_Csz1-Ef3HAbw7Km-5ONlRlGWIKHhhQewPlTr9qp7p78dMXViUiTpiT-h1u0xOpSwaaYDx_XfhKzfqHvRj626dOh-LNtVtOeMIPYOlqvMO9pgK0ULFV6xgzE6AJNyXqjQtt4WgsqvZxykZzLUiqAdHN_xbuYNQNLVnoQIlNGpU4pKiWzjBRwkIyL10foFKje34LkxSxWeoEI1rzbC1ZXiO0iNddkV_3UGNUKrt_O0ynYblvSwiuSmgN8QOBevxiYxpV07i2Wk5VT-rOJdpTk5Hniq0toFi7DJQD6drQuQSELPhH6U7VnbgAtTc9DdGbrkZ9FhxZ2PbrGJopF_bxWU8pVZL91NmajYFc8cBqiAQwckKrgA8EUUf9HSmhupnmdX-ntnFOpo06JuztewtCzpXm8Blyd_dxy_3QPEqn0ZO2qp1bFtngnNhYm1UKCGfwi0rlV1zxLWmeL_KGPOimLOX4oiDDd384nKbfv1SXOW8ZeKWWtqzAzmKatxaqenkM5P8WIo5PiwHrfpg58J-dPeR-l4DuuZwESm2rG2Uz-xcN3BlL3mGp4c0l4AmOP3NIYhv3kM5QZ9STMgHSgNU0r2Y94Im0NQ9xNukSCX8gj6jx-jW3FUvJzN5wcz8UttKUrq3U_W1hs5R0l5DEdhkfASRMP4edz2q1h-R7s91vHBeDO8QbBCnK9dlpgJfv2Yh-_o08Has_WVSYmF45CydYQChDdRTxvUQYX0IMWR4LOpamxbhJDNS5eHytDBXwo6bDWRyyHR-YlDE05i2ueForyoqhtHq0EtDWXV4l8R60-956QJP3zlzrP674zd_6znIAa5kMSzeQXg2O36ubPNH7D_YydLX9WUunWWi-f0gL25o6WbnmzocfY0YNFo1lHqiOLzaG47DOyo34qpDYBJrhQoHEDFe_XvE0nhH8UzJPwwmCJMaTHkIwXL0bs-2PvNJqTeifHlLLwW6z57nVArPqFovNWKnCqQZnmIw2oyNSCY1lG0uDK8-DE3sCqS3GCQXk3v7HKWKn1g1FfiTJdirvkX3j0dtZ7_bfe-3K957lkSCltBaLVbMF9TysQ685iZXdZQqi6iNVNyrMcHLSm_8_TxFFDmR2Iumoc-qLCumUL1qTQuz_ihWtHkUEodc9xPQWloDiMaZTHPDKJrjVLmmeHgx4scYvoGVPfvdFSkZHI_JnPUW251-KAIwG7tHXTvCIl72h2B0wOw6zsofdYuTOuQHiUGAXLpiUMd-SOiGs-RBf0Na3lmmtlKT9tf_Cpq34zjTUwpsa94THOSXqZqktrwWeE9PfHxzrVcJ5LvtUwkrY5oPhpZ-I0khwtS1AYOLv7O_ixBnS72Hw81gkm7GF2oRA0G3xbEdE23jE1yMzqpVl6tE72AZGEeVsmQ9T0eAx3FO8XJ19MIX7Lv57RzJ02XD0Im9yeMbejeYC4i9Da1dZfP2Lou_qGn_vlPznk6IGsba88gH7YiTzLdm706TwlQmCrhdMXkHNWcnnD-pP7_8PWda-_WqeYorYVtgKP3g7X2c33VGPl3LzEAw47w2zUWbAejaGmPVT1nyNd_HBj6po03kgtQzdHaYMjE7oVMA-qQOjHfNzsy7nXc5wkVP4uTozCZSHtWSdlrTKcZdRkzQ1YTflFMvnINYRw0ibg83c_Nca-Ss8ka8_eGsgrSmd0np2axOG0mejpZJPeikWxgqsEjJkkO4BVBLQDuyxXYdEIgnJarHpvzbEDSLEuFd2XwJkCChle14MMbyj5v8dD_YsQQlq83AvMwMFQ9Jl3detUltO2VvtOa1EVP6N-V6-48kx5FbfIBFjrzsv3DboYjlSwFe4nlYVJ72McMo2C2nWHIJbDnN2txV6zXBXQQLq1m_83aHSTb67zdLHpy1gVc9KEOA1sWtPinQ2Z-AxbbrK_5aU_Qh0HmuajX232HC0ScOyTmrjPnLJCpCkhzx1XkocOT1o72eiRsHUewdtoQiApF2lH0EWHVNVElXzSA0XQ_J5N05xRvW-AbK7MJR7F5-xJy4VdbPC8gvHp80FCY_p2tsNAi03ghoZkNmjd0Gg8hzbHqYP7B_pwThG_SLl2vhgsZoj8N9HX7TdcfCXlG_GfMWs0C2_FA5n-dYGuBrOfcdMf7nDexyFPbBGHhFODFbk511aaeQpUwQ85rSMeZl_NYy3zFG64E1uiKJ",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "mycNa_bdJODI_uMPou6q-AE",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 373,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 15344,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15344
+   }
+  ],
+  "thoughts_token_count": 1372,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 17089,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only Vulkan compute device available on this host."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Offloading KV cache to host memory causes severe throughput regression (score drops from ~2.08 to <0.37)."
+   },
+   {
+    "knob": "no_op_offload",
+    "value": "false",
+    "reason": "Disabling GPU operator offloading transfers computation to CPU and severely drops throughput."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 32,
+    "max": 99,
+    "reason": "The 0.8B model has fewer than 32 layers; keeping offload layers high ensures full GPU offload."
+   },
+   {
+    "knob": "batch",
+    "min": 512,
+    "max": 4096,
+    "reason": "Higher logical batch size avoids evaluation failures due to the ubatch <= batch constraint."
+   }
+  ],
+  "narrowed_enum": [
+   {
+    "knob": "flash_attn",
+    "values": [
+     "auto",
+     "on"
+    ],
+    "reason": "Flash attention provides optimized attention processing for Vulkan backends."
+   }
+  ]
+ }
+}

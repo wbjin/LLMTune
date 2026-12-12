@@ -1,0 +1,32 @@
+{
+  "fixed": {
+    "vk_prefer_host_memory": false,
+    "no_kv_offload": false,
+    "device": "Vulkan0"
+  },
+  "ranges": {
+    "n_gpu_layers": {
+      "min": 33,
+      "max": 99
+    },
+    "batch": {
+      "min": 512,
+      "max": 4096
+    },
+    "ubatch": {
+      "min": 32,
+      "max": 512
+    }
+  },
+  "source": {
+    "llm": "claude",
+    "requested_model": "claude-opus-5-5",
+    "model": "claude-opus-5-5",
+    "api_s": 14.286,
+    "input_tokens": 20536,
+    "output_tokens": 1257,
+    "thinking_tokens": 674,
+    "cost_usd": 0.1789914,
+    "wall_s": 15.2
+  }
+}

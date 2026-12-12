@@ -1,0 +1,103 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Sat, 21 Nov 2026 21:23:32 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=14177",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\"fixed\":[{\"knob\":\"device\",\"value\":\"Vulkan0\",\"reason\":\"Vulkan0 is the only GPU device available on this system.\"}],\"narrowed_int\":[{\"knob\":\"n_gpu_layers\",\"min\":32,\"max\":99,\"reason\":\"Llama 3.1 8B has 32 transformer layers and comfortably fits in 12GB VRAM; offloading fewer than 32 layers forces CPU execution and drastically degrades performance from ~68 tps to <5 tps.\"}],\"narrowed_enum\":[]}",
+      "thought": null,
+      "thought_signature": "EvwhCvkhAWkUfRPyaUz6G9NYC_YAcCT1vSdCwC7xB8LwHuM06lttleFM_TXe3yqI1opT_8qr17HuF_djhi_3TrWw4Z5xkuteUIYkNMODWTTicsIwM_yERetmAgxPg2P7WsEKNIupqdyTLI-wkh8OXAVKOaUB8O-f_6avsqiLJxWLH6hfzz1PT9KJDfPOmMSEZle15eyOHioqaz6jLJ7Dl9ZJuyvzWXgTu8MCEuTj8B1CGdb2RN6EA6-F2yxfAE2VD_kUJvVgQXAgPTSGoSxfhKrcyZqaNx6SvgMa4Gg3fAqMZmuvBpFms_pWW-93z__ag75kvWIkXAhL_Mir_fV_AqZoIc7IeAK1d0kDd53k2WMS5t-nB9O_tq_mlKXRwI0xvq7Z9Wk3FFaFLuF2LF6czLnodl8pu1vxRUnXG2LbLb13PY_ixuZz25JGR8RZ07yDymi7LZB2VCMlgT2NWnHzBRyztsY18AFbd9RiM9n62ZMYoyp0AZBB2-5hwe1cCzaDRaOz_2Fo22jC93LTr1kaEJNlm1AoVFsTN_3WNGMdnpXt1KOR15E8Wx42Rs1P5dzs7NoE38FIKNpMK6VUXG3KsWOeHDWpC73wxFMCHowiszAafkE7MfbRRYcIY7O39Jw2kWeVF9_qCmoo8uYbVQpdkd2qyQG4QrCo2qnEoLgTy0CkEabkkGLPmEiKSdreI1DgdGHdj-HGoNwx63oUGRQWPWqPQvVYq5bD_iIxF15KrXsJChuuMEE2Dnzb1nvKQp7XmItsK6iLuaqNfPK9yb-b0ECuPae0inZqIDGs3VDZVntNHmpLqXRnWZlEVWk4yROGjuBskH1_Lzo8Ep1bXbdpj5Ym--sAsyvPmfO2Pm1vpmC-Me_pnUcrofc1MYPnf4Eea8u04rdX2d_v2beN2DjMGc8JidAbX0cSPiXg58P8jp4XTsAGQEOSw2k_31Jg7OY-ebx-MAOgVk8Y_pbvuZw4vESabaAa4cg1lboDcLjmuJDmnw-XbK-CmdAPf4a23TEd_d-dgaPmJWJZMg-M6mE3fIDUJpmCTMCPBGHXYj3kaTFsJpgHTHYaMzWezPRgJJbC3X52riDjsGjPBHnQRoqUZsC56h68Pet2jxWWzFXiWKukTn9JXmU93UXsxaWAUR7liwXxUz_5WH3ygwTNqbXXY1LA2A2sIYeWVJzAINzMJ_xZE40AKrdPLry9O-1gIbO7ZEvKc0v3XGCSIyA-PKijznl28AhzrNgLLDvlhWhGmWTz66_HQo6K-Xsxu7RGQyyFe059zbuU2siToeNjGA7x_wDbp9e0647HZsz8W9NI4WArr8tAmUGqDRPuq80zKEw9T4XZTMpqZId4uA8XuMYv1l7EtJPvZGJKS5U_6xeVipXRlxwRQT5rgtN3UbQRM76KyFRn0w2kmogTDVYOZnxQ2zQW3tEpwDaKEcrzKOYf8t8GywRim8yCsFgAdcX_7zoUtwNLTclnVBGCx3BHP-5htQSVjp2iN8AD61X531tdztW7J2_2ciEFARGO5qDtEiN7PBdn-StDpsQ2vl0V2Ge0BpUFd2ttlwf47-LXrumDKjmjceciLDOKPt4W_EfsChNM3PIy223rRfMEPRy56JlyPYr2o1BFmEtswgTFctjhb-R85np3JA5UBitP8yHsrZTJoH9hnJM8BqfqHUjiEmqoXH-4RlTLOlsLnebpLcja5tTCMgwLr4RxbhX5DffS2z1w7ER7VMHie-d2-nahrxGKeN5kj_AxJNliSCzMMA09bJ24-nYhwqBwqLP9E7WXE4dgNETYpCyEaxsjqvTQTOUtG0IQJj5NCZE-fBVwlEjLCnkp6607OMvuJqqTjbulc882k0p1Z9KA7vga1gPLPtagBmNisAh2xx5JXrKHENsEPG_7wT71MvmFPvRaNTcUtaHA4Mna7e6ZU73qfco8828YJoUss9N5fWBWbU-vZHxER8KjVpd46nS1G0WgGv-N_84wm_SyEAbPp3pEegC0jn2i-37B_KC28CPbwoAUs5pwIenuSbZ5_mHTHRIpVsHlxHtFVAxF72gbLbNe5Cn5QNa2L4sksPyhYzcvyIlefyduXiQKUTp0oaDN8EJpH00aaM6Xe8lOaaJkaRowAXfaR0DVbIW3oiku7dG924lrycq_XRclBj943qMtirFZATjEWFu9fFP-VR2Kd7xTyqd6m9moJKGujB3FzGmQPn54k4A8yvfWxUwez7OhO_6V8EOiz2Cy92__pi81aHITNcaq80kJG8pwW5yX7yngR5FVWWTHcyZJieJoSmcITmTJf-tugCkhtEq9LRwSfm5j3rtx44rVSnt2Ue2ynlEW5be-2w98NY0FGsCNNPPpDUbSueu2NlwwrxnWU4Y5eWFAVOkUc7uwk2Y4Omj_qXD2HJopRgJsk4VxGiDsa3xrAb3sg5U4r_besBOqPEnk-vtQ_iv3_-JNCmjoHSLoyQ74uSnYJKTzH0uIJ6y8ezAQAInMkx3xmt9EyLEb90zWwF6Ry3Od3iFHvx039Rw-Hj1CbWYhOXVUDcsG3LNEPlLVpisaYFilNnhuIj2xncJWcsuF2ZnZwa6dtDcuNv_9Izjcu9qPTgwYbGub7J2i2UioajwJ9PW-GF2om-6qg0vVuUlL3sFWfODVpHKTCzi0FGWZH9IZAYq2F2Gq138pafki9uhEEoiWV_4B9M6R2TVNH0RgE3wnSVKlkr0hWXbB11rUQV8ifxjLQDeCefB4A2QB03pl8EEGnScRBnSvX4XwPMObUGmEivoke-_C_nYCN8pRr27WwdAfyHFaYNqqYjiLDjnkMEatz7F_cVjfr6bEvgskzOR6RERej15GfIygxU4F3v7EKZY_6P_8y279vY7oUuCnIpHkMINQ2rbLuAnrAOyIra7q-9oyqe_f08E2IA8brDMUCyCcZXXpyPeJF06Ib1zchk-ixR0lkN2ouzBG2bojHYGyyUzxZzQYACOVReYg56KHHfRgVP8y1pSakip_qVF9SqJ3gXocdiYFq7Po4wxk6ntozLLkQmrvy42PxaI_vVgQTk-KD1jFdA15jd1MWO6Ko_A-TCNDRpiQZtt1kj3Y-1A8mMuNhKkTnfAzhmtLvh5_BKwO7Q-J-D4-jsq28gHob-vke6ybX7IRoYR7i5qdKUaejKjHhmohyjKSOydAA3qO77jy7kE9n47hEuOjQ3lDZJiSOeGEMBeVHgwuTpFiTLDi0DvxjVK1dqbFY1cy7nTTT6K3jcPBQP2FMxUmq7Ruj-9AEz9kf9A_8sreRrm2RbpSi_AzV53fWeC-Jv0FMYNFPKN1de6YzBatYajv04wnkcrJszpbpJAATFVGcIh7v6JpUbwr6JUpPT4uC-7SrpTmBrlGdirZYU3xF_DWv67ZXM-dHlDTD1dI1o74KM7lhSD2BNruLfPU3UXC7spNDbnrV3Sy-uAIin9LwCiOlMsYTBou0lo3VHVV3yecDXAJSpLA-oVEfXGHjzhNndZax1VqpIDWPBR7MtqjAeMXclUgCzGflEfcUOyLSbZOyY1GlTYCQJVhV1qjvEB8NgmhMSldQ06LQLvvFFNu7HdCCroJynCARtKQqd1BOJ0jmddjcff_NEfJ2NAGhxUbNPIr_I1UP-F2HjOVI3_t6TBCD3ybRl-r_M_iRIb2fRgFxAxuLxOgHi3uo1OJqLo0rOOOWUO7JhJ9GKHZVx0C7WXn3C5vSD9qQqt5uHfSONLFj8xf0vLWwaNvQSFt0SSH2AP-2PQVVfaj4R9eStZjZAxpsy5Ls5fxc8DvXy5madcIaNt8WMBfALT1wvlKU0tKKs512RLWTckE_olThrxwFxuZZ5ZLl629QYKS2_XPte2b6BqUFsbxGTf6pecWSuGv49Qt39IIGJ9ftfX25qSu43iwoP6pN-siyQAoA088SOFCLLmlo-1Kp6SSF-w1Jd_HAVmvCeIfyS-UaRg3f3Mjoh7HN2cjgKuj-ZcPr_ogDxjjl7fewvxjAMZb2xHbGERSNd3G-1iurv0A-WvmHEYOp8C-Af8wwgb5Sk4-2ejkmTNRYTT42Jhyvfi5VROBLkTdGRKtnM_v1YFeqgWNJ2uiNK3eeo0tXGomu8gMJZsbKLxKAFW-ZBv65WcJ2IVqihdxjli_6CiAdE5AI3SGJTh1NsXwW0pX9SenVJb4Q_vY7MrfqIYINterrUWp9XzBlU6MjiJ_BKlhRGvvQ6wucxGk5DGiVctURvB8C8OACEU9LXuxr5lCCdoy0-HkebYDaM0OtJ-XU2ImPLmcxcR1OmP6ueqUFXnt8c0Ek1c7eBzI_5SNOFp5HmKiqy151vi5VOaf2kPO135iP4pvA56xB9MhnZU93J27OGuXYrAtGx7cqFoeykP5AGZD-6PsMFYFME6zCiEIquqNQNHnoEbdY5ELh1Qh8p1RfCfmf2fd3PeYopSkeWhYtyTIOc3GuNTVWp87sPk_eWFYsoApBgr8CbSM1GovtOoDFOYGTeaHcAJ1eDpUoHn8fNU7T-6hel6AsygBM4XqJT_CVhthphPCZK89vnCj0eTU5rAjWYKeP5Ta17s1tNKHfjnE_qPGkLO438AsDE1nNNtEO0nR_ZHbE7-2nIBkpY6QBpl_v7qfTPFxbY39NhOiRLmln5ipmkSD90dgyErh5hc59IR8-27DjyR3urZVN0855LLDClo_QvW7bcqItHQDaJhr_DcgHoGTAgyqG1JjJNDiYx1Ek5nZgn9CzufgFUX8FmIFRKLov3sbKxLDEq7QVSMtRYZnkxUs_azZnJ3t6KopFsuv3nVo6en3dniwat_QIHNW2a5HOKjPdgyQ1nbsCDmM0OduHrA9vR5HVhzz4txlmnUyGxrn07tqnaS-1THIVBOOY3sNqzmVLXxX5IIcOlE_gNryowS5ZAbGHlMpNVb4LU3AwRsrY8wqvRtdyIAjzLSrEC3KhkdGXlchoU2208aO3hhLD4EmS9XO8jiGodDgNlY4efJ4igqvi_Fchm-RJoPRbdql5DpJmC2KOkS3VCe0VUK-jwW-JS7z2uVk05Pn4YdBoKp5aq0neNlksFIMW6sgvJPyt-zG-zqGGYe-_xi3sLSWSm4-gEmWM5gZ-MFioh2MOhUZ1NVv33om-MiHOqQe238LvmZ7Tfk-VMZSxbNwJYm_VOcckCenBR4ZRnoQ7kzqXummP3AvtzmPRFpTHaFCSLudL7CRrjyBW4Y68lHd-SZ8dGA47wr4DHfQy7Rr_k3ly2lTCa0JLGMCEGQtj3myIlgJD8ECoy1gBvVBBdjxEHXgWFlyVCSQRd3S5LTVUasX6q6AFPSvSUTNIrp9MekQzpV5SP5Wo9QGfvgiNr0Lzz6saIlGSBqOtqmFNQV9B8Hd_XIK6eI70UD5GXgTYeYx3AwFkD2LbOiHGHUg0Xy3_jzQAl7tJVgZfA05gznPnrDt-Fs_88OXGpoCUwuKMrDX0o15FNqZa-SpZgKFiJwNRKy-Oj2t8bAN7X7V4A5GITuFEgSpOhSnRk7woFs4iTFH6OIcC70yxeyo4l5wp6RfcFIir7cv9pFk0ouCqSVMex3S36lWFwZSA_GQ-bZ3dEaLGQTp_VoBfU8ayZpBEm9qj8t2qh009KTRPidEOphHES7NRGFOJ3_CuUjGX5oohzVDVchsCkDEjOLfMa1ZPK1Hk8Yz49RGB_9dY_5vszv6yC9CBU4ynQYUNDaVWP6uIM9lBcUixBWv3IrWKi83R-bExnrHjThg-AsP-e3sgh5G58MSNA67xZnfHGv3Wm2p5whjVTdtAH91qqRS_1XGdtDKwsfLjhnyf9kSP3-WN-r11_buzg==",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "xgsCa_GSOIqe_uMPyIjw6Q4",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 118,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 14932,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 14932
+   }
+  ],
+  "thoughts_token_count": 1422,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 16472,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only GPU device available on this system."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 32,
+    "max": 99,
+    "reason": "Llama 3.1 8B has 32 transformer layers and comfortably fits in 12GB VRAM; offloading fewer than 32 layers forces CPU execution and drastically degrades performance from ~68 tps to <5 tps."
+   }
+  ],
+  "narrowed_enum": []
+ }
+}

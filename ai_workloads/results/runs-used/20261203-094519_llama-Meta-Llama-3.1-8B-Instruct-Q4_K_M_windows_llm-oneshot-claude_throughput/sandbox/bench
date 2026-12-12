@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""bench [llama bench options] : one benchmark of the fixed workload with your options. Set GGML_* environment
+variables in front of it (GGML_VK_DISABLE_F16=1 ./bench -t 8). Prints the result; every call is logged."""
+import json, os, statistics, subprocess, sys, time
+from datetime import datetime
+LLAMA, MODEL, N_PROMPT, N_GEN, REPS, TIMEOUT = '/mnt/c/Users/USER/llama-b11429-win-vulkan/llama.exe', 'C:\\Users\\USER\\llama-b11429-win-vulkan\\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf', 512, 128, 5, 65
+BASE_TG, T0_FILE, LOG, BUDGET_S = 68.9389856, '/home/USER/llmtune-agent/20261203-094519_llama-Meta-Llama-3.1-8B-Instruct-Q4_K_M_windows_llm-oneshot-claude_throughput/.t0', '/home/USER/llmtune-agent/20261203-094519_llama-Meta-Llama-3.1-8B-Instruct-Q4_K_M_windows_llm-oneshot-claude_throughput/trials.jsonl', 3600.0
+FIXED = {"-m", "--model", "-p", "--n-prompt", "-n", "--n-gen", "-r", "--repetitions", "-d", "--n-depth",
+         "-o", "--output", "-oe", "--output-err", "-pg", "--delay", "-gp"}
+args = sys.argv[1:]
+if bad := [a for a in args if a.split("=")[0] in FIXED]:
+    sys.exit(f"bench: {bad} are part of the fixed workload and cannot be changed")
+if any(a in ("-h", "--help") for a in args):
+    os.execv(LLAMA, [LLAMA, "bench", "--help"])
+if os.environ.get("GGML_VK_PREFER_HOST_MEMORY"):
+    sys.exit("bench: GGML_VK_PREFER_HOST_MEMORY is disabled on this machine")
+env = {k: v for k, v in os.environ.items() if k.startswith("GGML_")}
+if LLAMA.lower().endswith(".exe"):       # Windows llama.exe via WSL interop: only vars listed in WSLENV reach it
+    os.environ["WSLENV"] = ":".join(filter(None, [os.environ.get("WSLENV", "")] + list(env)))
+argv = [LLAMA, "bench", "-m", MODEL, "-p", str(N_PROMPT), "-n", str(N_GEN), "-r", str(REPS), "-o", "json", *args]
+t = time.monotonic()
+m, err = {"ok": False}, None
+try:
+    p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        p.stdout, p.stderr = p.communicate(timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        p.terminate()                     # SIGTERM first, SIGKILL only after 10 s
+        try:
+            p.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.communicate()
+        raise
+    tests = json.loads(p.stdout) if p.returncode == 0 else None
+    if tests is None:
+        err = (p.stderr.strip().splitlines() or ["failed"])[-1]
+    elif len(tests) != 2:
+        err = f"{len(tests)} tests: give one value per option (one configuration per call)"
+    else:
+        pp = next(x for x in tests if x["n_gen"] == 0)
+        tg = next(x for x in tests if x["n_prompt"] == 0)
+        m = {"ok": True, "pp_tps": pp["avg_ts"], "pp_tps_sd": pp["stddev_ts"], "tg_tps": tg["avg_ts"],
+             "tg_tps_sd": tg["stddev_ts"], "ttft_s": N_PROMPT / pp["avg_ts"], "tpot_ms": 1000 / tg["avg_ts"]}
+except subprocess.TimeoutExpired:
+    err = f"timeout ({TIMEOUT} s)"
+except (json.JSONDecodeError, StopIteration, KeyError) as e:
+    err = f"could not parse llama bench output: {e}"
+m["wall_s"] = round(time.monotonic() - t, 1)
+score = m["tg_tps"] / BASE_TG if m["ok"] else 0.0
+n = sum(1 for _ in open(LOG)) if os.path.exists(LOG) else 0
+elapsed = time.time() - float(open(T0_FILE).read())
+rec = {"eval": n + 1, "requestor": "LLMAgent", "config": {"args": args, "env": env}, "changed_vs_default":
+       {**{k: v for k, v in env.items()}, **({"args": " ".join(args)} if args else {})}, "measurement": m,
+       "score": score, "error": err, "elapsed_s": round(elapsed, 2),
+       "finished_at": datetime.now().isoformat(timespec="seconds")}
+with open(LOG, "a") as f:
+    f.write(json.dumps(rec) + "\n")
+if m["ok"]:
+    print(f"generation {m['tg_tps']:.2f} tok/s (sd {m['tg_tps_sd']:.2f}), score {score:.3f} x baseline; "
+          f"prompt processing {m['pp_tps']:.1f} tok/s; {m['wall_s']} s")
+else:
+    print(f"FAILED: {err} ({m['wall_s']} s)")
+print(f"time left: {max(0, BUDGET_S - elapsed) / 60:.1f} min")

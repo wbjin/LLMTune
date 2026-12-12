@@ -1,0 +1,113 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 07:14:14 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=27945",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\"fixed\":[{\"knob\":\"device\",\"value\":\"Vulkan0\",\"reason\":\"Only Vulkan0 is available on this system.\"},{\"knob\":\"no_kv_offload\",\"value\":\"false\",\"reason\":\"Keeping KV cache offloaded to GPU VRAM avoids expensive host transfers and maintains high generation throughput.\"},{\"knob\":\"vk_prefer_host_memory\",\"value\":\"false\",\"reason\":\"The discrete AMD RX 6750 XT has 12GB dedicated VRAM; using host memory slows down tensor operations.\"}],\"narrowed_int\":[{\"knob\":\"n_gpu_layers\",\"min\":32,\"max\":99,\"reason\":\"Llama 3.1 8B has 32 layers. Offloading fewer layers (e.g. 10 or 20) forces processing onto the CPU, dropping throughput from >65 t/s down to 3-4 t/s.\"}],\"narrowed_enum\":[]}",
+      "thought": null,
+      "thought_signature": "EpwjCpkjAVjVB3v89DWZ7YDIgYGWPzncU3u4FS3ZlvAblPAWv3ZkOzubDbyC-XZr1-eLQHR_Qz9m5kGIw7Ad7SIrlJAIa0Mv_NdSjgQBMMmH7SnOe0LFD_s1t4asB4oKyYW1vDYgMAlGpQF00tTXmrlDkhLbBVsFaNcBqkfO4F_eV4xy1PRY8_-OKs6CdL1iZkjip7fTUvPPqC7TPYIkX6b-G16bblAeRK88ZoukkBheJlf1LaZqMl9YNoVdgeHnJ8o_rVEDqBZmqtHjL5-6QPX5hvD6ORvcOHw-mLsgN4lCZhP_ND5K2LhDRuQylu6Ya6TmKwjIvzR7KnqglQm33ZluytioqBrRNIYJYwKBWIE6mG6abQEJlhJRbA4s6628xFNjmG1sI-_iSAznOCKE1bXogmEVuFR5pHBKdLrCR3AzUYBouFEVWrb2m_it9r3yi8J1lhx8JKF79OLW96VkLhPNtTKnqLoat8opXtJ6Pt0ndI6_nrB78D2IdE28XT6fvQJg53eMDgOrhMk1Hcr0hDfFKavwIEsjYHyfH8xklaadout3onuh3JKuurtGR5GPc7GUKpkNBcMsdnebV4q6z6FW0rx8-9i0EnUw7HZ36QzjGL-SCchEk56MhX0duGZ8QrOpNdBB7V7ovne5nK3HZ95GRKCGbkW4DmlQ62iXKiw_bgv6p89dkrXfPEtrp_WBQA325PEyqqyG9_9CZNqZeLMHk3mJU42lyDkPuxFesQZRXGRdv7ib5Lm9eBn_jv303yC_bxU96efDgX2WGKhsuVEn70tmFrgOXrgzplvPJKzz4ZVnNf-nDuEoVILeS0nfbFVj9o6GRfNjEiIue4v0oLvnnShwafqF4GnIm4g8LofoO7U1V-hyMzx7Zu5SWoGKVpQi1HsW2uuQwyEGTPB0v7d1kNXIV1Po0_jocYm10eJHYVEr1lOg1PTXfbihrGQhQ2Gd9ekLGaqLPQk_wbvmnXAKQvkyuOu83F5AkW2WYrFFhGdUjM7bnUQ9haNXo-I2U_r4oGBEwrH0dV1MyndZei-JuXhxemMb4mMauzcxeas34HKh8aPT5_uXk1TL8_Fg02cNB4NBnP3xpTDQP-bvGPoHqqN8Jn7vAvUPE9mBUtyWXjlJkcqgRgstYitPiVNJrzQo7Dj03ITnD1r5Ju4NveaTTRoL6wAbAagjEhvPUpnWhk_XzfoTKlXIpk18CHD8ZUFaP6JYkqqbrgag9a5jprzFdQW_lSfAQZb6UHd3K3cg5bPlL5LJ9D3bv63fbFwrJreBMIr9AYlQOP3OVFN2LgwWaBMaIXT57TFxaE1KuESxNl_8UxFcelzpbYe4WkYiNZ_vQ7SfBB-XXc7V-kTwjEc0BQf5Dh9xPrYUJgXuyakTn3AQa2YegPsEiFU7OLNUCMK6fs-jjVpJBDfCtY8yaHwdWdDb6rA49TPhoJ8aSywzgE9ZKT0ygCOrvfwRGmyJWbn4UwB9mvKs6LEf40B_M6nkjO6js4SQSsqt8ZzL4iwMRW32AXE-RKIZvjHLw2edU3OggoCrtkxVcRAGmO9D4zJ-mg-J6KNKsBlPGudqZ3vXxZI8Q1u8ReYnNb1QxQql7g7icI6Sh1jVdIBcYbgjxSYoADrIwJb8mc6vFNQD8IxH5cv4waONyNR6vMjwicPwIbBmBXoSydUQaGnXr7CJII64SzlsLlXQ2pRjF3ZyaQjltotUa4f__KdgMW76y5XDh7GOQepbtTdh1B3udeBvdh3iZOx7zb1Is6TbamPJAnfBG-lQ1hS0PTTxl7gsqheX9e2npqZ7Ytt8P3TzT1ykZfw8AIidA6kY_20wADQeVtgBKnxX4upeBgCTYNrCd_9OuyMVNK8GaG1Q0_MdlboAMA1s0kwUb3a28K56GaBzUtRse4JPr-vqkr_wceJJEDd-ojfxRtYPxDVlgq0SO8orTOiQz6dP2mWloH5PtPMCUyHaMdFO5pqBLLVBoYc5QyIWma7gJl9TUoX02TYXb_4p2cPEMzJTEaA7luYmsh1DDgqSu29yC8Bk14BH5GwL8zIum8XlW-l_8zw1Apw7D8UDcJJptIwVTLsEUshRXwrWhm6pkgFl4ZV-OzKWa7JyTBjKHzoNXiGLfPmuEzyWC1nrWOC5pzItfByN8WGsX-0Yx4iEJBlJJylJBWwHCkeE2yAf-X_ZPxe9bkqY87j6QKie1mje7HqHYdhvlvJpmZd7QYqYNX92l5dU0GBEU6e_L5sB6xHm2kUoBpXuaydDdVC3ZF6JRCZmGeo3tzHFNWuItcuendxIRbSCaxDbbqtS3AVwGefdL_RjTmKYJah_ZBZ7zPqafI7S5E6Yc_RaJ_kqMOh7PJxJP2Ge9mtjWU-HS2aQGqh0I_LEzzV8xfAp5D1OTOobhecqegPhX9I6pVWMmIUasaFUV0WWVWQgAlX3kmn2VWaaewR_6EFUBfHbTou0Wk4Cq5HaYQujeW0qvXZjdEFi2yfAfrbR2PMx-N431PrI--5wYWUJUYDCPQL_1v6cmrvwmyDjrlpePlEsJ7N9VKvlEgGa2MhBIhWq09DcfOlh1O0dnFhOMqfadjKGqpAPiwrg0Q2y9J-HaiYPd09kGijvFHDvf6WwD7z1P5GXvLnQAX_5-NQ8DcJZYU3QjzwWkCNdLXxNYf7Wd8srtMYPD-7VEyzGQfLRlO915zZo_qxxnPP8GvX8BixwkzrzHmpYDiwEnVdySi_3qqc2UilVEXUUd3qILZuMigNXQH6b5q7qtkG96_Dfcdzct5CfK_H0LbxJQSDhfQRYB16lhwiOhJnKtfFffXjHDEBKuG01DtEDFdDVo1mc7KJZX-WZ7XFHIL5l2qqClJOLAFYujkQczkiZTtBXM087cpdYhmiz13s2RLRL8SpkCTbPGNQ58FK1bnP5KYMg_8uMWWYVls_U9rsTeOF5qGpckmzSWXeS6SbHgTIwe2Omno499Qs6tuJRWiRgTRyXRRyMBChy0SqSLio4k2Rho_GdKzp8nkMNvmXRymLVLUxLzmGQyFP9mEOmdwV5Ahss2di6I5MuMMuGrd7JWihVjQhQ7TM36-Z35VhcJXVKRaowMOWH1JwytHzKkGNpJ_U8kqfGxTtjYoKVEkd7vzxHuDz2fmyajhAwhbPB_2LEcz6L-uceSXborVHg8V6g05XDjwZO0B1T7N50aPzaO5R8WD3GJwzr-MPv-OUzk8xA9sEHX4hSYiKzAEbf7lozJQwUVd1qRjDRTaDoG3qYmN8G9FFCsRpXTwO2jA2IziZI0Z9fYP4oIRfzvUG_rx0Oa1lYGfzla7nK9YoGkVQtaVooa8gPVKPe07hogty__AJ8eJc79cRQ_7AEExtMa8GJ6uJ4W-ZYmJNYnYs1bCtL5KWnXFjJ7V3lJykM_Csa6qed8QdFmjxuP_IzH0o2g0nKMFCEl-J6J-tKMJHpJe9tv9FpKGbRvPmRo9gT2FZshmCB34vOAGtEwKXY5u5mWNc1OSX9PyBAx0ljzwVWnvE9xP3oC330zdS0Cy9bbXjHtpNoa3ZRRO8jFMZXzfxVQ4qr-4by5QiynmSprZo-jlMoUMBBayfQez0S0ZUcnlouNMpgK5AqtBG5Ug-rsggpxP-ZKUF9s-HAk9hVYjsKwnHHB8tntqzeXjEX52N_O60EQLIWREoK4A2bID50wOjQlNpJQGdM3r2FU2wCN2tzHIy5jLVYTMCsqbSUEuVrSKNdVp8b9w7u6B1Fx59Wf7SguNa2jOec6J0mxlNtUYnoKCiRHbTUU9DiFvxeKI3baNQYIcVWE0xQfTXpDdvt8pAuYLsR5fUP4VCmEvPyb5hifEac2D8f718hBXDcOZng_eIubegDn87BCQRU8iW3Lmm49BO04qleI-1AnhO5efVvIc09YUnXe1-xxuK8FxExSCkhvurUIQVt9tajBHhX0HyxSysap3P0XsyjjfULhbDAsaVmK_NpDDDRVhaO-Y4f6-w60H1XvNLalSdBm7h50DunBf63Yww6_vbxtck3OgtB_trZ4jUkitKUCQ3Hr1s248LWV1-wX0bEPO7aVt622fDi0PJ9aXbZbJpENiN3b3LV6zjSrxAdvFw5iQW1Pt85cdYaP8VUZHWx__AM4EDA1m1TjkvN7iO0kCoyojq-Fi25qWGfSXkB5wDtFnT77-GnrmaGCtEJWTofsGF7CzIoIQ2vAkJBlXkjMR7Xf__dPnXIP4kFm7455hLUyLdM7ud7F5D2KTsBhkyFHoI1pmNeRN-y3CRHDERqs1E6uA4t9DBBEe5LFzUdeCcGIbALB4GxNjvh7uj5bDlxBNHY5XDoyZfPrK1B9HpgTxtaxXRe6bXxQgZNqREUdPioSci9rQ1wx8BU6gbFWss-3yCZBFEVZzjZ1hbrSvUxXytbzxSgXqMQhqpqV8m0Gz4Y-8iaQIfpTUgKNraUNNYSJzhlGZY7-GjwQU6XoUAqenxuFk0E4aUxLVIeQvwYsKGdIP6sNtQsKByNkl1BzxK30DDY_P9lE0Tz1Euf4sfdrSRhPhgBjDoqgwnNTpRIHfHJbmwW0cRa7B2FtNHo2SS0oYH8THzjgoX1wkFjl2bpCie70w6GiWRAlPvddClkcab_-WFUc-ZeUPE8RhEL491VJ3nVp-edVjQKQE-HvvOUve6g84T5acXuJe--1ud20yGxftb6svCPUl-UdND9ZZHOfz37P9bHd24UCRDd7SK8UpmXoXVLB_OyV8ht1cVtTAtiJ04MfuH2ZxaEBZJc51bgqoP791guWTO7Uj1AmPW2_9n4np64SKUucLXlyzgj2fJtrYN4Bz_6GXwfSqCWkRzILzXbu6jxjB9ApuezF4xIBNkB_V3uxpBPqzNXoyYOHdz7h_hqWCAgrlVjD9NEso4adnlnAwOvqV8N-O15GPLDMwKojIhQC10lnEEOQiOeALpniolAZUv6-K0tUc-ms_Kc6U7SWC0fS16GXQLfBNPqtTVClU1FEapKlL5D6wgWNd9aF5Q5wS2ALzNyWswfTP2lRGxrLCdB93Gqxncc-3jkzg88TQqMCaINH7pYSKOWgfKpzg11ddNQLHLPWtqJompRiBLvRAciqgZGIH-DMjUqpz8ULl_La63ToI-USIvje1bE6_wSgPrK7VlKUPzwci29Gepw3oeTH8sehAkhloYtKxeLdemzqrxAWlbDSagClXCqR0v7QIYnQ6nyO-Wjh9pPf1yHEKXHg9ElCPKmHDd-Op5ek1A9Nbg_NmW9lM7dHnXet85TMZMQPehgjVGYZSNOLKZSu-4CfnAfHAbYxp12HwdLKGC-bzDPrYRuE7-jc6CHHmU02y5BPm-IqtEALvjQmYCA7AHq5ES1q97FpuMbsK4AyrrrgTtQozQMj_CI7ngRt3UfCpCrwIa-FEwJBJuXDyVM06bkWTnSWwa5q6eNaGGpWGYIICIbdoI0PmVgraAM3fJCMGqDDw6_L-TG1vwgsyAk2GG-jymvCqderquyiJdhmJ7Vb1Cl1kULi907XqxgKKHTW9ws0JsWKpquRHWI1_ZEF3y1CQypDyRxayYc8KBrI-33eBBVvFkqssIIjLkX0JViljSvIcU12ZTX7J4TszpBjTJ-1FUho8T5jFhwMkKYWh4R7zHaDjaDKtPZjQU-wpj_4wIFN5k-ZVwPkDTYbpAkgMAh0Z7XHg7sHJMpdQk6JWyygHtDCfhUkWDzQ5xIKwfSRJCxwbXCBz2VcWpQ6cURDB_SIyjXGvlS17VUDMO6na3Rc6wVJPkeXimdMoNqR0VKmXXSVdFSEGwt5LiTMz2mvzYQ6bYj4tLcxp3xe_D-dp-Tva1a3_rb_2hgnetKMWAWu68s5T64DE0mWiwGkJeyTpimrKIxGiVlitF5G3LepAXIpcZ_Z-Uad3z6skMQ4F5RsHxLUvAguVM2tHEAxssHSUeC9yOkhNmO0roGOEscSr7mTcmihIsjyP52fYWLwPYqgR8QG6I4YcMWiyPYbWd8W9zSDb4slBT0pSd42DBQNyHiNitiK74O70wPJTxI7LjrP9o3-XQ=",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "KiINa7DhFPPV_PUP9qnGqAw",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 200,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 15071,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15071
+   }
+  ],
+  "thoughts_token_count": 1463,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 16734,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Only Vulkan0 is available on this system."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Keeping KV cache offloaded to GPU VRAM avoids expensive host transfers and maintains high generation throughput."
+   },
+   {
+    "knob": "vk_prefer_host_memory",
+    "value": "false",
+    "reason": "The discrete AMD RX 6750 XT has 12GB dedicated VRAM; using host memory slows down tensor operations."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 32,
+    "max": 99,
+    "reason": "Llama 3.1 8B has 32 layers. Offloading fewer layers (e.g. 10 or 20) forces processing onto the CPU, dropping throughput from >65 t/s down to 3-4 t/s."
+   }
+  ],
+  "narrowed_enum": []
+ }
+}

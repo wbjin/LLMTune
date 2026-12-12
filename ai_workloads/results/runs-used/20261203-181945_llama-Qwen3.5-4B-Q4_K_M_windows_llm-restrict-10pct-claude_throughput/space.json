@@ -1,0 +1,62 @@
+{
+  "fixed": {
+    "vk_prefer_host_memory": false,
+    "no_kv_offload": false,
+    "device": "Vulkan0"
+  },
+  "ranges": {
+    "n_gpu_layers": {
+      "min": 36,
+      "max": 99
+    }
+  },
+  "source": {
+    "llm": "claude",
+    "requested_model": "claude-opus-5-5",
+    "model": "claude-opus-5-5",
+    "api_s": 16.421,
+    "input_tokens": 12193,
+    "output_tokens": 1781,
+    "thinking_tokens": 766,
+    "cost_usd": 0.133156,
+    "wall_s": 17.5,
+    "llm_retry_wait_s": 0.0,
+    "call": 1,
+    "at_frac": 0.1,
+    "warmup_frac": 0.1,
+    "warmup_evals": 7,
+    "warmup_s": 186.83,
+    "restrict_at_evals": [
+      7
+    ]
+  },
+  "seeds": [
+    {
+      "threads": 16,
+      "cpu_mask": "0x0",
+      "cpu_strict": false,
+      "poll": 50,
+      "prio": "0",
+      "batch": 2048,
+      "ubatch": 512,
+      "n_gpu_layers": 99,
+      "device": "Vulkan0",
+      "flash_attn": "auto",
+      "no_kv_offload": false,
+      "no_op_offload": false,
+      "no_host": false,
+      "repack": true,
+      "load_mode": "auto",
+      "cpu_tiled_mm": false,
+      "cpu_disable_fusion": false,
+      "vk_prefer_host_memory": false,
+      "vk_disable_host_visible_vidmem": true,
+      "vk_disable_f16": true,
+      "vk_disable_fusion": false,
+      "vk_disable_graph_optimize": false,
+      "vk_disable_async": true,
+      "vk_disable_mmvq": false,
+      "vk_force_mmvq": false
+    }
+  ]
+}

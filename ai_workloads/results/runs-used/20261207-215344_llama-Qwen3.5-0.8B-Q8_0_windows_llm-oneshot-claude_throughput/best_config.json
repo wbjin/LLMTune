@@ -1,0 +1,14 @@
+{
+  "args": [
+    "-fa",
+    "off",
+    "--prio",
+    "3",
+    "-t",
+    "4"
+  ],
+  "env": {
+    "GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM": "1",
+    "GGML_VK_MAX_NODES_PER_SUBMIT": "400"
+  }
+}

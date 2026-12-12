@@ -1,0 +1,17 @@
+{
+  "fixed": {
+    "device": "Vulkan0"
+  },
+  "ranges": {},
+  "source": {
+    "llm": "gemini",
+    "requested_model": "gemini-3.6-flash",
+    "model": "gemini-3.6-flash",
+    "api_s": null,
+    "input_tokens": 4668,
+    "output_tokens": 1121,
+    "thinking_tokens": 1076,
+    "cost_usd": 0.0,
+    "wall_s": 24.4
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "fixed": {
+    "device": "Vulkan0",
+    "no_kv_offload": false,
+    "no_op_offload": false,
+    "vk_disable_f16": false
+  },
+  "ranges": {
+    "n_gpu_layers": {
+      "min": 60,
+      "max": 99
+    },
+    "batch": {
+      "min": 1024,
+      "max": 4096
+    },
+    "ubatch": {
+      "min": 256,
+      "max": 2048
+    },
+    "load_mode": {
+      "values": [
+        "auto",
+        "mmap",
+        "mmap+mlock"
+      ]
+    }
+  },
+  "source": {
+    "llm": "gemini",
+    "requested_model": "gemini-3.6-flash",
+    "model": "gemini-3.6-flash",
+    "api_s": null,
+    "input_tokens": 15189,
+    "output_tokens": 1592,
+    "thinking_tokens": 1071,
+    "cost_usd": 0.0,
+    "wall_s": 9.1
+  }
+}

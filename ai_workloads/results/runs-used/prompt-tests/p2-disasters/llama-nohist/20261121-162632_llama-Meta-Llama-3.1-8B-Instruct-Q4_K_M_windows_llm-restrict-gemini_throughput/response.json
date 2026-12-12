@@ -1,0 +1,134 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Sat, 21 Nov 2026 21:26:48 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=14373",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Only Vulkan0 device is available on this system.\"\n    },\n    {\n      \"knob\": \"no_kv_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Offloading KV cache to host memory creates severe PCIe overhead during token generation.\"\n    },\n    {\n      \"knob\": \"vk_prefer_host_memory\",\n      \"value\": \"false\",\n      \"reason\": \"RX 6750 XT has 12GB of fast GDDR6 VRAM; using host memory drops throughput drastically.\"\n    },\n    {\n      \"knob\": \"no_op_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling GPU op offloading forces execution back to host CPU, hurting overall throughput.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"min\": 32,\n      \"max\": 99,\n      \"reason\": \"The 8B model fits completely in VRAM; offloading fewer than 32 layers severely degrades performance.\"\n    },\n    {\n      \"knob\": \"threads\",\n      \"min\": 2,\n      \"max\": 16,\n      \"reason\": \"Restrict worker threads to physical core count (16) to avoid SMT synchronization overhead.\"\n    }\n  ],\n  \"narrowed_enum\": [\n    {\n      \"knob\": \"load_mode\",\n      \"values\": [\n        \"auto\",\n        \"mmap\",\n        \"none\"\n      ],\n      \"reason\": \"Avoid memory locking (mlock) and direct IO (dio) which can fail or perform inconsistently in WSL2/Windows environments.\"\n    }\n  ]\n}",
+      "thought": null,
+      "thought_signature": "Euw2Cuk2AWkUfRPs7tnd8brOtRu4Yc5m2_lI-PE2poyA8ItXT5Q08b9epL3zAk348ZmsEMjzAZAcceZsBT2KSLc2lMPEf-4ie_j_yFikm0f5jvaKcEO1rAco-LWvdt8USUXXa5c_74M5_SZyg8v8QdpLP1e3HVKZEEDvFKFUwtRs42EcQnx9iAr_S9ZZc7GGwVsFZ4RGSgzAUaPSbd-e2k6eTWZ8-2CN8tAHnsA_gqRlD3u1q3W-v0UX721k51fTRE5brgHXhrXgZIN-WPpCU9Yx4Xq-tOz9E8n71NvSIQ0EUabbvn81ar4N9XT5whXl-hCkbGOnaR89VMEjdh1Aato4RtQRgZbtS_WGXGiZ39t_P2ukBcNuqnJST5fJbjb4vXaPFHn_pEAdRcbAkx8adw7dHrOyFDIiMe115eudGeulJd4XGpb3iKlkVB-TmET99F3P-0eGIUb_tXN0O0RWR5ZqPhLXIT5sN5YX1MI5R-MCIeg1SmLlQ5DCf08bPGr5v9XeNGYpoECnNJxYfm5BVObpCTGCiqcb2hs_KtOCXZabtKeBGprifR2_JqvZpjmUboRy9RFJonbaR8mdHx1gKBjewWG0iiAnxNDcM1dvh43FwDE2WiE8Grvi9zi1sGQK1RKPQmlKJomeVvzMZgTLESG-LggyCJBhV3APLyZFJPXWfmwLiqyIKV0vyvx65w0JacfqdBwqmxk1uztdi31yGbG-PRllY169HYRzxYr0cV6OnUuaRk9_7ypE_gbSE-Kba6ZPdaaThfhUBSz6f8vTLmRAgbEYJGd1pAu45DPZXtIxUP7YPHdFkSi9CmBvEVXbPqwt37rzA5sQ1wS1W86Xn9xKdEe4-0bOv7dojjIRRkm832pLqPfHsGYk6APekr_30Z7HTydlV9MYHO2bQPaMvkc2IzReEP3LbOBV3eAq1gZTeHue8kKE9T3OJHCUekVPEU20-wHPZKT_0w7AsglpWzN5c3eZgM8Cb_sMa2-yzSZAiuqzmmx4IOFO1gtlmeLr_xSFifaG8nVp9U0iPCv7N_zcNxs4ckPTOC9Mw0pwifx36qTPQ8DyrHw3uJ74CZAD5dh3F-8C_rA7sESzWbKlUUKm-_IaydV4gHvxdQTrn20ZhiQh5FXzEN0tLKiB6jyHt0GGaKNdooxamN6B0DP0XXZjUHAVJQ5qVUKLzmPwzhEPgtMfjXyMaDU89b9Rq0ek0sMfD4v-V2oWQsmrUfB_gPU_v67-SG5n5k5xRLPkPSqCePw-4PvkKE2KU7gasR11Heo8A6x90QYmnMuMA_ICE0-I67qHHEFEA1N8Sxy0cLQIzSQX0biwD9WhxY7nnnwTUtRw27p-4JDVzz25fjAZccxL-aUk2hyHE79BRJlRWJ2tZHO9z4w04l5HS4slJ76C6Md03OHk_NEhigHTt-F9XoUsyaR8Ujb3RnvlyTbkaUYMfz50U3OUbLdcObHyjPqEaAesf382-G35IFzAq6ZVhQiB93wQ8qEVejlfnaWtnvk6R7-ZNgKHKbzuD2Ew_bK094rDK9unjE9pBCv2ueD17wJDzJl5I8yoqV_3hm2xnEFhC7epO1HrWShv2nh37bPAp7Q1tdCoJ5_LFPvPrgvAxlrOTCFxwQNiI3lCvYvVu8OciYMZIqp-tEbdSsgakuT2PhVj5k-FtIhf0FQEAMljfu_MOxKhNw7mA075oZrKEskj2PK4XFV_q4uBM2vleijmITANxxsj4Xcd1SQqQIUQoowyMoaiq88wUXonSWTYzRfV1sDsC2Fk4o_1kUWqEKQ43rrrQM3q5p1BaQ0F-Z5-djADztpt_DsAeoL77ztHaBTZagX0dXWBFfrVpCaQI_8T-cjLOokEllGH3YDfFTlmykSpC0f7lMfYjJvxQP9QjxsSTpU-vYdQL1S57HxEBA_EgGWMBSWhkhrw5FmjY-TtWG8MnrILyMvPk_s1e8tkpErah_15NICjGdzUvLDL_sUDYw-rAFSvGltV-DIDn3fI2rVVe-Ujz5iyBtmbXE7E9fjmocQFKCcPjuHgANbFvuWJ-eWrDczlgX_8XpJF94GS-hWsHfZPeQxX2f7OK9rRZJlFZLHmSOZZklWMKAogbxNKDDU8Z4tSV9s7XgpTq49_M4JtQpML_om_iWho1OHYPmuyZUWDstvVYeKxyQn0DlIalSXDv8C_fb3vXEEsjzdKLTPdA_-FxHMLAX23ht_K-jfUm04ggZXz-jK84VmocbagQkTMDen2ZR2Kp4ODb7KWPwb60f7JXEjB2II5zCZ3kzbcmPTqM9g2kLVmWsIMpkmdpTPR3IEOdtUUDxALkF2dwpLJ3cNaU0NBxxVMMhP-lYfSwfP_SAxTlmbZ_ZxAzxo4fdxwHz1BITXtiaL_HonftCM2MNNuo3UYrzv4KaTzyoDrhhbxTXabje4gkG5eEK14QXVsCKLfjNif5bzb_RnRX610tV5TeD9KvofvM32nVD0vqr69SPTdnzM44a-B56AuHRLmf7kLmmyWkHJZjxkjJV-_LPjXS7NTVGP60ZyAd_h4RTcyURKztRw6R6vt-YFOPNvE7PrvFCS6ddzYp6sdPYgOIriNh_reaEIV_-OidHXYCjGwNMF0SFFPyi-qO5fj8zVShK9PGUp__ghJfG4cRh28WJz3QtXdWNQshmYZMY9EsiFSW8uz23dJ1sBTJfffVYgHbm1ysLzNBLxo8e21HwxVh-jePJn0UiYk7WPBaK82b7APs6uNPq4A6JbzJMfRv0cyrJh2-kqcAwsgB5w25YSvEA1_rpcZSUUk6PVZD7IVS1JkEjc6JAgeCFMFsqDdVGBoCmCBF1NuMTEDTqzFxHZpQZaC1rZxHIaulSSPnOBlbzm29WjmTvocYORoTjpigwEuL2krT3VtIsj54OQ2-D_gk4GdotIC0TT8YbR0iBmNKJjUHjr4y07PI4kge5aUlilqhWKvGosa-gpkH1AeGLg2BzFpqvcPfGYHtkR7yLD2xlHLi0hRNRkfzlI1PCeu1kdGC8Orb6WiXsfa8IgCfr6nCWllj5icb_BQA4SWljURTrSUlxpvqVx6S5LNi1ImcvUi793a4c1NpWYSxlaSCSK5XOrnV7vzTFtvNLD3u12cFfzQmnBo1vZBUu6AYqD3pds-cn9us1B4Hqb9u9RFpcksYvEKwTnZW6YysH1-eTBqgVTOJtrDL16VOvsCEhRZIq2CTvctHozGE6Z_mdnLBvcJl3GvOtTdXm24xjsEgYtqxV_xNfrKwFaN7uBvjsq_ODe_Ls6JG2UgYe6wndPQiNgd_Lf5T3x6h-zi3V_CAVWqp9wf44DrBLOe9Qou2hnxFAvSoo8BzNQlGnLo-6awQ-T0doJ1MPYWQ6l96O7SQEYVktXlitA-6ug3mwtfeteuFBqzTDmP34OTPmWn7WXpMaFpSZy9iIVMxVRqCYugaDe2Jl1k-npxnBLmfIyNEb3v8JBD--P7jE5Il2ECsS32vNlnDUR3L1kbNxLnYmEgju23LzXuipcrT3IYj9dhpJdbgbDzkolLcSwHUAb1uhtBaCGIXHXULZk4cIJSy2huozK8KB0YiitbX3oI26Lreem607bQVykDRvix_XtL0umzycXFWVmC92V5EYHEOs90ggBqythesnjeZb-oYSQ1PFl3GIK8PlLLdqslNosG-QviXGf8Cd8ZMs_ITMyn_qYWeEy5a6gceb1sKVtV9qhNW8nu0IFKBzgYjTdmNE9xRlbsQNgn9eUwoHGzSH2vNFJz_G1uSsWvTt2-xulLTf1kysKTltVAnIPh97qvVo-cyF3vw4INlfqj_apG6vaOQmj0lUMBwDZsYpuxtldo-OENllp5OH-jhBqtGWUZ93sRIxt6IgEso2vGtp9rOS3yOXrFomXdw-UuHKCS4xw5_dc1cR5FnE9aEssSb9Bro4pOU3HSjQyKE1FlNHdKmarRw65nCjyVt7YJsjTXCU7J5kbe2PzVWSXzlMl8-z8vAe0TM6g263bD4EKz2Z5pyhnuKmQ0ANxeUb_qjpiDzZDls9gjP1dTWI5p3PefXGbQzC91g2pPDekJjDiRk7GyA163ixyqbLSvbpK5Urwwj7dFUH4TMi0g3OT0EpF1NtbStGZatIS4F3dp7CBhqVs5Xekcr7hzjeyMR1I8wqsjbqiC96SgfVRx7MjNog7IvNFNvYQx_GpVK6PqeSMClSgyqW2wnMgEvYu3-HVE8rptkq5wmygFKSPa8Dq_dp7hrxjSHTDkvdLm-lPrj9Djnz7q9koMIhCW9neyQADqt2vGc3Vb0PY1uK_YZW5ZU9pklfDiJW6qgiHAiEqQB0dKZORgaFXNDqYNEXjlM6Mwu5AlM3EVbjDzh0r3CC6hgzL7keqaXYZd0uY9i-twgSjndMl6rS-gTGmERLamhRAGH4vSVH9dmCO_cfykzRbqcuMSmqbRls4aKhCd20bapVShVhJbwxkKuvQxp2y5bc5VlxvxSrHsutd80XDRnvFlhCb38zPq-u3MEsXnt69F1Yjc_dkI618nbalgrR58K68SDxT3Ma4chajgWF8jrA7TgrAp4DaEY4hjd6hz_fWZrGjq1zG5uPlQYprAxzbw26NGK8vHcmmslwxmNp2jUkWnm7Z2GzJJ-8nZVNnfox_IuEOT5R4B-SIv91arWpT6rkQmBJGU_CRQq5pOK9U0e85-IlIsgFnInQh-swLOvI6fawhXq6fUPHPCaiUTJjlAGs-fta3Wdl_iT5v7mQ8iv7QDRgGLse3rDye56wjFoO3Kj7wcOYsp7NlI9TDoJq-uAL1obyt1FzkpupsyF-1_bQO73oePzRBNx4PpwujUz_nBuS8Njd30ZVShyyuyufNu3aOXV9435YfYgDCl4F95VqXVFcaAkho7sHalKTUd9zA7DGWGn_8xo8igHjvOQoNG-mrjRd97kpokn_XDL5RzSTCfkkar6hI48kdUSpb1Jo8oVkk0I1Uk4OdOGf4-VOL2tw_ZlYSzeJZwmqEldmXC8XE8V4qZbyF0uN41OGET9ZL_jFlmHertzZnQJCLbG7QliUd4nf1Dip3zIGZHo4MwUpiXn-S0Z3zQf6RZe41elbIlZgnHGyweYmUp3LvijOIn-4H5R8nbcvNIRYJBB_FIwYjV3LPjvkMkfb8TpWNrep6ZbfAijYIwrxSWZIEEHiUt9lOvnQbxhc2V7l1mPxQtHSqltrw7H3-Hp54Jo9kQYCtJlw3tUHlJPFdQkLgaAiXzRjQMKI4OQMCfCwxcxVARpHM_dJH6IB9EGUawrto2eTO-19YwjSjEs21U5nfwU2mHB3z--aYKVAeQ9lSQZ098-wsS5t615lBztCmsyZjiW2pCFih4WQQ_FblGipzN7MWza3KibZ1z1qGdzXMmQJFGjZkWzxyCQEliWT93m8tyR0jD2jFhIxoOJghVoiMZzRDQNjUDetPV-4_X5Fd_BysSz-CoNTslH5f2FjO2la561FWqTWBFvD_6S6STfkDT3PFZavGq0DBscmEAyXEwaYHjHqK1GWWYXfxCu4LxsgYM9Q0nymIcrh_Ml_L-jW3zXXNbN1_feJ6y6_lpim4gl7R4BxAks8m3Wsup6jQhw156r4jjlhsowiLwl1M0x1Z2E557gV6WirlWi-HH8QNTWQbJ8UPyJmj-bjyxiqTlCe01E2X21MMGvnlPfuQ_hL_M3WgvkLFYb5ojZiQYXIVdk2dxp7wWy-yxzPhfkYYETR4PFhCG2womhD647E-TbMSaGJaQVEa-jx5G9IhOrDr7HHEoxM3O92oDXWi0h9VlvXcApN358kq6FTiOgKTekdQPtBdFnUHnsCQAFxG0VFiuFKjHxYLVUU0BHcbkrRLp9fvZ-V1GJUFR1Bzo2lfFMqVb1A3h8KB_ChMgMTZ5s_kFQ6j95FKTJwvBgZ4IUwo5VIVpK4AbLOchXUdDmIi5x6Sfgh206v6VSkusOccoUvd1ptfCvA4VlU-Ds6bruhjlQBeh9tD4KIa8D9lRboekj-kp7HEOCDuIuwC5W56SPtU41pXuuvHyvR_k1gXzndOJi9rUxJ-oaLYx8pQoAMCAo5Dnh5uNpyuJWueGA0MwjGTZA3albNag529JrBBuRSEv26fKa3QtHojr9ycFeehkB0fHWaTSA5WcV51JxsiIbg6gX-eBoeebkub_rKAONCvLOClsGgfPSmjOiLJbQa0sAMsdrjgLUTW7JFZZBsagSl4pmDsEbCXfyW8pEez0hD-USJkj3YXi2wX6xBbeelZ_P-8IgSjWnBJ3RZRG-hUjigBqW8v3EcMuy8R_8C-_w9djs6b6qAbz3U-xYg7ob8SHFuiR5Jv5PyCGlHwTuRZwg3oybgASB3Kw-iQwfeb3vVDcGUqPFqksnUydOl1O0b04bbxU-RHAXIdoZbz6vOiu_r_8_shRt-u57BltO423ksqeHBMbwFLNMfMByQycazyhyVeMkdBQYbrhs8os7TDR59BA5Y2InYlCZ_6LvMpGspYf1hjoJuvFGA4aVWzu2hZJFin9G6g2qL6YO_jDkYprLDVcUhNeLwqgLbQ0zU6Ie_1ck3TT_KN7y8Co6Iw0ybTZfX_aKVI0VpYNl7snsWdmnXaBGdHRun8TJ9GpOzykRIUELISrXEmMIWTv3TPFmvYC6i47iPah3JUr-M479sO_Bl06l8z0CuO_va8vxXaAtXUFf2czNa4CsmDCUVcvtgUTuPQlyWZ4TG1s_0aSJU1wWGn36le33ZvxPpPPi-bPgX0TcoiPtjBnV9XJx-Jpe4-ADxm8PCHsSfCP0nVxIDq4o0sR3IC-yn7zfHNmZ60q1D4f5T7lrIIakwH0UJyHcMbPbnKH67QJ7I4VKiwNhG6OK-nMrOuU9oq_yKCkSEVgaT-PB-lXEXoNnmqxDTUKfCD2eicQflZVQXdnLBb6eMpvw0G1eL8MtgLn6K-UO3PUqOG8QVbb146xj3dHJ-3_cTwMmkg-jPqMqBO3lnNtUxaUWFK08pV4MUjL9yHgY-Lv1eapC9Hgca-z8YtB-ieCDSpwTSCfzJao8gN_o2e0bo7yk6nLwAXOiPYYw_HLMef87wtxYdDsT9WUOckJYP9tNMVMPeYztbiy_xWcc-r1Jkz8hVTiWiVIHdi7TnOIDWqGvEsLcXgWPM4QlPFxB9nGHaEnV2IhIe4hBzlk2k-Fnzy9wUK1OpMIZ9dU6rpJNPCkIQUHOYP362ycA3m8u2kz14x8zZGjZEGTFGn7iP2MU71T-MaE6LZ9bQVxdoi5gVRWwZtW5NzLreMMrNEWP_BDf-at6r2kImxDs4Gzb1KcFdmSB_0dbqX-4D-vOeX4I6vYkDzAH08uQgML9_l8Msc3hPPJPybI4Ef2JiOK-5OHnzN4l6wrRVzg60Z87d235GrAGmoUMQX1cvFDvYYeDZ_H-Y80AY1P2UEFZzeFUWXkOC9YCR-DSVxgsPdrUINnPpFQt12W9PQUTzARMCIxtBOw-dISej9eR_S00IFMRgGT2PcwNL5NXmftN1xQ4r3QsDJ05McTyqfSEZwLBSeYASO6VkqLanRP1RHN2-WQ1-1DJXxTef7D9xE2I12uEVZFJSzLyhC6pdVXBi-bDCWxBewO0_meW6zYYoDm0fw1deBGyKUqaLOCGckqFF_4HCiC2WiByCJk-19bZFibkt_robi30FjMep7NGpNvsytiPj5lvQizVQR2ZfR6EoYxEQmHO5iqLPXOI_oNTlxv0XRJBvuMg1IzfHtOpgCaOSkZn2Trsw_vm2l21svJ2gCTp5IXGWLM9E7hYB0vRd_r-xH2e0H9mhnFAXyGuCMNZC7bFE-AwjuV1_Q7AHjT9SopFuaazPn183MSCIOqQ_kxap8GIkdwQnoZ2qIJRsX1gMxpxh814PbhRMiikBfLbx1QyPhzIBHnOO4WC99Hj_4kbajZWGnlVDsOHIa0Z-GxfPfiBPmPxiKUhLYUsN6b8uB8aH7Y0SJ6WcPZIINKY5IYWD4d4jwo6k6x6foajOHo0Ax9oCQLAay9Mro7hDK6VRC7dq8M9ERD6_BPTPhiqew_WuVnDU__ZnT8D2ApEpYC6mWrbBOTwLQk2lWDY8gMfhhKHZ0Nd99aLOrVKjaaNXN8N8JQH8WsrxOJ2GV-LczXscF8JI5JZKimVetcC1vFaqsM6V68es_kQEXQmBvfhw10ccFqX6wC_Ked6o6dRenZlm7_JDOes4xFgzYv2sBDU6NRQtqOimUhaTv3EJ1TDL-JpM6qRtknaulgc735QxfRNWu3vggUiRPEfCI7RVIQKeQHH5E6J1cH70PmHrqm1xCHaNt4DNDWNgAHPdmBEl9YC7xX0li_z-dtcHPHQESJciW77rvvft0JhbdpcMgEslh49ohGlFKMExuwNAP3fyrCMAm167UYuG18VVU45zVkZEMuBbirkrgbIz2FwXyNSf77MZttYtSxzx08loh4pZ-2P4p7rfFYsZ1APlkMQ01MAaYLeBaSrYpRRI7GZC2ncgZVo8HhbHkN8GZRzTCJ-QNHmZWA26CBb_nHBq2UrZA8IVIpEIyqMELd9AF0AZ-G8AE0knlSj5nVhfZzmg3BdIODdKvqHw9YlLyY_vS2n6Fj4cbq9RykWvp_BnbfTOlI9K3brTrrnuGAlcfiHjZbOUbYaX6qzT69pkdE8s3ibhZiqXrRnxg9Df8HBaHzFTveKZtfR3AhIQiDTR31kkAAH2uqspLIG8Y8xkhLdgLcT4UjwuKs-29rJEdBU6Pz3tqKO5zepQoQXNxvvpIO7qRI31NRZeEDPnOO7JOMqRbamOnvnbhDSZeKeB1Z0l4TaCpSQbTseIDGAoQXGSrCiLd86OTe7SMd9T3MnnHyYCxCU-AABckS_EczDqH0OnMGDhp1RdIrSGrksgtN4__LwMym0Ake3OHLkNwjjOr2GXcSS0P5u4_BwSnmmqN7TblZ1BeiRVovcL1AvPiyktoHEaWYRDX1nw-lRIFUBZy7jJxrbIKzO2VyJhyalUI5QSzctkAm7SWWiu6zG5uzPz_0Ow2zOsqqGlOUpr1N15fp05E5U6fm4UeBFa0kakbSSAFFoLiwMUuWazwHNr9L0MJ-vT3dnw_uUwYni-BNbJ7PNp36jqwSAR8HqWvTEllT--7ovA2cW5v-tMqqoUM3b4zmHRvs9bAYWZzuBAIZEFM0jzMm3eJQfXVxTyVyMzi6u4wAqARv_UQr0_YEnyGjCNWhC-xO-LPiM0q98ZrJf0t_G3gMhlOtEno2b_eNgNoxw0z2WEH-tTsDVSpdkO3n8D7ceJu1uakXOLj6YI0SyfiU2L6BYf406oWZ8oAtjoGsCIncFpaUCjDBjuNrgz1KbaBhFvTgqRFCMdYuhIh9II7wEZY9XlvKbqT0E2mTyXd5VHnv_vCy",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "iQwCa6OtMaCQ_uMP8PjWgAs",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 437,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 4579,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4579
+   }
+  ],
+  "thoughts_token_count": 2135,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 7151,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Only Vulkan0 device is available on this system."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Offloading KV cache to host memory creates severe PCIe overhead during token generation."
+   },
+   {
+    "knob": "vk_prefer_host_memory",
+    "value": "false",
+    "reason": "RX 6750 XT has 12GB of fast GDDR6 VRAM; using host memory drops throughput drastically."
+   },
+   {
+    "knob": "no_op_offload",
+    "value": "false",
+    "reason": "Disabling GPU op offloading forces execution back to host CPU, hurting overall throughput."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 32,
+    "max": 99,
+    "reason": "The 8B model fits completely in VRAM; offloading fewer than 32 layers severely degrades performance."
+   },
+   {
+    "knob": "threads",
+    "min": 2,
+    "max": 16,
+    "reason": "Restrict worker threads to physical core count (16) to avoid SMT synchronization overhead."
+   }
+  ],
+  "narrowed_enum": [
+   {
+    "knob": "load_mode",
+    "values": [
+     "auto",
+     "mmap",
+     "none"
+    ],
+    "reason": "Avoid memory locking (mlock) and direct IO (dio) which can fail or perform inconsistently in WSL2/Windows environments."
+   }
+  ]
+ }
+}

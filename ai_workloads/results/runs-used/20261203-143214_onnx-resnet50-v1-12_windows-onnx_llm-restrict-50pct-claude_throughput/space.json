@@ -1,0 +1,55 @@
+{
+  "fixed": {
+    "ep": "dml",
+    "fix_batch_dim": true,
+    "io_binding": true
+  },
+  "ranges": {
+    "graph_opt": {
+      "values": [
+        "extended",
+        "all"
+      ]
+    }
+  },
+  "source": {
+    "llm": "claude",
+    "requested_model": "claude-opus-5-5",
+    "model": "claude-opus-5-5",
+    "api_s": 10.832,
+    "input_tokens": 38767,
+    "output_tokens": 1208,
+    "thinking_tokens": 755,
+    "cost_usd": 0.32158180000000003,
+    "wall_s": 12.1,
+    "llm_retry_wait_s": 0.0,
+    "call": 1,
+    "at_frac": 0.5,
+    "warmup_frac": 0.5,
+    "warmup_evals": 45,
+    "warmup_s": 912.19,
+    "restrict_at_evals": [
+      45
+    ]
+  },
+  "seeds": [
+    {
+      "ep": "dml",
+      "intra_op_threads": 24,
+      "inter_op_threads": 14,
+      "execution_mode": "parallel",
+      "graph_opt": "extended",
+      "mem_pattern": false,
+      "cpu_mem_arena": false,
+      "allow_spinning": false,
+      "dynamic_block_base": 12,
+      "disable_prepacking": false,
+      "fix_batch_dim": true,
+      "io_binding": true,
+      "dml_perf_pref": "minimum_power",
+      "dml_disable_metacommands": true,
+      "dml_disable_graph_fusion": true,
+      "prio": "high"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Sat, 21 Nov 2026 21:24:24 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=26762",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Vulkan0 is the only available GPU execution target on this platform.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"batch\",\n      \"min\": 256,\n      \"max\": 4096,\n      \"reason\": \"Very small logical batch sizes cause frequent constraint violations with ubatch and reduce throughput.\"\n    },\n    {\n      \"knob\": \"ubatch\",\n      \"min\": 128,\n      \"max\": 2048,\n      \"reason\": \"Higher micro-batch sizes improve prompt processing and overall execution pipeline performance.\"\n    }\n  ],\n  \"narrowed_enum\": []\n}",
+      "thought": null,
+      "thought_signature": "Eo8hCowhAWkUfRO8DWVZDLd2HiLth8R0xRQ5opn8oiigZ1BYNU7rIePKnmx7hP7YnbP6g1soHAjw3g5lhdTHJeSvluH8jVMuPfhpLYvyewnxZug3UR0PAWB5MHVt85bwen2ha4RL1Xf9HLzu_nfGAV6ckrYBNMqUDll_QjEGMldzOE3qhIv5F8NFf-ukNzTJZH6yXw5QUHw8X6wZwxyP2jwUOqLiRK7nhZkorZ-UuwZ2VAeMtOX7g2UDsfOfppeQ-jsPNm27aJclR5PAqe56aSdXYQyzqf8uyg1NHakz89yjwjtOBNGS3idBN0qyv5O_Oi6boY2riLNzn_sfv3WUzQEc-VRc9pzZBWIjHREWBnW2yRml6h0wMx-wifnrLG-q9ogj2kBOiW_hVVFI7qj-DHWdBM-T0FNuWL3Ig6O-yIDkGojY6FOYJN1Q2mpbH4iDZuplPVdkaXASjKP-iJ8hUiPPIR8gMc5zIBBDkxiFxz2c7CPxXM-fl_xVV8kYcflIHQ422rNHbonSedIdC_nteaJbmaPa6cjs0EidGady1Zvo0FODtsgLnJ_LTMZZDG64iC5f8od-NeyePLBZLLgG2DnBXGIdf6OsJye-ap_ArCmC9v9CUegG5JRkdSlK1tj5hYxT0_JsoMkrTABy-kMWYUUVW_rpMisZVGPgYTMP0BKk3YHJOZq5TDJBl7CXNJGrOs_-2IuJP9aQyDFauOeI6bL_Ym8Y2mDtZJ8NC9VhKYF2Cc7LFqJHBpztDywmd7zsVyiQooEQJOhWY961a9yx5cQzqTM00Wgj0kwLc_dYUn9d4jpXZMgrSKIGRlLSaYj1bzRIsvJDpLaVgBUKzuen8aHePW-D94GZwJqapkNL7cUyoyEKsklR5ZSo36LSD4Wof-mNuYdjdaQSF-9YwPpy7MtzQK8FHtjOZTtS-J_DC9iUWOa19n41ZBFf-jQUhG9hPeH-6YTz8-vYKcIlri6zgWIeN3bH73mgCVmBS2uWClLJUVq3keVXOsB--urcBJUgdWt02ZJynaYxmustFLHI2-vTYGxlqKh2oproyiZGyO_SJWdHhif9WG4ES8SzBDNT6cvFrmhqHPMc2ZVm6yUAq3cLKZlKrH4YW5vG_VHXynguSRj511aKI7qTzoTcPJuGTIW-0RJTQIBD3MCqDO4TZIvabL9sE_oAVWvkSV57fTQR6UvP71vP_a-atccyRw_InzP_pBQL0MYdVCHbFmJyUs72Qm8xKQ427tC5BifNODBrII9hOLImjoYINKi5kcPIRxQmmPQGOilSVfyfFhVBF9ccfVa6OKH2e-E2EBDObrwhb85LiN867mOWkwEI5D0pkp1TU62a4Vw5Q7OtSKSm1QRrDNU6_D6UKK_Fn1CD-45MC6y6xdSqafEoXKNGfs5wtu7OCMNpjDIEk542P_ELPMYUewC-zqQzBl9XB0eNSpaScWntzya0MGQV43K7lYSZE_8ckMxuMMjGc1bRj58_qubC-LMXsB7OuEd7HptyxoJSHHTpyC4dkAur9ll6moRklGytf4vsgO3cHhM6LdWBzoWRYYptVYSYA0h3ipD4tVEmCu3yOL-avtJV_r9J0lB-CPzqxZE1TFtF_6iBAhxxh01KBV8CkV9Ju5Cba3eGJVUg_snhaRxKTzXIDcEhKrL9dS2pOLG-gJZyGSlRsU_wlW4qeTU2Oses17i_-ke_Gai-46NM5lfEeY1eRu7irdUyoByVwjZwO-Hh4MktQfs5MtXp4363XwK-nYZBqUR768y19F0dGCLmq2hO2dtZWJHPGX11F35UYylwPwGGZKGLHInRWRkDRJo0-KjKRzqaSVhL7JGYWX62ntXEPl4Xg8wF6a7gzFjFz8i-jsBsXmrO9IeGAvMtB00WLuddJcvDx2m4lSZGzuyYhGfRw43v3SN_CVLdSzsfb8Gjen9oQ49QSVvb3IxfqsX8yeg_s0sKXnAER3ihS42YouAfCvPaqginInmakjyW2JTU1ZxKVS5eo4CPfJvbx8L3FPDeUL2BtzBmjdIO5Xgl5XpUPWO2w5gq0kL41z9ox3-4-7oA2Q2aAXfp7_-7vN0Llx6yqu8Zk79KpK5OYSOsUwAA2leyi9zBTYUlRhnR2jwKb86x9fxbHgXbk1NVw_UoMTFkJmLC_FhevMS05-zZRwqsq1yInrWRhkB8hDACg3p0b8T5zyx9BhUPt3Xqs6Pka0CEFGjT-cBcjNBPZ2OWcb3SBbYMNGTJ4JcnU3axpdHw0IXWlKZ9lCXNk3169vMbvU6sDsAg2vu67BzB5Vr74poTdF2JN2kTvqcW9MYogdqlDjDu5nBLu7WCpQuMnMoP2iVEGCzcsvAN61mY8kfItn4yDZfEyGwfU0u2THmZSorQ5XQ_nccyxP7LJKGt02iE8moR2R2aJFdjBCtGPeUByakhNP29SPiVvySUiI-zZ4r1mSouznZkAHsikt-M6eLX0ctdRqSE3opzaozd64Nh_hZ7om2SjDC-xj0JiqZWixQ0iPhFWlFyfa0ZpiTVeHkbFU36bJn9xz3WNTjt2BrXUtdCOid1SigfM7ty1Txqhfj91IH4l1u9gmAByZ6no_IH4Q48qenqC5oZs4kn0rnB-jXk1ARCx1zb1ybl8nqWU0-AT9HvwVPFWt38vZp96Ra3gwNQ_z0cOmEUfObNUJeT6eOIlG-67Kbsn_Pn5jj1du70JqqOo-dyxmP9RkzbOurpr7i6eRBWWat9oFClKZb3I8CVfbZy3y1wH2GdQm0U1alWEETr5H4Oktzu1wReTbSjycPjViag-2sZb9UQkxEXIIyUZP50CnSBezaV3VrJF20ScxUCq5Ne_VlijJL00-bMtlKnXEjz-0ra795mnqm5JJzS2Y67BoSyuUvr4lxDTCUn2CtuHprtb0Jindc2GdndI82xZroERtCx4hn-qHjKj5zuwg3eU4cliiQ0vFrFUIdV7wPxGl4cWhOnbrGBrVRARyVptnKdMpZQgwOAx3z7yKlpoYtEI9FsQhT5bDdG3D8vUSxGolxXb15bZiJNpB18jOj5whHkRV4U-1WHni_lnmmnzUFecCklSZ4Smm-lVDDHIRGxdobxJ8Wacod48ntb7mfZmYHy31yBkd4ZZDRvXjDEPp2mJDJU9oWeYlOtgjVxGaBYo43YdYqBbkswgdWq2BK7Kz6OERet0SrmFSopvahS80ZQLYBWdcuFqJX0tox1rIEyEFBK4OOekHmhA_v9Hh5YkryK0VYbMKScyXwTKS9SnfWCsfb8cnoWPx4hSlKKrHqMC9fi6QwUF7Fzm5XsXtfOJDOmP4LYisDVZ0FkgkVlyOz29ToWp7Efqs1vGGbB9_orqNhaMsVCUKUdtYvKyC70KYvO-NnxjEjQpzwSWyY438VPg1VhHU0HpbcZ8o8T37GMQqvZBNYYH_lP5xJ2MEZ8Mm0pi2HJcKFGjquNfRaXgM7wY3o0Miniw2Tyo-Ll9641v9pjEDn83ypGLrXQIH3jt3MC9ZUHsUkTeSGZn9VZqgintuy6Etnc8KLUT63s_veypc5E8eRC-2mJrl2whrvOX5onBmL-wbHHPZ7BOKU_cl7YQz0oOgHYr878GkFf8rVvjqTmSI-alYB2G6P37sIuEyLRdeq1c7-bW7pyvaYI-Lwe1WBUZJizRo4JjtsFdB-l5KQqggplpm8j4b--M6HZBXP47uNEDf0GfH3d8xCbiQZehjX1s-C4RoO_sorcUISkeT5DDQ4jLW4nheUT9Hx7GkMSCxsFp4mBjTWReSWdWi-JW3iPXTnQml5-LNOlItwdj4fPNnb3uWWIplyx6LhAXpawR13zIhZ0OVAZKuiZ2qBQJErSXkKDmq5R8MCY5SwPaPe5Vd1HXOi0kON3O-VKvdNubR9IoqlerW4IOeCL-aOodDd3dGWFJ8NrV5v0zI1DVn6iqwzqA4NCWu2B1u7qu12Z7UqcpB5mrSAW4Z4B31BEhMSIVUXmoHVm7LRasP5aWcMqThzQOxXDWjhWwQSuYZCkqX1631QVvI3I2yhwlA15oomfxd89mRm6RH_cwd1IFny4f0Xtg15jevdVQbjscsAm3vAZGUgaTLPjlZ5ZDKcxNAQSqUwlREfgTrj_3xsy5NpsZ8DL-0R0_UJK1PSQZe-kRGCa1kiIqgzNMQgGvGFzNydUotjb0l9sYDus7WYQW0uKpqs6V8zZvaBeDrrCvvt4_0SpOK-XnZB-tPjZUCJNEXUAbwazRCEnRrWU22dH7HNvUuolW6PeLD1wbtOjjgIMBdsH_F4pQ4G3-qErZ0WTtt8pKcbtyD7RfCStqYyGzqBucOStYoJs0VHYP-VyO3kf9As_X02lJe2ob4vfCuSvvqCGXZ9_u0UhJpAnZiB54S7R_XCvHmvKxG4rLsNZDfVkzlA0hp-E4xiTwkiMSe9ve5zU_Vp29fRufmLJKEa0OhjDPoL7QNnvTuGWGB7UQVSqISln0iE17006wJ3_b5PivUuKTGRp6K24PHDFAFw_BQ4mvxvgS9lRXVJT24YuwUrNSpW2avFJldbpkCEb13MJT_F68jY_WFujKlQQAKoVxU-1WKt7otT-_2BIxvlpuzTqMYrf_UD-s_oP5LAr6xuaRBOBovzMEKMRxmO_hehUctuZffPGicxX39iWeuPOjAbguQtDaUV75tScYn0nYAiPuL-JMaByDWa5dPmjj7GeAF2VXSM92NT2lpfqi6F_A4G4WtyetWh6AlJiUD_uHgzBgYIG8PAFgMUo-hPH3AQTskm0Ul_xW0q4yNQ8bjOPC0wKbhgNwDJKYnLAbkhBLjJdBw9qdFFWmVUunfOKHRwGtM_bmzZxK9zYaRb8ImaSm27SFieenX1zNQMDLuhjJnBnHQzxy36fUcoePz1mC2lhEPIfuS0Qg98bFuB1pXqXYSySjeDxJ3wiKQ94nbvET6mBO4OxQq5y549PDYNuVEtRFTaFDtY9D87fAXRkq-0V5AG2QwTXe78ENJyFziXErwPQY4YL_gUjQ185S_z-1LTxzc3F4TyLSErQmj3HsIn6DNER06GYaZQFkADxaChOw8z8dS_NS7E3LYQ4dpBJBRWjr7B_6VnlNcAewFNRUoZNHuC-EyMoum3OjbWgRFWj_c1rLDI7jTHkWg9LNvQ_P2Ew89nHyUYpPSMapBwR8fWOR2FEN0J8mJbTpOYNG4m2UFZ8NGKFLXMPHaUTYYLs0oW77rWT2SKXN5NUw2tIHsNg0Hb3WcGchNNARXWKhMrvi-T_WgTIrkE0nfam06mYHYYeqasvU_iYcLwHtoGhehtqdSXK0BmSsNz8Pw1Cszo_rFfGD1VF68RKpCVtjElVgxrZsyV1xRVPnTK1l4xmu0Wd8tvlrrZw1uTy9BscPfPdKTVuA8iLvUpEMVgHh8U4Q8NbYbUUJ1HoXujQBvjmlSMdoI623vRumS2nwrK3J_YlFkmBX3I0BJDXiae08KYWqut61SPpgAGbY8WYEO1kp6_fQeI-b5Dsg4a5Q1WBQTlyfxaiJ5QImTRJ1UI95PM3LUM5rxCUNDD0kAjP0essuXh04voAoU-uaoIApQBlmTIY1DHfxcA0DNCkwjFB1mWpiu1Ows93WhoLiFzSoyxLDE7pXbUWBT7bJGePygstcZ8kV82WEBL2MeBaoCuHsv-peEi-5Hk1Vpv4",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "7gsCa7eHEsb5-sAPwazVuQk",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 193,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 15344,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15344
+   }
+  ],
+  "thoughts_token_count": 1502,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 17039,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only available GPU execution target on this platform."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "batch",
+    "min": 256,
+    "max": 4096,
+    "reason": "Very small logical batch sizes cause frequent constraint violations with ubatch and reduce throughput."
+   },
+   {
+    "knob": "ubatch",
+    "min": 128,
+    "max": 2048,
+    "reason": "Higher micro-batch sizes improve prompt processing and overall execution pipeline performance."
+   }
+  ],
+  "narrowed_enum": []
+ }
+}

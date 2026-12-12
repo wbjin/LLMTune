@@ -1,0 +1,1 @@
+GGML_VK_MAX_NODES_PER_SUBMIT=200 GGML_VK_FORCE_MMVQ=1 ./bench -fa off -t 1 --prio 1

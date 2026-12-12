@@ -1,0 +1,34 @@
+# split from runs/evening-20261130/log.txt
+output   : <project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput/warmup
+========================================================================
+[opentune-base] eval   1 (seed): score 0.995 (best 0.995) | gen   97.05 tok/s | prompt   5932.5 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    8 s
+                                 changed vs default: nothing
+[opentune-base] eval   2 (NormalGreedyMutation): score 0.153 (best 0.995) | gen   14.97 tok/s | prompt    288.7 tok/s | TTFT  1.773 s |   66.8 ms/token | wall   55 s
+                                                 changed vs default: {'threads': 19, 'poll': 35, 'batch': 32, 'ubatch': 32, 'n_gpu_layers': 24, 'no_op_offload': True, 'no_host': True, 'cpu_tiled_mm': True, 'cpu_disable_fusion': True, 'vk_prefer_host_memory': True, 'vk_disable_host_visible_vidmem': True, 'vk_disable_f16': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'vk_force_mmvq': True}
+[opentune-base] eval   3 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                     changed vs default: {'vk_disable_host_visible_vidmem': True, 'vk_disable_fusion': True, 'repack': False, 'threads': 13, 'cpu_strict': True, 'flash_attn': 'off', 'poll': 4, 'load_mode': 'none', 'vk_prefer_host_memory': True, 'ubatch': 1024, 'prio': '1', 'cpu_mask': '0xFFFF', 'vk_disable_async': True, 'no_kv_offload': True, 'batch': 128, 'n_gpu_layers': 96}
+[opentune-base] eval   4 (UniformGreedyMutation): score 0.214 (best 0.995) | gen   20.87 tok/s | prompt    350.6 tok/s | TTFT  1.460 s |   47.9 ms/token | wall   40 s
+                                                  changed vs default: {'vk_disable_host_visible_vidmem': True, 'vk_disable_mmvq': True, 'repack': False, 'threads': 12, 'cpu_disable_fusion': True, 'flash_attn': 'off', 'poll': 89, 'load_mode': 'none', 'vk_prefer_host_memory': True, 'ubatch': 64, 'prio': '2', 'vk_disable_async': True, 'no_host': True, 'n_gpu_layers': 8}
+[   149s]    INFO opentuner.search.plugin.DisplayPlugin: tests=4, best #404, cost time=8.4075, accuracy=0.9946, found by seed
+[opentune-base] eval   5 (RandomNelderMead): SKIPPED/FAILED: constraint: ubatch > batch
+                                             changed vs default: {'ubatch': 1024, 'load_mode': 'none', 'batch': 128, 'no_host': True, 'threads': 14, 'vk_disable_mmvq': True, 'cpu_tiled_mm': True, 'prio': '2', 'vk_disable_host_visible_vidmem': True, 'vk_prefer_host_memory': True, 'vk_disable_graph_optimize': True, 'n_gpu_layers': 56, 'poll': 62, 'cpu_disable_fusion': True}
+[opentune-base] eval   6 (RandomNelderMead): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                             changed vs default: {'ubatch': 32, 'load_mode': 'mmap', 'batch': 1024, 'no_host': True, 'threads': 1, 'vk_force_mmvq': True, 'vk_disable_mmvq': True, 'cpu_tiled_mm': True, 'vk_disable_f16': True, 'vk_prefer_host_memory': True, 'cpu_mask': '0xFFFFFFFF', 'n_gpu_layers': 41, 'poll': 27, 'cpu_disable_fusion': True}
+[opentune-base] eval   7 (RandomNelderMead): score 0.124 (best 0.995) | gen   12.05 tok/s | prompt    126.4 tok/s | TTFT  4.051 s |   83.0 ms/token | wall   79 s
+                                             changed vs default: {'ubatch': 64, 'load_mode': 'mlock', 'batch': 128, 'threads': 23, 'no_op_offload': True, 'cpu_tiled_mm': True, 'prio': '2', 'vk_disable_f16': True, 'no_kv_offload': True, 'vk_prefer_host_memory': True, 'cpu_mask': '0x5555', 'repack': False, 'n_gpu_layers': 5, 'poll': 36}
+<project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput/warmup/progress.png
+[opentune-base] --budget-s 180 reached (elapsed 182 s)
+[opentune-base] stopped early. best so far -> <project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput/warmup/best_config.json
+[llm-restrict] call 1/1: 25 knobs, 7 evaluations of history, 19 kB context -> claude claude-opus-5-5 ...
+[llm-restrict] 23.5 s, 9 pinned, 3 narrowed -> <project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput/llm_restrict.md
+[llm-restrict] phase 1: <project>/LLMTune/ai_workloads/run_opentune_base.py --platform windows --model /mnt/c/Users/USER/llama-b11429-win-vulkan/Qwen3.5-0.8B-Q8_0.gguf -p 512 -n 128 -d 0 --reps 5 --delay 0 --timeout 300 --objective throughput --weight 0.5 --stop-after 3600 --space <project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput/space.json --out <project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput --time-offset 205.9 --budget-s 1800 --eval-offset 7 --baseline <project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput/warmup/baseline.json
+[     1s] WARNING opentuner.search.driver: duplicate configuration request #1 seed/seed PENDING
+========================================================================
+LLM RESTRICT: one LLM call pins knobs and narrows ranges (space.json, llm_restrict.md), then plain OpenTuner searches that reduced space.
+objective: score = tg_tps / baseline tg_tps (1.0 = baseline, higher is better)
+workload : llama bench, model Qwen3.5-0.8B-Q8_0.gguf: prompt-processing test (512 prompt tokens) and token-generation test (128 generated tokens), context depth 0, 5 repetitions each, 0s delay between tests
+space    : 16 knobs: threads, cpu_mask, cpu_strict, poll, prio, batch, ubatch, flash_attn, no_op_offload, no_host, load_mode, vk_disable_fusion, vk_disable_graph_optimize, vk_disable_async, vk_disable_mmvq, vk_force_mmvq
+pinned   : {'n_gpu_layers': 99, 'device': 'Vulkan0', 'no_kv_offload': False, 'vk_prefer_host_memory': False, 'vk_disable_host_visible_vidmem': False, 'vk_disable_f16': False, 'repack': True, 'cpu_tiled_mm': False, 'cpu_disable_fusion': False}
+seeds    : defaults + 1 from space file
+baseline : gen   97.57 tok/s | prompt   5929.7 tok/s | TTFT  0.086 s |   10.2 ms/token | wall    8 s
+           from <project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput/warmup/baseline.json (in-run baseline run, mean of 5 trials)

@@ -1,0 +1,106 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 11:58:44 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=9205",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\"fixed\":[{\"knob\":\"no_kv_offload\",\"value\":\"false\",\"reason\":\"Offloading KV cache to host memory severely degrades token generation throughput on discrete Vulkan GPU.\"},{\"knob\":\"vk_prefer_host_memory\",\"value\":\"false\",\"reason\":\"Preferring host memory on a discrete GPU severely bottlenecks bandwidth and reduces performance.\"},{\"knob\":\"device\",\"value\":\"Vulkan0\",\"reason\":\"Only Vulkan0 device is available in this setup.\"}],\"narrowed_int\":[],\"narrowed_enum\":[]}",
+      "thought": null,
+      "thought_signature": "EoUbCoIbAVjVB3sHQc0sS8CbhIa4GX6RV4Ay3SrovDpb5851jRWVqrh0rWGwMhW9EdZ8qXrCAmjrE1XfN7TaL6N8FSWk24F6WapT1eTU-VNRo9H7reDovBW1UEn6k7Sv379_C7JoPwAkFB_qxjP2OnogDv2vKujkwxgYYykbeUMlrSvqttuImhazxFzVSz4lsR8LHsW6m8L1B71d4UMt_PbOQdAcvbA6X5Ukm0vwMnOQcYL2Ig1OxcqtABDqxYWVY90XtF_fQrshMY6oBzMrw3Mz2UZ452xmEspnlsXgpnl19SOv5w9pjY9LYJP_laokzS8WWjjBK6qItdVdILvlLvdXRfjFhC5guqbNzA09-HVjcitGgSn2kWJQd_1ZY6Y4rAtocrAj9DtexZTmUI3MX6KVRTeiO_DLDSbyzsDovIYy3Vd2mRjiBH6o9PDsa27Oyre9feAQATZAoQwE114G7iJ1wD7EdXfVAEpFEkobb0SPuAk_PXsT6qFvRRPDwvCBCh8kvAf_TqpF_CHNnovfleIJsbT4DxBJtgh6dVGvDluW5IDyHvEgrZCobz4NLUIEFoJAlRcS0VsxVXlRf-vwwM0xtlKZuBXk5HgLWReB1o_xGXNb7jxkNX49GRXjwer_rYrxXlVv2CMngRBCvJp8cUxZxdJgYqQMgIReYyNWXgq0KH9qcV51Bvy7A6_CfUdCcsdG561YdKNc6pUifvc6thpOo1hq2FJidkDX7POxmlaaazR55LheWi6sFJvHvE5Z92tF6FJ6qjiL98v1KXVLkA7irtq0a6Om4BSl6fg9jGji8XZrQbz23QxnfLxevWUw95i3SV_LlsUn8FkoZB87NHKfYhvU3uKj_1x1TRHFdRx4oMaj4tiaJw2EnTre3jvyJRX-FaU-wQECIBws8Dm13_YO8_mkgAXJ2e-dqIXe1wbcxocO4z989SkeIVdemciq4BZOOzVYhHDXOtBZxMmFy63xTrG6O-WnfxdzKest6YYmM9Unb8bCaFAzSvTy6E2HZu9W5OPVVr3XgcybfLS8q2U_IZPSq989mDMpNDzxCvxf8fZG2AzD2ILn5WSRjtQci0B46UwIuv08d2LwI_EsNNwMU2caCuUascJMhglWQ6FH1NthlxjwfNHQMnOnbhlWOAxTuHEDedHYVuXKvpLBMBhG5rRMgFbBP5txT-FPTifD1Cof0RyibfMueR8o5HuJ5XmOh2rZKFL_VejDlemf25TNEvq6vU-CztS6oHFDzEfXPhiFwrKPli7hlE-2tC0LU6-zQOyYqF2QnJZ1K2y256wDVYIUtQHdBvCRl4mvRJFYCNcx9etfOwPv4bsxzhJWaHDfS6IaKKvBw16InrSGvrNt5XQDGMOnOcoudjrSbVRtDnl3qeBTIpsINGwgiPsTwcmDc2eTTUGJLx_KOUqoQmaw47SDK6uB8_A7kOGnvkdoS9M0Y2v08iiY7P2zsBv6eHR2-LUoLF2sM1krT7WQs-El0MgkLT5hhBygGp3lu60YXC3ArJ3JtbbXUrQNum_lK_lJX15uqesNS_J1hEtplgZ5IN1pFj9pnUOXYZOebtjCOG_yC3WO6DtPg0Ah_uKjA09hqtCBhp6VrweOfI0CLx9MaUSjho3wlVmdUA7jmzc81P7pEdcDATopQj436ie1IU-FqqEfHMAG49q9rM6kTmyxFnDm-Y13iiOHLxXDYwlSAFcJZdRFAdbAbNsxKuDs9CnpB_XK48YTvLgAwgj-5-NRqVUKduiaY06lYHuw5ONMBuOZ-uMaTyryQWol_0ErN5FJRM3S5vXRMIy4UQVzlB6zUAQd6d_vnhiyobOA99C_DHPEiyfVTKlOnOfXpD0DtZlWLppTa2t8zGIZ0g1DS-RoZemR7VAAlcGMSCrKpnWZsfHh-p93ZFssokE7Jaz--dvX4yDuzvwJMZ5cvCE6OJuVCZdUSDpa-9a9xbW97Gxycn62Qbaox7Gmh2HW8TGvyhIc8TtAmDP3tzhutTfMiwwyWYsKSglhptDswCK5xDrDbYSl9U8JAjIOLbDlaTVIw_ZmhNAkePx_-DQek1LJum198yhzhdWrE0j2Wi68OBMm6Cf0mAoN0EZ-KEXXcsF6877F3yHnXQiedkQj0LzfmQsH9MR0eUthlo5sl3RFEgAKKya0OSxHfcUIWaMmd0qJbEY6-1mhEdoKQDSy-hhOgS_t5NvkRhiKxjH9NKEVSR5KLOObd-Te0EdM_tHVa_YpSwhUVke6rRC6eSGbtfwI3E9IV124WKl_J0QEgi0M7BraBumKN2Kuck_Y4OS2kDELnWo1KNK6zfukEBTQt0z6NC6YJYaGq_S5KUIsPo1wzEDdSVLEaXqTxjZS5IhdnpLhJPawS-jMGtRhux8Gqqd4KvjBUnb8P5HFC7UetvbEbcb4JmlvH23DMghDpmNiwmUi8V1bJAOFhmuGy3z97x0SL89zsYws_sxz2xBxRz79LFp8FOGudy_oKdChpO_XNae-gTl8miT7IIazviyw1xSRoQOF4arr542pwBw2nPAxlYJaNkNmeJAWmIDs9kMtw0JWz6qt4jwe18htykYl5eJz_0YsR8T0MUf0KvpxXKFdfCZyjgKfKtuj5ZF7Eo75MvuJV4GJivm7DrGfeiN_46MNenvJi2K5Q0dquUtDlXe6ifCBumZ0ejOi86oVNy7zsEKoxzWlvjmE1Astp7UnT7JKYEI2PiPM2WWK_27tFkSNVgwOtCttGenLCsR8xzy2yMHKmxf4pl0nwjT4eMfoOvMv2UiKqUOR0kBYCO9tGh2w-oobDafX8n5cQfnmUBa8Lz320HLe1BFyeXPR0evTjwXB4LAlXqdu0jIj7pcjbcpHEWhhccnOtpTLni5PEJ92RNxQVJ6nArfpsBPAJc38BU-zllrD1LriqabsWLw6LA_HpfSl__edt7IC6AAyGNlMuKpvct1NMictIqUwy5SDxC-XL7HqoUcc645rTxKr7onR4wxEKEN4iNaXEcijUQ9g16wpbjo1xM4DBj7v7Yihf4mqasigQbYA967SP_aqs6uIy5VvoNF99b66imx2vUN6KRZhmwUaJlZ1dYShe6ZQtYkmut_VvkISii_22q0_vOajwk3sm8naKvMngJ6xDRUf5bfWpUEbmBwxFiMSTGbCJVe_kQaB9njAqp_FLatzues0wRjbpMO91m82inM_KG2QtfVY2CjO5RQAXf4gscqy3XpqV6ApFvhiGKvGYzxGigpfHKhGK77zGPGedrsQNSyWKWyIqmdsWeBQos9vA0LxJlBozMBIw-pbbaXDDXjAZO9NhT-4ZFKX7GvS_RtkdOeKq8Hr-Dt2mefooaTSR_64kwcJSf8onLfpKgZ9QdSB5eKMQQw4z71xi_hP6eybPbwy_zqnb8h1ovTuMMBSMbsA96OwcKdNtgyojFJotlZei8zbOyUuJsBCPMdrq0hIqMel4uj7LdVzHMzNDORsH2waEzJQ3p7ZqIagWwcHflrZdbqp_LOra7RPkXgI8XMrN2X2qRDNM0EkN6j1nnXn-fdJnMySxHh2K1cgtet-Q1_3zSwMPPz3tzItOtvY7a9wRYoWVbk_jpCoP_bLfcnyS0idrjramz3pKhftwChXJqrqAbZwP9SsPBg_iet0UFqmZK80Rl2_HTtcoeZmCy9yjm-r0nZghH-tRdm3JdP_ggsF95byHD_YKxTGyLtoE66u2o_ZZ12NBpnDX3QVwR-fbmb-5QRzB7mcF__NDemRH2xfOeqLdLntPPuLgV56W_URoAYC4X6QuLjWBW9zXqlcoe1IML9DJriS3o5JMhrll1CTAJfs0zS8mJaQUC8vOpjYJ6umDilxSqA_hqCf-RgpSa-SAL_VAiWwn6a1_0tEqIGhSjvn5ogvzinE-TYzkaa8AbyyA1JGcxIhYmBfMO3GULmw-L6LRMnQkJc_6_nuAZGYBU078DmmKo6xoLh8SMGX0DTElR_xl56Jyc2f1myuqyqXlouNifNAcn6kxA6B1lwik6fZUNLP742qNQ2QOw1MOfPTR5K3cL80hmWzuJ09mlXOnC4IGqdWeAGwVKVhMWHhJNev7puiGghwLqN8kZuPXnT955lQjxRclSxfRm1VcCCOu3cWhp5Wgw-NmjoZJ0mg67xGPynSgkEes6u-P61cYOBvADkksMrloCgf5eha2dcCNxz6wHht3LqRdxug7mXavxI_2F2Tq3Sy1W8QvcTIbC3mf1sHDrx4b3MXpzYgpzIj9S6ktbr0qvKDygkF2M49lTZk58Ncb1ok5mDdOU-Jz1NFwvcSl917gOkrH3sagfQN0RWXLKk46gh0xkFRTX8ADSQUX1Zcg9Al167MDZQ-s3pNf6gXZ9Gtm__pBB_EyDlFgzAhyBoS0eUYrXt0Y4Eo3t0LjXidl5i0DvK2nezGZW_709zlMA2B37QpuL5i_2wYEt0PB7KGYhsAGUm6qBDivfQS17g4dki-DqQlfjLzhzTVUKJ1p0Kfq5tVB-pCiw475ZPS0LzGAH-4rBGJBvsNV0ydyY_DWtRIYCG01mzRuia_cPVTEOszKE7C9YM-onrQvc9RKTd3o70-NfirMsNczbhg7MKjVS4553aPIy19Nyt-jn2iVwKK35GEIxk=",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "62QNa-X6JrKv_uMPx7qnwA4",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 109,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 22614,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 22614
+   }
+  ],
+  "thoughts_token_count": 1171,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 23894,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Offloading KV cache to host memory severely degrades token generation throughput on discrete Vulkan GPU."
+   },
+   {
+    "knob": "vk_prefer_host_memory",
+    "value": "false",
+    "reason": "Preferring host memory on a discrete GPU severely bottlenecks bandwidth and reduces performance."
+   },
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Only Vulkan0 device is available in this setup."
+   }
+  ],
+  "narrowed_int": [],
+  "narrowed_enum": []
+ }
+}

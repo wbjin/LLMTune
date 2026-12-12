@@ -1,0 +1,16 @@
+{
+  "args": [
+    "-fa",
+    "off",
+    "-t",
+    "1",
+    "--prio",
+    "1",
+    "-lzm",
+    "off"
+  ],
+  "env": {
+    "GGML_VK_FORCE_MMVQ": "1",
+    "GGML_VK_MAX_NODES_PER_SUBMIT": "600"
+  }
+}

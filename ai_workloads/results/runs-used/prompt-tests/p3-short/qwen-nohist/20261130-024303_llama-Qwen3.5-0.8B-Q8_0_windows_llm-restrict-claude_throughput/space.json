@@ -1,0 +1,35 @@
+{
+  "fixed": {
+    "n_gpu_layers": 99,
+    "batch": 2048,
+    "ubatch": 512,
+    "no_kv_offload": false,
+    "vk_prefer_host_memory": false
+  },
+  "ranges": {
+    "cpu_mask": {
+      "values": [
+        "0x0",
+        "0xFFFF",
+        "0xFFFFFFFF"
+      ]
+    },
+    "prio": {
+      "values": [
+        "0",
+        "2"
+      ]
+    }
+  },
+  "source": {
+    "llm": "claude",
+    "requested_model": "claude-opus-5-5",
+    "model": "claude-opus-5-5",
+    "api_s": 16.775,
+    "input_tokens": 7004,
+    "output_tokens": 1577,
+    "thinking_tokens": 736,
+    "cost_usd": 0.077853,
+    "wall_s": 17.5
+  }
+}

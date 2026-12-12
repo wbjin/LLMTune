@@ -1,0 +1,63 @@
+[opentune-base] warm-up (discarded):    323.5 images/s | latency   3.09 ms | wall    4 s
+[opentune-base] baseline 1/5:    325.6 images/s | latency   3.07 ms | wall   13 s
+[opentune-base] baseline 2/5:    326.3 images/s | latency   3.06 ms | wall   13 s
+[opentune-base] baseline 3/5:    328.3 images/s | latency   3.05 ms | wall   13 s
+[opentune-base] baseline 4/5:    323.0 images/s | latency   3.10 ms | wall   13 s
+[opentune-base] baseline 5/5:    326.3 images/s | latency   3.06 ms | wall   13 s
+========================================================================
+OPENTUNE BASE: plain OpenTuner search over the default knob registry.
+objective: score = images/s / baseline images/s (1.0 = baseline, higher is better)
+workload : ONNX Runtime inference (ort_bench.py), model resnet50-v1-12.onnx: batch 1, 2.0 s warm-up, then 5 timed repetitions of 2.0 s; images/s
+space    : 16 knobs: ep, intra_op_threads, inter_op_threads, execution_mode, graph_opt, mem_pattern, cpu_mem_arena, allow_spinning, dynamic_block_base, disable_prepacking, fix_batch_dim, io_binding, dml_perf_pref, dml_disable_metacommands, dml_disable_graph_fusion, prio
+pinned   : none
+seeds    : defaults + 0 from space file
+baseline :    325.9 images/s | latency   3.07 ms | wall   13 s
+           from measured at the start of this run: mean of 5/5 default-config trials, 67.4 s, not in the tuning time (baseline.json)
+output   : <project>/LLMTune/ai_workloads/runs/20261203-140058_onnx-resnet50-v1-12_windows-onnx_llm-restrict-20pct-claude_throughput/warmup
+========================================================================
+[opentune-base] eval   1 (seed): score 1.006 (best 1.006) |    328.0 images/s | latency   3.05 ms | wall   13 s
+                                 changed vs default: nothing
+[opentune-base] eval   2 (RandomNelderMead): score 1.319 (best 1.319) |    430.0 images/s | latency   2.33 ms | wall   41 s
+                                             changed vs default: {'intra_op_threads': 26, 'inter_op_threads': 11, 'cpu_mem_arena': False, 'allow_spinning': False, 'dynamic_block_base': 5, 'fix_batch_dim': True, 'io_binding': True, 'dml_disable_graph_fusion': True, 'prio': 'above_normal'}
+[opentune-base] eval   3 (UniformGreedyMutation): score 1.324 (best 1.324) |    431.5 images/s | latency   2.32 ms | wall   13 s
+                                                  changed vs default: {'intra_op_threads': 3, 'inter_op_threads': 7, 'mem_pattern': False, 'allow_spinning': False, 'dynamic_block_base': 6, 'fix_batch_dim': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_metacommands': True, 'prio': 'high'}
+[opentune-base] eval   4 (NormalGreedyMutation): score 0.144 (best 1.324) |     46.8 images/s | latency  21.38 ms | wall   12 s
+                                                 changed vs default: {'dml_perf_pref': 'high_performance', 'mem_pattern': False, 'ep': 'cpu', 'execution_mode': 'parallel', 'prio': 'high', 'dynamic_block_base': 16, 'intra_op_threads': 18, 'cpu_mem_arena': False, 'inter_op_threads': 12}
+[   146s]    INFO opentuner.search.plugin.DisplayPlugin: tests=4, best #3655, cost time=12.8631, accuracy=1.3241, found by UniformGreedyMutation
+[opentune-base] eval   5 (DifferentialEvolutionAlt): score 0.073 (best 1.324) |     23.9 images/s | latency  41.92 ms | wall   12 s
+                                                     changed vs default: {'graph_opt': 'basic', 'intra_op_threads': 4, 'io_binding': True, 'fix_batch_dim': True, 'disable_prepacking': True, 'dml_perf_pref': 'minimum_power', 'prio': 'above_normal', 'mem_pattern': False, 'ep': 'cpu', 'inter_op_threads': 10}
+[opentune-base] eval   6 (DifferentialEvolutionAlt): SKIPPED/FAILED: The calling application should re-create the device and continue.
+                                                     changed vs default: {'intra_op_threads': 21, 'io_binding': True, 'fix_batch_dim': True, 'disable_prepacking': True, 'allow_spinning': False, 'prio': 'above_normal', 'mem_pattern': False, 'dml_disable_metacommands': True, 'dynamic_block_base': 1, 'execution_mode': 'parallel'}
+[opentune-base] eval   7 (DifferentialEvolutionAlt): score 0.109 (best 1.324) |     35.4 images/s | latency  28.23 ms | wall   12 s
+                                                     changed vs default: {'graph_opt': 'basic', 'intra_op_threads': 13, 'dml_perf_pref': 'minimum_power', 'allow_spinning': False, 'mem_pattern': False, 'dml_disable_metacommands': True, 'dynamic_block_base': 4, 'ep': 'cpu', 'execution_mode': 'parallel'}
+[opentune-base] eval   8 (DifferentialEvolutionAlt): score 1.231 (best 1.324) |    401.1 images/s | latency   2.49 ms | wall   29 s
+                                                     changed vs default: {'graph_opt': 'basic', 'intra_op_threads': 28, 'io_binding': True, 'fix_batch_dim': True, 'disable_prepacking': True, 'dml_perf_pref': 'minimum_power', 'cpu_mem_arena': False, 'prio': 'above_normal', 'dml_disable_metacommands': True, 'dynamic_block_base': 5, 'execution_mode': 'parallel', 'dml_disable_graph_fusion': True, 'inter_op_threads': 9}
+[   209s]    INFO opentuner.search.plugin.DisplayPlugin: tests=8, best #3655, cost time=12.8631, accuracy=1.3241, found by UniformGreedyMutation
+[opentune-base] eval   9 (RandomNelderMead): score 1.316 (best 1.324) |    428.8 images/s | latency   2.33 ms | wall   41 s
+                                             changed vs default: {'intra_op_threads': 6, 'mem_pattern': False, 'cpu_mem_arena': False, 'dynamic_block_base': 7, 'fix_batch_dim': True, 'io_binding': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_graph_fusion': True}
+[opentune-base] eval  10 (RandomNelderMead): score 1.324 (best 1.324) |    431.4 images/s | latency   2.32 ms | wall   40 s
+                                             changed vs default: {'intra_op_threads': 19, 'inter_op_threads': 1, 'cpu_mem_arena': False, 'allow_spinning': False, 'dynamic_block_base': 1, 'disable_prepacking': True, 'fix_batch_dim': True, 'io_binding': True, 'dml_perf_pref': 'high_performance', 'dml_disable_graph_fusion': True}
+[opentune-base] eval  11 (UniformGreedyMutation): score 1.106 (best 1.324) |    360.6 images/s | latency   2.77 ms | wall   13 s
+                                                  changed vs default: {'intra_op_threads': 3, 'inter_op_threads': 7, 'graph_opt': 'disable', 'mem_pattern': False, 'allow_spinning': False, 'dynamic_block_base': 6, 'fix_batch_dim': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_metacommands': True, 'prio': 'high'}
+[opentune-base] eval  12 (UniformGreedyMutation): score 1.316 (best 1.324) |    428.9 images/s | latency   2.33 ms | wall   12 s
+                                                  changed vs default: {'intra_op_threads': 3, 'inter_op_threads': 7, 'allow_spinning': False, 'dynamic_block_base': 6, 'fix_batch_dim': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_metacommands': True, 'prio': 'high'}
+[   315s]    INFO opentuner.search.plugin.DisplayPlugin: tests=12, best #3655, cost time=12.8631, accuracy=1.3241, found by UniformGreedyMutation
+[opentune-base] eval  13 (UniformGreedyMutation): score 1.318 (best 1.324) |    429.4 images/s | latency   2.33 ms | wall   13 s
+                                                  changed vs default: {'intra_op_threads': 10, 'inter_op_threads': 7, 'mem_pattern': False, 'allow_spinning': False, 'dynamic_block_base': 5, 'fix_batch_dim': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_metacommands': True, 'prio': 'high'}
+[opentune-base] eval  14 (UniformGreedyMutation): score 0.072 (best 1.324) |     23.6 images/s | latency  42.41 ms | wall   12 s
+                                                  changed vs default: {'ep': 'cpu', 'intra_op_threads': 3, 'inter_op_threads': 7, 'allow_spinning': False, 'dynamic_block_base': 6, 'fix_batch_dim': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_metacommands': True, 'prio': 'high'}
+[opentune-base] eval  15 (UniformGreedyMutation): score 1.315 (best 1.324) |    428.7 images/s | latency   2.33 ms | wall   12 s
+                                                  changed vs default: {'intra_op_threads': 3, 'inter_op_threads': 7, 'mem_pattern': False, 'allow_spinning': False, 'dynamic_block_base': 11, 'fix_batch_dim': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_metacommands': True, 'prio': 'high'}
+[opentune-base] eval  16 (RandomNelderMead): score 1.167 (best 1.324) |    380.2 images/s | latency   2.63 ms | wall   13 s
+                                             changed vs default: {'intra_op_threads': 8, 'inter_op_threads': 7, 'execution_mode': 'parallel', 'graph_opt': 'basic', 'mem_pattern': False, 'allow_spinning': False, 'disable_prepacking': True, 'fix_batch_dim': True, 'dml_disable_metacommands': True, 'prio': 'above_normal'}
+[   364s]    INFO opentuner.search.plugin.DisplayPlugin: tests=16, best #3655, cost time=12.8631, accuracy=1.3241, found by UniformGreedyMutation
+[opentune-base] eval  17 (RandomNelderMead): score 1.025 (best 1.324) |    334.1 images/s | latency   2.99 ms | wall   12 s
+                                             changed vs default: {'intra_op_threads': 29, 'inter_op_threads': 1, 'graph_opt': 'extended', 'allow_spinning': False, 'dynamic_block_base': 9, 'disable_prepacking': True, 'fix_batch_dim': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_metacommands': True, 'dml_disable_graph_fusion': True}
+[opentune-base] eval  18 (NormalGreedyMutation): SKIPPED/FAILED: The calling application should re-create the device and continue.
+                                                 changed vs default: {'intra_op_threads': 1, 'inter_op_threads': 9, 'mem_pattern': False, 'cpu_mem_arena': False, 'allow_spinning': False, 'dynamic_block_base': 6, 'fix_batch_dim': True, 'io_binding': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_metacommands': True, 'prio': 'high'}
+[opentune-base] eval  19 (NormalGreedyMutation): score 1.002 (best 1.324) |    326.5 images/s | latency   3.06 ms | wall   12 s
+                                                 changed vs default: {'inter_op_threads': 7, 'mem_pattern': False, 'dynamic_block_base': 6, 'fix_batch_dim': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_metacommands': True, 'dml_disable_graph_fusion': True, 'prio': 'high'}
+[opentune-base] eval  20 (NormalGreedyMutation): score 1.229 (best 1.324) |    400.7 images/s | latency   2.50 ms | wall   30 s
+                                                 changed vs default: {'intra_op_threads': 3, 'inter_op_threads': 4, 'graph_opt': 'basic', 'allow_spinning': False, 'dynamic_block_base': 6, 'disable_prepacking': True, 'fix_batch_dim': True, 'io_binding': True, 'dml_perf_pref': 'minimum_power', 'dml_disable_metacommands': True, 'dml_disable_graph_fusion': True, 'prio': 'high'}
+[opentune-base] --budget-s 360 reached (elapsed 360 s)
+[opentune-base] stopped early. best so far -> <project>/LLMTune/ai_workloads/runs/20261203-140058_onnx-resnet50-v1-12_windows-onnx_llm-restrict-20pct-claude_throughput/warmup/best_config.json

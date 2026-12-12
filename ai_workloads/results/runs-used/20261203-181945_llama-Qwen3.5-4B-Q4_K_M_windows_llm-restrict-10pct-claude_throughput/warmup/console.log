@@ -1,0 +1,34 @@
+[opentune-base] warm-up (discarded): gen   37.38 tok/s | prompt   1482.0 tok/s | TTFT  0.345 s |   26.8 ms/token | wall    8 s
+[opentune-base] baseline 1/5: gen   37.24 tok/s | prompt   1480.5 tok/s | TTFT  0.346 s |   26.9 ms/token | wall   22 s
+[opentune-base] baseline 2/5: gen   37.25 tok/s | prompt   1478.6 tok/s | TTFT  0.346 s |   26.8 ms/token | wall   22 s
+[opentune-base] baseline 3/5: gen   37.28 tok/s | prompt   1478.3 tok/s | TTFT  0.346 s |   26.8 ms/token | wall   22 s
+[opentune-base] baseline 4/5: gen   37.40 tok/s | prompt   1479.7 tok/s | TTFT  0.346 s |   26.7 ms/token | wall   22 s
+[opentune-base] baseline 5/5: gen   37.35 tok/s | prompt   1478.6 tok/s | TTFT  0.346 s |   26.8 ms/token | wall   22 s
+========================================================================
+OPENTUNE BASE: plain OpenTuner search over the default knob registry.
+objective: score = tg_tps / baseline tg_tps (1.0 = baseline, higher is better)
+workload : llama bench, model Qwen3.5-4B-Q4_K_M.gguf: prompt-processing test (512 prompt tokens) and token-generation test (128 generated tokens), context depth 0, 5 repetitions each, 0s delay between tests
+space    : 25 knobs: threads, cpu_mask, cpu_strict, poll, prio, batch, ubatch, n_gpu_layers, device, flash_attn, no_kv_offload, no_op_offload, no_host, repack, load_mode, cpu_tiled_mm, cpu_disable_fusion, vk_prefer_host_memory, vk_disable_host_visible_vidmem, vk_disable_f16, vk_disable_fusion, vk_disable_graph_optimize, vk_disable_async, vk_disable_mmvq, vk_force_mmvq
+pinned   : none
+seeds    : defaults + 0 from space file
+baseline : gen   37.30 tok/s | prompt   1479.1 tok/s | TTFT  0.346 s |   26.8 ms/token | wall   22 s
+           from measured at the start of this run: mean of 5/5 default-config trials, 117.3 s, not in the tuning time (baseline.json)
+output   : <project>/LLMTune/ai_workloads/runs/20261203-181945_llama-Qwen3.5-4B-Q4_K_M_windows_llm-restrict-10pct-claude_throughput/warmup
+========================================================================
+[opentune-base] eval   1 (seed): score 1.003 (best 1.003) | gen   37.41 tok/s | prompt   1479.2 tok/s | TTFT  0.346 s |   26.7 ms/token | wall   22 s
+                                 changed vs default: nothing
+[opentune-base] eval   2 (DifferentialEvolutionAlt): SKIPPED/FAILED: timeout
+                                                     changed vs default: {'threads': 22, 'poll': 31, 'prio': '1', 'ubatch': 32, 'n_gpu_layers': 82, 'no_host': True, 'load_mode': 'mlock', 'cpu_tiled_mm': True, 'cpu_disable_fusion': True, 'vk_prefer_host_memory': True, 'vk_disable_f16': True, 'vk_disable_fusion': True, 'vk_disable_graph_optimize': True, 'vk_disable_mmvq': True}
+[opentune-base] eval   3 (NormalGreedyMutation): SKIPPED/FAILED: constraint: ubatch > batch; vk_disable_mmvq and vk_force_mmvq both set
+                                                 changed vs default: {'threads': 12, 'cpu_mask': '0xFFFF', 'cpu_strict': True, 'poll': 36, 'batch': 128, 'ubatch': 2048, 'n_gpu_layers': 42, 'load_mode': 'mmap', 'cpu_disable_fusion': True, 'vk_disable_host_visible_vidmem': True, 'vk_disable_f16': True, 'vk_disable_mmvq': True, 'vk_force_mmvq': True}
+[opentune-base] eval   4 (RandomNelderMead): SKIPPED/FAILED: constraint: ubatch > batch
+                                             changed vs default: {'no_kv_offload': True, 'prio': '2', 'batch': 32, 'vk_disable_mmvq': True, 'no_host': True, 'repack': False, 'threads': 6, 'poll': 19, 'cpu_mask': '0xFFFFFFFF', 'vk_disable_fusion': True, 'n_gpu_layers': 81, 'no_op_offload': True, 'cpu_disable_fusion': True}
+[   205s]    INFO opentuner.search.plugin.DisplayPlugin: tests=4, best #1, cost time=21.8266, accuracy=1.0029, found by seed
+[opentune-base] eval   5 (UniformGreedyMutation): score 1.001 (best 1.003) | gen   37.36 tok/s | prompt   1479.5 tok/s | TTFT  0.346 s |   26.8 ms/token | wall   22 s
+                                                  changed vs default: {'n_gpu_layers': 67}
+[opentune-base] eval   6 (UniformGreedyMutation): SKIPPED/FAILED: timeout
+                                                  changed vs default: {'cpu_strict': True, 'n_gpu_layers': 1, 'load_mode': 'dio', 'vk_prefer_host_memory': True, 'vk_disable_async': True}
+[opentune-base] eval   7 (UniformGreedyMutation): score 2.170 (best 2.170) | gen   80.96 tok/s | prompt   1529.7 tok/s | TTFT  0.335 s |   12.4 ms/token | wall   13 s
+                                                  changed vs default: {'vk_disable_host_visible_vidmem': True, 'vk_disable_f16': True, 'vk_disable_async': True}
+[opentune-base] --budget-s 180 reached (elapsed 187 s)
+[opentune-base] stopped early. best so far -> <project>/LLMTune/ai_workloads/runs/20261203-181945_llama-Qwen3.5-4B-Q4_K_M_windows_llm-restrict-10pct-claude_throughput/warmup/best_config.json

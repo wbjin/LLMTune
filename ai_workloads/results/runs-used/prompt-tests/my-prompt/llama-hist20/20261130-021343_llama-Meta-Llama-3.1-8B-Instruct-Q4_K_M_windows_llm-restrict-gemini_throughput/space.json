@@ -1,0 +1,24 @@
+{
+  "fixed": {
+    "device": "Vulkan0",
+    "no_kv_offload": false,
+    "vk_prefer_host_memory": false
+  },
+  "ranges": {
+    "n_gpu_layers": {
+      "min": 32,
+      "max": 99
+    }
+  },
+  "source": {
+    "llm": "gemini",
+    "requested_model": "gemini-3.6-flash",
+    "model": "gemini-3.6-flash",
+    "api_s": null,
+    "input_tokens": 15071,
+    "output_tokens": 1663,
+    "thinking_tokens": 1463,
+    "cost_usd": 0.0,
+    "wall_s": 28.0
+  }
+}

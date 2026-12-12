@@ -1,0 +1,14 @@
+{
+  "args": [
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0"
+  ],
+  "env": {
+    "GGML_VK_FA_SPARSE_DISABLE": "1",
+    "GGML_VK_DISABLE_F16": "1",
+    "GGML_VK_DISABLE_MULTI_ADD": "1",
+    "GGML_VK_MAX_NODES_PER_SUBMIT": "500"
+  }
+}

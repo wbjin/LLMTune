@@ -1,0 +1,96 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Sat, 21 Nov 2026 21:24:51 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=10926",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\"fixed\":[{\"knob\":\"device\",\"value\":\"Vulkan0\",\"reason\":\"AMD Radeon RX 6750 XT is the only available Vulkan GPU device on this system.\"}],\"narrowed_int\":[],\"narrowed_enum\":[]}",
+      "thought": null,
+      "thought_signature": "Eo8jCowjAWkUfROd0BtYnRWByq5pxdzWUnO_NFPkY06clDkAH9DPf9Rcaoq6W5vGW3gFHiJCnYhK60Ct7s8Jm7QV9xHFh9epjMpalVf9i9fVXYBiXHXVZqolfLt-IDRs-8tJtL8qdHjsgei5mkTzA3I96qiSQhoAXeAavXKjU2iykygXE5SdrCCax5odsRpepIRyNXF15-j8sN_01jM_eLhkAfehqY43zd0Wjq2lBEuuttL040XkPsi8IwfoacScT-Eyl4vItEECTbWokWMJRPPpwq3_sz0IF5_jSXSiN8mSAsbhpbnGKdqKYKMqJ_Yvx7Ebv7Lm3Tr9nMqDaq6LAewBxiq0ZHgIfmofRUItfRb_dQLuWYONNqLn2OJ7T-h7cCANvO1UXPNnrPsrUxCUVz4z0t_-q2sgu1a-XRU56Z0YRSvnoktLFc6bAUaf9dw_4A202-tpyvvVuajlleWYYjCPD1xhiWLV6ollFbUkP2uu0Uh0yqmENd2KxT7eNuQ8or_pQEjLUldxEchbWSm8_ya_dtNfyPvjzuQ270XNchBta63ditfinIRfKX2V6gYzsJNzvC3oJZEDdKUuOJjQN8hcubMCr6u0IaJGWgcOUfK6k3DdLTpmKCdnXaojQ_rQK36B1BQcgUH670AlNNKXUw-Ha9Wzjl2xmIYqxqVtGXSF2uA-vbjOR7sSHwaRXsaXp_PYyT0lBA-Mjtp64z8WI1rHdqTZhZMG0PNW3rGbzUskI3EH3elHb8HvKyf0eHvtGb2XLOjxp_zSfwRZrLWpf4i-kEeV9VMDeu9OB46vJ1hG4ZYEErctquap7mHfxgVl-EJfrrKE8jZ_a8ty2X9UFLhM2cAHlYu438JYqqfgpaZbk-iDkZ2SAuRZZFwWuG3ECC_AaDQhMwCccjbx7r3FhGEMkJW14XYzuzaieJvmdNYfOQWA34ELdZGjNBydCPh_hv95dh0GlvLFYqNo0zTRLdp0HBKOPsC9Rpa4vL-gHJ6hOXKO9aOYDDKJCh70d0o4OGkm3QeKQuRQnpuH_tuUD02WPYjWwQ2TnvzB9lb_V80fJKtEOEAK1Y1ivKuTj738bdeRvyzGaHLYLwdGs9SINgKsEbQSI0EuuE0PINuaL4vgJCrq1YLBTpfaIz8elpB53rt2j_ZZ1NI9kNXzPD4Xs8Dav3iBNjHT4XEJ52MqvAcveRpa_5ZcgrbkcWXYBz0GrmXa9i3DO3ipHkMyTRcDryF3yaAzCcEQXrnzKPs4knQ97Jx4O_JWJdll2C_xDMfw94RaKcstKXYl6ZJjE0Qvp82Kv2akCOsKjIv7PLMk34934buCDaUcaR64HR28MugUISUiNeKIG6ZvsKlfXJJF7t1QtSRp_NXkWgzC_F7L-GFoDbMYh2vPT-xGBOxT9hNmHWIIxqXLWdf_KPBjv-_E_wKHPIIA5NpexfDa11DwlCVZ68S_5ghAQV7ASIDQRAFPEXsTooVAK3-uBVQMa9egdNgW-RFlTkT-QYmI37agxba6U21mhl2eDOorhO35CV6LuyiqwUMGhZaks10Gcp8fRi6nC1sMzXDW8mPRZIaEIBWUfRp3VXQ1Bf2MK95wLvS4NS3WNjc0CAaRlU-JulvllfcSaLZ5o8IR50rbtnatv1Tq-dqwGk7N8MK10V7S-_MDcsPD-oA5atfdg2nbf23BbZO2qX29-0Ha7j4wnOvUpPR5W6UT345wcy0UQHbRUO-D7r6zOJrNwPYoO7AysHLgTba6ezk5XTzvuJeDO8WHGoRvsK4AoPhRSQWvGd-3eOgZ7Tie530lnbFjB3kDkzDSOo2bRXWV25KahAltST5T1Ca-jLUavjXVTSONI2_pPGHJ2zc1PLw9XCvEQrtSXqyKr8Wq0eu6vB9xBCeQkQsig2Mnaxg_WcXi7sHD08MnTnF6Tk_abLcX1EzpAJcw2eGzXpqnd_tW5my9mepglBMWgVktbaw3FPM-R3GprhHvB8N-evDrd_DHBQVgeDmy2t3DDjrPcTybsVfQfSmBRvV-LIGn6gHZ1PXNWvRPvmGq5F8Q4sn9ZD-MMstpubxEaYgVo3Nqx0Sb283Jt1FcA0mW9KGL3rkhELduwiuY0OmfYIuPkwvtcQi8oipnDaCrNZo3aUc7aUjVj_-KttGpafGeJkFjA0usNj9Pk0mq5eT7NX-nMwlfR9Ldt9oKusIjxCugOw0F7NBPvAGW_ulT_o5apy-3VC8lbNZLec6tiHFqVYV2Hm2GtuTqpYIVpvD5CN1N73DgYDbIw1vra_jI43XvrwqRE_9Apn9utq02ByCMIvPEGIGz0gyV3CdrtmkIl9Al4vjaqtqlzI-dEpm_OhwOPUE9Hr9pjHIdSLu3l20zzJ8A2j7lcjBVYfxglzkhHnRsVAyVvWUAVhkdASZbirrVLTCFVsLYOLu2Xl4qe2taRn-nusT_z-TrLRDvAZle_FL0Pgm_26ng-5V9oODCWbdPJGoWgJLZb7RZVh7nQ9IOVMFBAAFTfnHG4jJfSrY7NJeGcEg7J8DDGECElvecKO_prKUpe8TG7rpnW0rqQsAz_aRjNYK2zT1q1KOgfQOMX7Pb0wdMHxa8Lvu9O4YFArg5s6AMH6dccvdOUv8OINYKAwukQFJxZ9FiRjQNYitzxkPrFplFwBPGNJHmE37wZQ-W8NKPZxV17S_Uk85hWyV8ZW-PQ5qjDQ9pCYdhGz1nSkqCPKjLrhvCQuecZPB0WyZNmBst6cizue0q3J7VPcquAByzJuV2LRYtUdqpSUy2mhmhNk7bkOx7wMS7pZQjtMuUufQBmChimqE82RvZZTZyT6o_Wfz1hFcCI2ZGJ4Xgp1sex4shgbf0Nznx-wInT18g-9ouB48mBtJokl-BuMlgcoAyhuKmHyOEepuGLwvDvjEeJEgdG85DPwsNm_XKMULk-znvga0kOw4-UqJtNWlWp3xH5UmO8sYpw3LVloQCT2StPU-PR4YuTq8zynrSNOAAqqgAb5csN8fR3n6kW93LGuMM5ALmzMSCfbC8IvySLJLQ4YGon2q3IVSIHvtxZrbvTQVAWFXmetYx8Ol47Cp8VoXA1sb9tcVghCmc5EjYW-RUxjJq4ik89ycbSgP8NZD5Tk8xIQTxCcjR_XN0nLHoW_9LXRuguiGmQw2JbB8l5xV_3WsCWeENWsaWzZ1lljwOojGUbmrx_QQf-o_64gmELDLnH9FRaKVNKUgvmS-oI4Q8NdRegGaSYNNU5JMjuvJRzl45BRMp53Hv7lYvU7Jje_bRjBd6dRy_CLXiWymf_5CQBEjYjMY1wT9KyiiLKVjza7ljKpv2h12NHf1NPE6bSpfeRWUgvpnjqcXArpfqT2esct559I4ugNthBBIXvodZWyF4_OU1mpzYnPqf9HI5BpbMM0LTQI5FnkLVm67URrQpUKIcF8dsfWBT_ZZAZXmokISCOUJ708Aw4MhOXt0byKyoE1bJL7omxAlTTKokCTqGFY6Pgb2q6HpRP1fZvGj7rEqv5XM-cC9fA2O28GySsdrRTAli5xTdd2Xxy86ymszyGiaa8vBV_BnGNF2MvfQvU-C6MCj6hzNxWViXfnukYM6ptggnn3HPWAvTJPmhI_IxH-SHQ6bsYpZpoSfDM-MXXdKPqQuqVA5KEruYFE7JCspZVdk0xIBPNAmirlK7PqB3oMepIEDFEr3g8w6ccVB9AiBG9dGEHV0HoRHzua8GdHZXRRQsD4jZBUYLRTJSQlAkL__myEyl9SD7muoow2h383RSkt0pb2DpkgkIkrYJ9PwSoe8XIMj62MGB-uHjl6HFBfoWai4AoZRVigPKLqkwuTwWVrsxDpg1aJhCvi0MQvmLclUOcl0H7b5hAthlfN8rJQKgPHTVE75BVbEHiYBRZP7AzasK4ovD1NHDhHXrUa1AeBcq9OAG6oMo8q1g9c1qYqGZYPa5Qx8gwqAP8YkykU449Qqm2UOgWuSV-HAsVa_ni1GT9CMebs9O9SYiPPudbKeDycBC_NipUw1ItX6bqkI7mKoXm18I8ZZoitA4vXZAxYl0vId-IWNGp1WKSjD-SBbAq5q9-HE7W5smxEBe-7tbNqrABgkI7aJmgEDvMZILmx24L8hDnIIyGn3ni6EGMfmU6NMXYA07T2keBN_YCY-96S-nSguaLWgnuzGh5rL2BVg98Wn-PIvH8mQ55h1nNTham5W652Ln8VEt1Slj1v2RrRYxwV0XXJ92AmURUXAF8slT_ON3aY3KOR93ASQbe2WMpjn2FEmWaGABpP1VR1kBK-1UFVaujW7ZS8pfyEhMnOyFvMR0OiaR9o3S8oYcfpCJeMpn7K-abl_9Pcq9rPJl6or8wyUo3WU7wcI0uwgf2PdHrSCwS1HqUNuCTRThDH-nh_OTuYcbG2ZH3yPscxRLmCSKXmaa84o73R-f8ZskuxCFG2krbEys1PlnnXvyYkkP9gVgcMJaW5m98nxdQEWyCrD-jzyl77Kesf9B6PH8lr-CxJO-2JkjsyvxC9RDrgyP1W50WkvHegOSb94EIfbMqpXR2J8ICTsaXbHChf13gaf5hbUGe406IM925WqzOHlY-qZ4fv2xTSbjX8Ik2aYn5zWL66WuWCW2skLf4jFrRxrEBQXWh8rX8ELVDC_bPFKyrbK8wHQMiz8DIy8ptdGtwCEphBWOPZNiGOhSy6PIL2yd7KT0ZtFaNNvwknUxHOrHuzr2XcpiT33g3iKNaLl42MZYG1GHMwqSu4XD1_-7qP6-8KCUEp_U6CJE6wy9OdZZHICpu0h9b455SJsren2T4FDZZp1Vb6FlF3z9fyYklq_BjVnTFb8hBUSc5_2vxXFDP6jX6TvlJc58B8EkA1szv4qisTtKjHgteiPzOrgr0MxJkjN5yasUGKN7iV-rFwfnR8a_P04y3vW5CFUeEgMgBorKa83n4Y13r-R7YgYSUsVhTLuJfPmtnLgMUDAZEV-ZHcf4nken3SuU6YetppzdjeuDdaaMTAlc1trsZaixbC-jmva4eIC_dZx4TNTbSHZygn--uxKa4tAWHYH6WFcqgUxFUsj8du_ixM4xUNTLvSYT09VwXHfDJYOeS01Xoimi1FATSo4cAG8bbFM6ipiBRFs2KRege0Ii2cailnzT02C4cjFO-pCJd0W5OVtEkBvCNHtzAwQIsIXJzpjfE6XGrZRMGCR-lbgxj5RuiyLnF08mvFT2lNxm68wIbG4O_JpzllDu1QZbMNWPbhrn1HKCPzX3ZJoPTKDcyY0lZzBfN5GbQjDT3_lC_Y4-Gh1KxBY7RtSrnSbx8A2-Z1oJ23n4dHA17FXmbaQQkrhp5dCxpAD3GOJDUo0ptp6gq2L189zFEROhycuVV6uZG1yoaS895D3mxHC9YdU10HLRxn-CQBP0OD9UU9F2eYatzj1dIinzQRDGhLgJhhMciuQNt4sryIheNbtIQsL2EQreTGkG__0Fy-uvTjIxBN5KvXbWk2TNhmy7zdSs3MO7kqSMnT_8qUc1Lx0P6n2lt7nceJfljkTwa6340bvcKi75OKKzalZ1gX9Ou-O34vtoXHPCM2jTsAOXYVnO5uY1uRS7u-yA-oE8K-BPeEFgRoKdN051kXCaknSgP_jG72DK6-IaLA_YVJkKIE9cgouFbf9Q2f3c0prTovWFkgMCtRlsboO_S-SzbdQ8Vwn6hMVwRAAlAUtKTZQHuYkBJnFQh2Cr1xaF8Y1hsb14kl_G1N9403RbmgxZOZvtlEl5gLLKFSLwarqrFYG0sSkw_JRqp8AE0XBzseiI1Bzt1rCfV9VqVRFcjmY2TfaFdFRWDMJPGFqS0r4iVNx1LyXT-uvAgplWiRIV3Ql79tugPyyjGgDVREvRzs-9DHVQUzqsdGI_qhoc0hdzbCTbzP60jD48dE1H6ScXOv70kZ1PO0aUh507xxWX1ElPAlA_a3v2UpzbvAnFl5dDBlNZo8SgSe2OFJO7K65CnIU1wvrlVYzbsnVpvEuwiwEispoVytIG1uG1JgNjkRSsBA==",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "GAwCa8TsIpHa-8YPjZTfmAE",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 51,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 4616,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4616
+   }
+  ],
+  "thoughts_token_count": 1275,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 5942,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "AMD Radeon RX 6750 XT is the only available Vulkan GPU device on this system."
+   }
+  ],
+  "narrowed_int": [],
+  "narrowed_enum": []
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 07:34:30 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=9750",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Vulkan0 is the only available discrete GPU device.\"\n    },\n    {\n      \"knob\": \"no_kv_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Keeping KV cache off GPU severely drops throughput on Vulkan.\"\n    },\n    {\n      \"knob\": \"no_op_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling operation offloading fallback forces operations onto CPU, causing severe bottleneck.\"\n    },\n    {\n      \"knob\": \"vk_prefer_host_memory\",\n      \"value\": \"false\",\n      \"reason\": \"The RX 6750 XT is a discrete GPU; allocating host RAM instead of VRAM severely lowers memory bandwidth.\"\n    },\n    {\n      \"knob\": \"vk_disable_f16\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling FP16 hardware acceleration on GPU severely degrades inference speed.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"min\": 80,\n      \"max\": 99,\n      \"reason\": \"The 0.8B model fits completely in VRAM; offloading fewer layers severely hurts throughput.\"\n    },\n    {\n      \"knob\": \"ubatch\",\n      \"min\": 256,\n      \"max\": 2048,\n      \"reason\": \"Higher micro-batch sizes deliver significantly better prompt and token generation performance.\"\n    },\n    {\n      \"knob\": \"batch\",\n      \"min\": 512,\n      \"max\": 4096,\n      \"reason\": \"Batch size must remain larger than or equal to ubatch to satisfy constraints and maintain throughput.\"\n    }\n  ],\n  \"narrowed_enum\": []\n}",
+      "thought": null,
+      "thought_signature": "EqkeCqYeAVjVB3uj6a1vEyjAQKxCDvXIaZvnJWKsQ1q0oNyN5Yq8IDRpx-736xGi4Mc_-QQM-1WWe-xCU_1xYgNA0N2a0xgrlRc_aiOq6XIG72a2SyfKa48B8N1WWM1K-qEIolMlvSa19jeWCyFUa0odEZT3MuZYpgBwWA2J2-3f2dL3RU0t3TPvSfMQd8Br-KiYiqHDHBmUdIXAXEUxE2fVdIAzIMTVWQdweXaTf2oS7KO_658QkCWip9zJZH4CGoIH9wIMkYlFbmK4QeOX4cDseoFiJ-XNfBGyY_UEWPOHn3NngpGX_1A2XbAWadD0sP6xilbW6HO4sFvBl2I9NFLccWrw0xj9L_nXzh3ZjbT17tyDVeEZZLa4_dC236BLguQL-dRMARCVeZHQckab7Vv_AT8jlkLGBT4r2t3-re3ew5aJiHUu2tfHoyu640JJI8nzjNCcAFcYSCLlem24arpXObW2FpmbjLgz-5D0whdRoXNv7pvDXC0gI-GN87HusPFMr5xnmkKHZpH8VLzAYeHM3gN6K1kFUHELZzfTcTVu7Eob4RkAuIKZ0q4UA-AToF7rac9Us3VacRc1hPyn-QbWibmlG3uJrrWACySiq76vmjpe5MzCGiWggVw2IeulIfW9K9cbm8dtELr0e2m7hOKLdMylPra2vi0IdSHsCxovXkfLYlPOi0vvwjxj8VwOlzR0U77iCngaR1effwUHaYMyeFLymlN9z71BlTdfNrQNu3R1Uvj4ajke0rYFhpWUK1VKaMI9ujHkjfLDHtNkIIw7SEBoerLoSyEq9_jzQN34fU33yZMOxDKeDTma2KsROF35nwoXZE8NXN1xgIOtqLGvGlxoQWkXyWPhz4hnnCBG0e2rNjwoCXiq50ffQfuMisV6ogy43o1hXLh7dr2gGMwnJ5ovdcDOt7HiJBXJrVLthgbRzWMa_fZtOtLcqfQT7mnN5smjM7VnwEC8ylQCzpVWuplkpGotBlOisn_HUwuGymCJ6w8Adgt8D1f_F-vmCU3QZWrOuEcgxC1AMC2ASvVssNj_VkBq2CkJNI_OaXRyubsBHHXZumExMCy1GBE9a847DMo7KNk1OCS36jBfoTDg8LrxCQlRwlg_--dC8PPz5ZqBgfCW5_ryhAmTj7HczBVOXspx1K6wbsblrL9oLsBdTIGLNVmkjpz37CnXVM-9CJzR4-oUYb1i7bQ7zeOBedVvvegfTeGhyGIgi_Ln6Eh01KCNaW_pWM1x1oxPHsRBJjDwob_WV_4ABZ1M9d1CcxNaeuxZA4e_60b3sH_vVXt3l2kRBf0pvr_iTMasIwApG_p29B8nGLt3zy4pRCIhz1GSAp2WbgXMRGvqq3kSc3PHrldQNdFWlCzrr-2Re4zNhHcDDHQpg-JYYL9Ap9yLONkvX_qRilsiflceOHbIX6AURoMRtfgujWk2cCivex2P6fjgf84WN_-SNPDNXepNJC-cY-J9g-XMVEIHd_eXobZc4hGBOFcasT8fYGbHJAlToMLgMtAQDWThc_Jm8c-xnVl8hudqoyZnFx2dabhMFZfmpnbhiq3znhLBVIjY0t0fJJvPDNXO8CBDk1kjs2CvlvfsilS2jFHb5Ev6y09Qp-9gyqJSL9lpdclL5P7eYj6ZgEliABQ-AJ9qIDRSUcl6hxcNBu1Ai8qnJ0VUte9ymqrFA5DiS90QwGBodvRdUl-bAFlHaOZjBgSAjYy25weCh7vkUDsRRdwW6zX7qwWv8cZ1gnbUYvg_suHUke1dDkGRvUYNiH_XIC6dBizdpT13GeiXevyZjQ3UdJFPUJAc6pMsK7C6Zna27AiJdllWBXoCnCA7BROjDXcOk3cy6uQvkLnbB_H49MjxHCcH2v0rHJ01O9eTdTRohkfnwX3Nn0vWSDW92Cw-82BHWYAXFdb2Z-iT6Ff49wRWUGJEdcOsEH7p0AxnEXkTyZq6vTa1dl5gGI74CSEnMb8i-XtRilWMaqvUhpY3I592puuFU9FkLdxGLMvgTmiCXuQATIDinQi1Rz_qjKcTcvD0SvoezbxCa94w1dCxs3gbOziVthCcS2ZSSnO8tP6gaY_cAai0bACd8gU7d_SJUvMS6HsTUdnNxBxHQxpChqif6JdmI5P1EefPCNEDiBeUy1JAbCJTKs19XgBUEQsN3wXX31ImwQgMXxHquTql-6G6N4E-cmxEj0P_I_oAHfOvxvuuGTeiI4QnZ9NGhxlaICPbC54icGJZKdYbfE2WO_UaJjlAJeEEx1JM5JBlzJYj9wdRvpqqvrZ_OQRautuUlHEZtkAIL03PtKsahIMVIs7is0w9Pq72XJkUS4vInImwySA6V9KuuaR_D68jcoEXnLrxxAtU3MAIRZm8lPek6_laMY_3FODLhZp2p6B95YmvJZEZqefGSC0MCp0Hwg24wgpd1ijFJHIxs1HK277sAFqV3h4fbiOzPJCGSQS3Hr4DvRsrbpafosVlXex7nCQmEkEGmhmdrmI-ILrwSny9QREnENDVIGtEPQFWIrFu0vYWbV6OEy12Aez16c0esI2WyCKKXSYoSAheg5r7NKU6J3i_f_rhX1aEBz9ogQYHHcVqqBb2jl1TCAUQ3ZIbYdLoubLu7P4ccHEN3ZDkLgeiUZZNx_LL5E20Z92SWq9MjguJSRd_QC3Kv2NWfRKQ76dPzgpLM4nGf-SfSqvOXqueDxY8l_WySIKFkZWkE-bR_xGm-mZ4Sj0cD_jwgDvLklWqnoKGLS7_vOTXz7bwj8oQ8_62UAB_GaXBJBFRXpIjFrfS1160OH_dzlF8niKQADutDQzBetkETbYEQrI8p8x9_9eM7QDXYGIncjAR4Dj0G_50wAd0tDqZRDI61vygvTyvSMm3umnqDTDIfljwauMqjtAlaPmpA00ypA48_9eotyazZUzbCB4mKjhFhYGBKJ7YSddzCZcTdoFJq6689fOJzK3xh0WhwKzX3grPWk0eLexViJ7P_qlVZ49-1H9D6GswMsDUMi5seeEXrAQqk_6S2A4BrhFPlK8bADNZ5YF_7BgFwO7cHbtsvwYC3cenGydIlVd1Z8VU_6A5NKpMOtZ1cnB5WEn2Mk4n-JMJ9M_TiouWNpZG3YZUOAtG5uP7P12SDy27qItmKudDIGCpBzwclYglQH-hgwWTbvUgcvalOn7B-7MkIl67huoidcC35ZFCZ2aOchoG97WI0qtLhRons-VNZ3nDrHBRn_serEk5zfRkBt0pdDfCUmfWgkXol6r2iD-9HQfOMmDihW0TWEpmvv5G4oOH1dJ5iob5QEqNvllnJ8ajc1vXxgLS3Xgc3cAV3OYLkzTP-fG-k8iZhyBkAasHslR9dyyC3O93awANe8sureytz8mwa6QxN2uDkeZ1Zx1KTXQnzYsOUcsccid-aX0xdSQ8P3YFUwjJPcMizIWtmlOW2ELNd8PHIJ4JXZkb4G2XBjPtEsDU9muB3SRSDvcrsSsjOqPEZqin_h4pTOoDvOwlj1m-JOmRE2QI7FC8H6d3VWm0VDBU0fJ3UT1jxfY6WLBI5PkYqmKnwVClgkNk11woC5sf-jt-qlYPl19h9uHQhyPiGRqcvc7nxPNwCsUtSqTyaKFevabPpWyYavkthwtMtZYKUrmWIYbTkbrC38xA9GrGJdovvT0AnHUdW44CTLJDDamyvICWseQ0YNU9Fb79KVYVNJfIVRbHF0WhV7PpTfLkIFXDhReAvr6cWQK0VoL46vy9KkFDuw0RhZuQBR5LVbKD6v7e036w4LYgl7EdgcnzP84njyxO4sOWoKY7_tHsJe69eAnOBv1VKgXKpIn2atdFSaSBgyr4Sh0cLkyMkUI1rwCxfov3Q8cpotiXEmT1BOM1Ja8zZuoHASyV8xIwCBzLQDV2fV2uM9mrJefo5_qiON7zee2GuXAgxKQCYMYC8ocG_sM0ocmmimIa9jOuVz91ytESpFDvU63u8fOZkOpt4RAMZ0g31FOvRhJhr94u3wpMs5F_Au-GiYj16irp974xPyqrr0yG3D3jVt0ulqen8WP6b4kbucKoyo2nufiUsSqyshlAwBVsL3kz43znUQZWMSA_jVwuTqpKpishe9oodW_iK3USc-U8Dsx2xMAuDqJwUVrE4-PTkBfOxp3DQKlpGQDyTa1Qc0_gARdxqb3TeaHNK0GBmL95xLRJxTn_YcieRAXzYxHSyUDRMXyo-F9DeC-YFolwzJ7m5JB1fbITgb_GyqumrELX1PR2neOdX-IUluTrX-CulTWIruMtu9O4uvTUr_uXDTbpmxGmn0zeG0nPDA_UC5swAjCSEXcWh4Gm5Kxhx4mD6v_UQZtrTP58juqFyR7MVO8EXEVSxZXkhSfz0-jUq3xykExZmL19WpgvFg5YEwmsg1zgX8ixFUNFFCm27B9VAOSfCFewwbUskVk9dYJC9wYT1wg_p9gQUm1LGNuSSyaMpgiKyU4fY9bkIo0T2VONZmOX0J-NyOMYTLNF-_HQ00i9tkK9Pj0pdpk77CasjHNunch_lFuT6kWtDVJlnuwYT5r6fapXigiSmSBaMJRcd62fxN3R4vG6t2ihQeNlRzU53Du9ix3_gRABxPXzNL1AzwQHrlQWhVFqVvTqXWtMiwr89zhOUJSTlWLuQYtm27n79ayIqunf_gpycswDeXsOYMGVOggqdcoqwGo4el8bwNQMKZuPNSrWtbvg0OsNXCvQG4Vl4jlGwQy46Zv20m0VTHK4j_3vdonkCjJh2TfssnbrN65oG0omTnK0xPOLGcRcuWz1L7gX43e9Tc1o97jLr8B-vvTirV5i2mCZ2Acf4IWVlb2rUb_1AWhfLwk4X0vBV4VYbRRnXmD3PmW4kLQ1ISRraNtKk8ZSWOvw-Z6H11cVSLqXlkxmXnCgk5R2T8gk7pAis7-M7zS_3jYn1uj5KZOVjXqg60hW2j8ollbMC2LqirlqycGElsIg3fzTMh4xkP5rCKrNvBCkZTHbutdKHFFrZFAw0smCYDPh4vIpmC_NqTjv_xjiv-TX2vh1hsKRzyReWqcljDAyk6ZJNKUwH54QCutNeB_fkr4LRj2na05e__tax8l81bE831wcE-F68slqH6-wDQg27WEajVaH0QbucLFSQhwojVZXqp2PUpEEbr9FXS7voa98eyR2y7sXYdgxK8mATtjNIIiAf8zRhWEurYN_dqw=",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "_CYNa_moJ_zajrEPnLPEsQM",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 460,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 15483,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15483
+   }
+  ],
+  "thoughts_token_count": 1364,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 17307,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only available discrete GPU device."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Keeping KV cache off GPU severely drops throughput on Vulkan."
+   },
+   {
+    "knob": "no_op_offload",
+    "value": "false",
+    "reason": "Disabling operation offloading fallback forces operations onto CPU, causing severe bottleneck."
+   },
+   {
+    "knob": "vk_prefer_host_memory",
+    "value": "false",
+    "reason": "The RX 6750 XT is a discrete GPU; allocating host RAM instead of VRAM severely lowers memory bandwidth."
+   },
+   {
+    "knob": "vk_disable_f16",
+    "value": "false",
+    "reason": "Disabling FP16 hardware acceleration on GPU severely degrades inference speed."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 80,
+    "max": 99,
+    "reason": "The 0.8B model fits completely in VRAM; offloading fewer layers severely hurts throughput."
+   },
+   {
+    "knob": "ubatch",
+    "min": 256,
+    "max": 2048,
+    "reason": "Higher micro-batch sizes deliver significantly better prompt and token generation performance."
+   },
+   {
+    "knob": "batch",
+    "min": 512,
+    "max": 4096,
+    "reason": "Batch size must remain larger than or equal to ubatch to satisfy constraints and maintain throughput."
+   }
+  ],
+  "narrowed_enum": []
+ }
+}

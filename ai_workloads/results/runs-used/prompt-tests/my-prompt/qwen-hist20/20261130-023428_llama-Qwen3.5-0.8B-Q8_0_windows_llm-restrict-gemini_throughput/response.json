@@ -1,0 +1,130 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 07:34:39 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=8878",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\"fixed\":[{\"knob\":\"device\",\"value\":\"Vulkan0\",\"reason\":\"Only available GPU backend device on this system.\"},{\"knob\":\"no_kv_offload\",\"value\":\"false\",\"reason\":\"Keeping KV cache on host severely degrades token generation performance on discrete GPU.\"},{\"knob\":\"no_op_offload\",\"value\":\"false\",\"reason\":\"Disabling GPU operation offloading causes massive performance drops.\"},{\"knob\":\"vk_prefer_host_memory\",\"value\":\"false\",\"reason\":\"Preferring host memory degrades performance on discrete AMD RX 6750 XT GPU.\"}],\"narrowed_int\":[{\"knob\":\"n_gpu_layers\",\"min\":32,\"max\":99,\"reason\":\"Model is tiny (0.8B); offloading fewer than 32 layers significantly reduces throughput.\"},{\"knob\":\"batch\",\"min\":512,\"max\":4096,\"reason\":\"Higher batch sizes avoid ubatch > batch constraint violations and improve prompt throughput.\"},{\"knob\":\"ubatch\",\"min\":256,\"max\":2048,\"reason\":\"Micro-batch sizes >= 256 provide significantly higher token generation performance.\"}],\"narrowed_enum\":[]}",
+      "thought": null,
+      "thought_signature": "EpQjCpEjAVjVB3uWfBOIIslO8TH12_aGMKc6pake2QnANsK0wdlptcjTdXmgtnApYmCLYBrrlnDdhBifXEwnL8qpgW1uZ8zOVoDcDrAveluS-Qsy6bR7KnOzsPryNP9ISmCTwz-bBPksOO3Iy9ZxVQPXdJ4gWDBf8s2vMhDL81tcDkam-kOD0ig3A5cffaXOUc64a4daZSnDQdKb7zk2iYEX8LMYZr05J0tNzqqu846cuyDIJHiLk2hOTW3Tv2lZPNXgniBHpsELBoA-bEiZZ3jbElxIEVpVc-ffA2Md9myhiu44MGbvOubwxhvliTPeNvziWa68fQvco0uAMvNgL8v7E6IjYPNqwZryxWBSVLZ-Vjfq1kFoWyllvE6LN4GXvXqFxn3W8itN26tHYzEw40ZxcVYxCYYeMORwsIuGBG3K_raj7v0DVjOQY9TzMytSZzTqFkeXbfRnPz3w1eZ8n0qWIzS_c5Doqxcd51xYyOz-NbMFoylpW6qnrzxmFFrinGKJbokBepRwt2ajM8wE4OIOtguFXY98X_ZwF36CXSeS0z5rjIETToqRGsHXwdh07_yg3KNXdtVEKh30sK6ja9tosBMh08s1kns-cH0PYDEr_KX5LKdLOKG5bTv0GepyKkt3bURxP6LIul0RRUyndsgo3OSbBqPLpqIH1oI7Ai2Jx5v9Od-p2tsLRmupTK2erWQBuQOxc3CzrUnrg4FD00Ipu73r9nK7P11SPqpwrvzicRQpv4xKfv9_I2cdUxj3fEv0XOe4QEBv-d6S4ekU0lFh-fkQ6sHvoXWCEF5pUCViodedayQqoHy3mHfb0kDCN077vQ7tgQej_BLd9eq4xDII0-9BqCRpXDD0vunSWTnt6tgh65Uj2VtBs0oK1hUQ0YLDnEj3pEiFnNEGJCPvGCJkv8L-oWw9vGQqPFn4tnoqmQxXQ1fYWe2dGsbQ_EivO2ad8KRVnvCEAQWhke6FPR12EclZYcg9JCaR01FOBUFvde5X9tfqPd3zM8yHr3LhaH_HcSXdYtD_dWiZXmONRklYaLSNwIe_iuI8iHHyF-9gp6OiyKnNRvb3ZzbyMNNXzbfMeBhDOTl32pDctudQIUtOkrdNhdXHv_Sbe7_vTSAGhRlvI6eYgpbgHNC2G022zARFOgYWmEc87peRLSymYDO50wFNr6xV3SKNwfTHmrhB26xR118j813buuoBdVhHP_3l-AL9FEhCIFOph7dCCeH8MBzB4jrebkfRN8Xfpt74ly2Kqu8tKx9qNhzRoafmqiykhVGHBazRjzN1vPdafZBxObJGCTECxWKNxVB2aYad-sWuWnqc-KJSDQDNw77FhP14RwdM2pbqVfryv7tWY_PyizslK_G_U2c2DLGQW3wSjUCfOdCzV-TVoEWrB1i4xDDPNm2vIwE7QEpFTPyfl3hX8wvLhuUb-5g-I2V6j89uvj2xNPgyzGFrTzdYaYxruh8P7dZLaJ9TAZoNC572wR4YdeQm9fjysofFMGbVCgwWTHgY67fTZCZ2Tle_hDBQdHN6kRS-lsr1bJsl1GS_KO8hFI5Nswo0c9EbX1Cesn9RclWSp9XukQ8UZQH_T4qClSZDxgLkES6qfCa0kQOrCsdbO-L_xLAwMLtslGJGyn3A2x7OmgUAK8mks7Xk8sZc1gHjaDgN7imXuKdxxsTEkBzYPqwcHt8XQczekNe113SbZHvjyrmki-1KroEccTcULerjSDCHGxgG640jJqnr0C77U-W3CohMxFWSi-LTDO9JKJRlrQW3D0000pn5NMUGDwiNHIzfT77jrW-EnmynAerOGgnNbxevFc6cqa0DLWCmIHrATMPcRvxx-S_jE3p2fybzZCW38ABGwMTUUizRtq5Nw-HJacWaXWUsv5E4sKwKLEUaa4ZW0akjf74P-C57eQdPVl0tk1XZuRZm_pWPPsCrcU-ptNJ4nt2KlhU1FZJBa7wJWoFwllev5DHbHigyLEC2nxxHYEigH7gVSSE-0RUrKCewv68BbjyGwg6OBe2rSo3gEQbF2Tbjy-yIL3sQ20Bbx4l89ZdSlpAGilqwAz3ixXdfD7NK9S6_ix68N9A0r-tgNUvuF6V5_-UyAql-XaRLNOrbe8N-QlxQyxnA-ao_3zwcNhwjLaYeUvCs9AfeOzWojNz2qC3nk0r8cxz-eF_pTTxulcxK8MPrvOILMN7cjVZCEzy3ZvxVtHmT1JbKLE1tm4ceenpYkVAmfesbSbDt2rDd7x4Tr8-_Z_fk2UbYtFs-STj9V7KUOGSzTMMAxW-LiVtdMgetzJ4RSEsBsL4e74zhHLtpR0pDZRJcGthvNpgHMhSb5Ord9IlYk-CLFJ8wTxPvWYQUhoZYBF8wEPgrvifc6OT0aSigXaLMBmWmxRwwcjL3_sbRIKp1rGDtViet-XAMlmB1q316ALCHCUV7M2VMgAF742lKHRj7t8YpbKZmdUhx869TgYkAOcLXvbOOyyj1OnPnBfp-strremMLzDZpJ63des_FuLbDl7Ewxvgj9AhohmXrIwjIxg7dYM6UZEmmABeXP9_e1YaoSaqK28FtDt_cMfG4fvu8OeFfRiLZMAYasRl2C3kMCeXVlbyPk-Bbl_7ABo_LulxUvFgVCvcbxP7tzMgG3uLkWOqihlFtGWAFqQY4Stytvn_RWeI47aZ7dXiCZSMbxixz85rDjSDryCiPItsbGzKKEy0PjE8-t4d1pHEUB-ZtGaKTkiMdqSXfx5e7BU6WAaxPKQNAigxrrW65NKMMwhdmGw6PgQyUVjO_3Vz-JvIimR5B2G_jlKF4MuXRrKbg4etAl_1lBvUaw46E--5eOaPVeLK7QJ2hpcQYELtajBy9nV5LqxAKpKQ12rmARM6nCih1m6IxNasYiiQVCC372k3VGpstabInqClwRhih1tPDW5BfzjnAwzTOe3T2VbItTLMYWwlN2JQ6I_S88rEOHMAUwIyv9dCF1potkwlSw6uCVcvwvxsJblmgWNomNIe6F-lfqsG9NAotmiqhfnadn8TOz9nMkAH-j4XTRrEWyeGnsXSoyyF1lYfe8fZCozgclsEKPB2S48PVGZTDM2r8MIhCmFk65RQE22oCOONP5bc7mcn6NThpLpyevBonGOBZaZLi5EO8oogj9ALet5rvxdgR1yapr4lLvKAPFX_-lDT-56rIl6VIBepalAU2DaflwXO7iRIIpv4f-Sff4WBnWFbpAiF621JHj3_r10zNEdFF_0WEP3aQxgN6zy6M-kO228xDpK5iVkkYi7hYWrrCNtaZHPUPPQLe6cKcqnqEeI9Ne7ylj7pV8FjvtT53S-D-JKmeNa45e30TAGpzsIhSAjf7l8muE66kK_6oP_Vkt1Fk6r6TAY5BzisSDW9TnXsyapVV86rV9tIB6QoeYO1f4B92_N1taEbnTzmRte3e-_QCkItTr9F2NGGDLiCTlSoz08_UvhFRAqNkqTZRmEJYnF3mS7RPMFRST4UDaV2ZkPpELsZd7r5qGa5nzqgDoSSRFidsSFZHMPCohAHok230pmeoUfi5VDY4vEXWeUyX7pIX4VHevpp6msb-e3Tt8ZfkPnp8uHqTIlBgY2dzr9XxbN8Qh6odoDXT9oEAYGzKSpMqO6FCevVGLsCA28Fs25OReEyzZZF0J-T01v6sMLJvaFmMNA5Z8M0rd1OAfdzjgk3qix3EmpTD8obBrTxbUKEGY_MyLSXjOQhx02k5QPw791v2r4WvxODuXwPpBHqWkX6W7tj9SiDCi4TeIYrZ35sXj847jMnenxkoclNHatSXyAFUOzd-mor7Ml1NSRaFliQTiGwRtQNfd2e9cvp-Du9ZYEIRxaFBH4t4nYkyrE76BDnsdLRuyW5ENBp85RUQIr7vwrM1rHfkfMebJOkISEqPzZ-diklgQlN3jkqwArq62uFSDGIrTD8vd0YcoQAGQDq8pkWWbzDa4vUwQXB0s3B89kRxeaomI7xQqS1xK8Ti-fel30PrLb_TmwUqLMrCTnwddDICqP91tbGZ4Kmy-nJ4QBNxfAqj1R1L0mxqhiazryZVYklOPwQEu_Rc7FtXAmn_ogg-XM7HzE_OiXwlTKj8y3TZE4Zwx9jgBeva7m0AAgkJ1oTC5fawyN2hTo-yMQ7oNUqm0oceTZmSfDCj7Jq7h-37fJ9ZYIMLTVLui4YJc2CpoW7i7Ws9qbofeasztS7ZW3sqUJvM8UGIKqXSWXr9e_dNMkO045c0Yv0oh8ZmLSiGKZZFx7hNg8VGnQ5_IRFi38ywXF_nX74qdlDjI9cWvpS0ngfcuizggT-eb94vaxR2RmkRHucxiZSy4p7FTHDqb8K9cf6GVbIELZdUJppITGY89WA3PlZZi3hLkLB784yxNG1rlySRHo77_7_Za3C0XXvwJTSkyAx_ko4-TU62K0vkHxnED0cxJMa-0RdXmx8ND7xVTz3f1hB28bXnd3CAmOQiFjA7wZ6R6iq2qYOVcJKTzliWMB-ETgdfAi_7cvbJ2GWXcK8rLF3VnJdoThmAIRQe7Rm9ec-TaG6AMmaq9mP4PBU3TJQJGVbSig8CTU-4Wfq4N7Neds8Gk3WEPN5XloJUISbdjWk37-eg76mi64MZa-messMVzVO9Yx6YECNR3-FSVBnpj8XGOi3IJPCXuHmZ0Lc8LL-HOBEVmI1ZkLJQxdRD_MRmiY_XCspuHjs8j-JvqLgVJzDAahWvEJ5Fxttx-JbrlUc6Mb_4ZHjdAiSQjpUOteOROTKP9gA_1nZUDfMsOOtYEYPLQ9i4CvanNkmuMc_oKKcUksBrIdN5Ypl3yttMdqfXeWkEwgJI-5TRrJ132gy19_uqB6CmiuYdGbc3ecC_AGZFLFcRyjU5pdEt9ZOjQAgEfrxsejBUlvFipv4K7EDPBZC9Da1OuMOQwkWOflgHSt0H382hByOFiiDqLiQo-boKO1gpHJAm0gkST71j36LjtchOZBFHQQL4cf7FniTvs_5AoEQbPCEhCK9tLeWGEMtBgP8hsRKQCdvgpalUuLBjFVJK2vkK_IyzjA8FR37-z1HC6ufcETFX64sadYrqK2X7FH3lOh-Or20WNmFFjDTTF9jvNaTNllohVaMxtk4qCOP1F4cD8U3CRO92jU3U5mBz-2d1vZ_zHFvmMV7_A9E4_wnpBIW6LcK9lLgDOv54TmfE0V8LjrusPUJ9LfHDOkqsv6Y2DDlfXPSJKpfon8G2c1L7YCWVJexEFugxJYEIO9dtA78trlN1uEEaIMU6E_LnPrIbsj7FKdVgqqaAsg87c6u9rTnMCOMaeR4k4zmOTG_-0KM_PcDvp9XhIM7Ay4xpg3V5usUhZwUf_jmQ46FW_4or24YL_Np35vSZyelT4YHPVezYjFJqFLpFEk7P55N7Iod5tx0nu3n0U40w6M5vZe8Uc0STjOOMiy2kYd9R3RN0YjKYsgzMNvHynbe5fOYdGLm6I-__0eyivlV7RisB-gthSEJHG1MD1LZv2Wx5D5km3FljBSXaZWEVgxmPClIzz1XqH6RXfR1gPRokUTS4x7z8ZMwL3yVjjC7BS0DuNY6a_Td5niwJJby7PCNfCHDok4YCP7d6jD7h3ETYjgteq8zWF60tF6thaWL9YAOMNFgZ-8pnm7uyNbb1RMR2ORmB69G65SntwgUcBDB1FttOZ0HmSTrkSfkH05G_HWYJKea6mVN0ccIa4p5J70iFNJdTczEdK76hGn_DbZXUIh_fiIF18qjFm5AKW4Uqno9tmeLx9lOdlriUF0DoiAuT3OPyXEOwNr9QVSG9DTtw4mRWxUYFFyd9upjA-Bck01ubJyQ5r9z5fmxlGz5L6M6glQMMbbKIlOYNoYD9JgU8CV_evcebKDI9WZgKCEQfKc99NQ4zqUSCzHVuy2j_2BRhmZ_9yzN7a6b1t5Ynf0xFmVSsM-7kAMo4A6AbPb9TCytgAkq4vnK8NwIayPpyKzz8ZxdiC8V7ucBVEoHfZG96sFhzkzcZ4D2NCgkCUuEE6D8ksnGi",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "BycNa6SkCZ6EjrEPireW6Aw",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 252,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 15483,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15483
+   }
+  ],
+  "thoughts_token_count": 1613,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 17348,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Only available GPU backend device on this system."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Keeping KV cache on host severely degrades token generation performance on discrete GPU."
+   },
+   {
+    "knob": "no_op_offload",
+    "value": "false",
+    "reason": "Disabling GPU operation offloading causes massive performance drops."
+   },
+   {
+    "knob": "vk_prefer_host_memory",
+    "value": "false",
+    "reason": "Preferring host memory degrades performance on discrete AMD RX 6750 XT GPU."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 32,
+    "max": 99,
+    "reason": "Model is tiny (0.8B); offloading fewer than 32 layers significantly reduces throughput."
+   },
+   {
+    "knob": "batch",
+    "min": 512,
+    "max": 4096,
+    "reason": "Higher batch sizes avoid ubatch > batch constraint violations and improve prompt throughput."
+   },
+   {
+    "knob": "ubatch",
+    "min": 256,
+    "max": 2048,
+    "reason": "Micro-batch sizes >= 256 provide significantly higher token generation performance."
+   }
+  ],
+  "narrowed_enum": []
+ }
+}

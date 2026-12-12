@@ -1,0 +1,9 @@
+[llm-oneshot] warm-up (discarded): gen   68.89 tok/s | prompt    750.4 tok/s | TTFT  0.682 s |   14.5 ms/token | wall    6 s
+[llm-oneshot] baseline 1/5: gen   68.90 tok/s | prompt    750.0 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   16 s
+[llm-oneshot] baseline 2/5: gen   68.95 tok/s | prompt    749.2 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   16 s
+[llm-oneshot] baseline 3/5: gen   69.00 tok/s | prompt    749.7 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   16 s
+[llm-oneshot] baseline 4/5: gen   69.00 tok/s | prompt    749.9 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   16 s
+[llm-oneshot] baseline 5/5: gen   68.85 tok/s | prompt    749.3 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   15 s
+[llm-oneshot] baseline 68.94 tok/s; agent starts in /home/USER/llmtune-agent/20261203-094519_llama-Meta-Llama-3.1-8B-Instruct-Q4_K_M_windows_llm-oneshot-claude_throughput for 60 min
+[llm-oneshot] agent finished by itself after 59.6 min (exit 0)
+[llm-oneshot] 148 benchmarks, best 72.33 tok/s (score 1.049) at 50.6 min: {'args': ['-fa', 'off', '-ub', '64', '-b', '64'], 'env': {}}

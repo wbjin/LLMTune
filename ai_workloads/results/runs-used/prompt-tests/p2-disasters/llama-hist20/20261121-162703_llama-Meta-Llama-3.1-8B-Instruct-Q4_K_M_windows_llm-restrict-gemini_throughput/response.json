@@ -1,0 +1,123 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Sat, 21 Nov 2026 21:27:25 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=21087",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Only Vulkan0 device (AMD Radeon RX 6750 XT) is available on this system.\"\n    },\n    {\n      \"knob\": \"no_kv_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Offloading KV cache to host RAM on a discrete GPU causes >90% throughput drop.\"\n    },\n    {\n      \"knob\": \"no_op_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling op offload to GPU forces execution onto CPU, severely degrading performance.\"\n    },\n    {\n      \"knob\": \"vk_prefer_host_memory\",\n      \"value\": \"false\",\n      \"reason\": \"Discrete RX 6750 XT GPU performance degrades drastically when preferring host memory.\"\n    },\n    {\n      \"knob\": \"vk_disable_f16\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling FP16 hardware acceleration on Vulkan causes severe performance loss.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"min\": 32,\n      \"max\": 99,\n      \"reason\": \"Full or near-full GPU layer offload is required to maintain acceptable inference speed on discrete GPU.\"\n    }\n  ],\n  \"narrowed_enum\": []\n}",
+      "thought": null,
+      "thought_signature": "EvsdCvgdAWkUfRMGx-Vgj0Ijk6CMoOCY5EPG_FUQsQRTNn2wLJDY60vLaHxfPi10QtSzRQRrRnWiA3rQWCaO8XAyyMLCI-g8OkX1-XzoSpRRcPNYRUc4gnAnw7jXY3aqmIvo1THBZ0UCbCXx6iYNMDsfs2HwFvVGOHvutSBQYvqZRG50IGmd4J-z94GbukI9JrfdmatNvmZJrTgXoOx5GXguilWvvwHByH2uNJpuibHPUKN5o-BMJPN6Fe6-n752OSBitUXZp39mXZ7JJwrRVwLqQknolEUnckGkYhUmoZ-lgoGNU0ukVFWAJV35arrlTzChM3fw9_oS4DJiC_lvmaSeRtfeXArLsDt7NB2DNsIloHz0vcJFWWB5CJ-udcoFJxH31jW8BEjIo1Vwdkq-QbOIZTy1jWGtkXv6o960d76zqXK9jIyRj-DDjMVIC5xSxq5QxcUPDO52xKmLXx9kcGwgYUnbGDYKDaYC2obdELpjFgjnO23TU0ZH3Kyc0Cd1dx-3Zq3pnUffRIkYOjcsvfPMrAjx6bezUtKXkWqFb9sTjqjvdrMPAVyASHv0taXgLe6VfyJ17oIxMCaGR0SI7mq_ONRZUs4t-BvLbn-8CE5xIs1oggr0vHGIwIFWtH5t4qQ4qYQOWPuXtSNG-_w3TQ5Z2koO0yz3Nzj4J8ikG6Syn1e2lUURiZYJA4q-c7OdJCW4ULrzKZt6aKxwae2MX741yqIqnj5rOgQzydlIrGJb5nY9e8oEPLRpq8vKFRk93PdxzZXw1IYp8BjsHJDDzvu_7uzPb1HIzZwM8djmVBnwk5-UPXd7-K2RbnPnHgjXccCggWPGEY5_u-5IGU9iSf86jcve9wr211hT94xiWuFdftSQal334LcwW5qblMDaJ3xrq5GbekDx9YBIiXAArP5WvJwQChpVthHq_L2pCwYNQFw8Ub7glUFb6D_75d2yh-6ZXcdRsa9VaKhHTp3dgwYXZ0gb3u0GbMGwCSu3qdH8Wgp1EFByBwQ2WOUajbc21VZxecJIOv9bXPfQC4gh81fkKjNDrsuvlFmlqdHmZ8QXIAs9c9VmrGBaqLOkWnFICYCDgRcgRIxaZw5-A0hjo8pJKVb6EQo9dZ1ivSCviXZoKZaeWkrI4BekEJxPo8KIRkEwTBKWt-OYftr58WP5XqkshkmFWhx6L9r9EZv7SAnMIWjBypcMranpN3Ehm6xR0iUeugY-991tTN2zrhLHy_7VeDJX8o5aJorMGXGfkdV8AoEdxs4BViha7SzGMDQkU0jrYqeo8Es3NDlKKDlk-TqcsFNvrQpP1ANlv9-beYL9wZfCGBUAOveZdlatcSt5Dh2NGDXcKBGRZmE7y2gOBe8QJmVsH9xojIpC6DRe7bWSpr3wel2NW2KCtU3KTefnHIjT9EBgzIs9bDFz49z6XveA2itZXWYpwjPkbeYMtOR4fSZ8f8kCdjpF22iv7LBHL8hc_qorh85dMESLS-5BSwjVX580aex2lfdHH0khJnu8bGYN1EliJkNcfjlONl0-Uherp7QwEARPpuMINWTUsfh9TctDawl4KrL3ROtClg-kwTsVlPKy9mK0sogmXdp1fLuEwi3puXEnhlPJW4GYk_qKzD26KHS5yK47TW7cLAemSY-TRguw7zFkqUCSXMlQvYMThsi4udC4TbF4HotyfZ7rS2HvguvKv4IrZnXna22DO5bIIT7gw_pBUCr4o782vc1mnLeK0PR4q1DYXP0iueqAsnM3pQ2iANEQr-6dHSgnHWcvvNcjb9a1rKjV8YNn0dbU2fkWjjqjjQZVapdy5FTafqn2Pj0zTWkHIp_RQjzbybo7F6DuRxF1ILMGIrDfRKWHzqdx1gBQUZD4LOuvZ4oQL06I7lXJkLYnm6sQHAlrXxaYpHonoZk8ajZRLDd8t9Pvdu0JcPtHvnkxphX4bAcfaAU9h43sKIeAOU59CIpxqdmpMq1ywRPiquPGR2_LQKeiW-aCn3-YqJGvIJkQZnSFFcvKhPrB3DRNGZy235mtQLcda1zYZ_erP54KBRMFWNZ3ipYiWtNCzlTmAv2MwFNWhZ_1Og4Jc7KWYKxk0VF4RzeDWxk7wwdfu7X-iskaj_I3POWrOTJJV7U19SMgw59B-IKOVC1VAPa58PgD_KZ0Nm4t5BxLc_Jx6goBdYAJkcg46ciUz-1oP5lJJwXtWUU4Fi94rqaozYNaLIluPdO-ZhzI3B_L86tOLhWr1unuEBoFmICf_L5qB8Ylk1tvogl8UiSQZ8J90JqABu5ydbKifQ3Mx9ovMDxY6C1sTj5xUYHR8zycX_2BQQQ7r9we6X_P1mX7tuNZyWWZFkK7reHDQ2Va78vMYQoIHc78bE8gODqRLdqJju8ux_MyBhdWgP7HRpT04DWnJNht5gVj6sS5i7cLF4QQymdfT_0lbDaiwrar5TcEqbmeMBPejnk6c-6ciQZzxy8KnabXsiYmhekD-OYEn2Nt8fzitOv0QxNnt5gKdFjtKGJdJGJTZDsfMl_Bm91aaZtDVjdObQ0bOMdR2MvXNL7SSWxUvP5fAComIjZhsiOjIvPjaYOYBjKzQxB-c-yrjnbCmGn-CNBZEsJPX02qD-66ZA6-JVAfvkWef9wp_7bBwRCSSoRu9FTw4NaqAUeScAR-myyj3R18ZoSFaWlQ9WAg7-V9YB3f6b-CsRRdsfjIbc_M_PJk4TZf9IO3yQzxFGM1jfu2U5gCM5eDikYjlOfU754nIG4CFmfYllLZ0Yw63oCob_N2ALjFc5P1fJDckFAEiFB6x_XBE61laOIcnNyH9_D3oQLidQhKkFMz6j_3Iok8lMrfUUuKfi3PTA8IUNFHMXFzD1xpCu0kx0AueZqWqeQt7hYLchdjjNhN0sW0miD_hiEHuU2JsjuJE52D2zhaS-KS9JHhJFtlNHPcAESM182jSXjuxw3_p4znBXiC_6kc-qMdIZwGZ5ld2SRix9ma0sbkYaeQauSly0jQq7XVlJbtAgCNcSitNF8oaC9eHOQh4C1bFMwhBpS5CF3au5nSMZ-NUenPZkT0nM6aFshN2r7X3mTLxI8BwQ2gqP6uST0ButckM1NrH1xKqcSwQQyZaX1G2oogaUIWqB25KswNSPhItEUjs72EdWDBC5kKyS6zly0D7zDCYzB_Dv0QLlSZxIDH-E7yfJb5sliepvPemFYntKrV3XzQHNdIB3sspjuuSdymfBQqMvpKutFtzMe5whnzDpyBhmKZlkPtU2UW1XiOD51OIqiqbyYeEnTGUIIBd6QG5TkdFJ_BxlMRv_AXR1z2YaAe_jA86M6HmBlTD2UZQMR7qWbDPjNGs1_iOoY8sgHFG3738sadOH3gRKINIEIA5H_v2bh7Ba8c1FFDje4FTkDJNWJSZ1r9v02DOc3GrofwyHzpoP-kV7SfltKlsW5E5cmB6nL6uVvvKxxFhceWcem8XEX3VIuHc6ScFVK3uM1RrWsFtDHl41rhfXmpwS2qIMsbvgSuL6KJjII_tuXF0q--S3mdtnfL93l82oqVatOWZmj8hllzoe1ezGIhrGJL8n0jbkfVWX0SdNtLYNYZoj2U7OLOVQLeGRToAKO10qkGXGVAslNLEeINznCvoHNqVxplMNmmNAVyBlO0Ba7NY3Tk6ySuatpW_8EjGPFDrJZkrcLY_LGWkCR_qbCmEMNcJ1gqQwpeZV7LZupoYdb6jOX9fdqaKmUZNPM24tKAqtcU4ws6XGaLbUyWSjxT8bJWlX3DvoHGMDoC7OVZf48g-cszDqtkrZk4WtpxGR2AjsW4GJ4cehIpj-JzG9qLBU6kEdwg8Dmu-gOtpkzMJeg4C9qwqoaSEPSLEOKIBdfK-GrqVNypo_IoHjT1T6B_KQhOslegFnX7VSpkrvSND7ilinb7di0VRP2qr-NvC4FsB-vSjaz8H5NiCOGPtKC5ZeqmYoaww5cIRuHm64WctOoEvHc1z9zRWTwFBRsrE18LeWEWpeHv1FTWmr3YjXs5bQouA8LJyo6_MdTnMXdV_FkbJU8AxgwAihFo2EASnS6eV6GIZGfccCRVYvUBtktq6pZ3ZCCBAmJgXlXHvU-r_4JjQjAzeuIfAc6FtwmITXi6RM-98E_RhFcUfEDBTQhLyNWMMUW7J4Dx0GwZfsKl89b-JyRb-UohBDsCZidRArcG9HnhweReXJV_qWSqqTIrsx20IOTjDA8rVmSFBtT87Vw_lc_I6LLDzV9OSyBqqJV7nWRdr4co5DuRR9Zp2iLM-21xDb9MwEcq-xeJjXH_kxxOlUwsdS5FM4I7Pw9jpd8HPEn9FwhcgGrLswNWMkywge35BwxdRXjMS4ClXti9mfQk9VPyvgCUoWr4J9s3bFV52JksySpjxdm14bvQ0cW8Agx5dTwYF7gtfitWQySiIM_Wa44Ido17IKz_oQsOEzTmWTA5nFCP1_XF2kYguqAhPdNkWo-DHSpUjG7kBIk7WCUR52eGTKqb6ajWU0Uc4kF1Efax6efyyzxeyoMfIaP1wq5QypyBbhaVodPUK8PGrhuNEEeKseD7mNWnMzRdNQcncGlQBjEtVH5EgTNYL7eEJB0utwTF6ktn9DIxNooXJIxc4-7hmWdaiXFF9a4YJTMOJnXrZ_IorYdOhWg1vMaL05Znw1Jri4QdVCg_7KH5uCrz4TCtis8m_KQVHDL7HtOq__MQGm4Cq0owDL8c9Xnk1mC25kxFe8Mu9D5u7TMcDHy7kpALAKvhSm3T8m4e005XCIcIL6iD1Y2PFMsm3y-AWJvBjfZZE2f_tfbX7_-_hbtoco4So4fdX3d25fWq_gapLWUKLy9lN0lo211fpAI6-whlXbiZlLMt6j5CgZFwqh7St3ev2ngcn9Cp1gagldtus11kbPNJ1gjjU77sXAbtP5vELuzstFQszeznUK-I6xcGLGwFJE59OiJAM2ZFxWkMFUJBD0erFgGlQjFm6L3oN6NMkzoWeGkF6u-93ky3artvC_lhB7h44nWHuEFqnjdhH-b0ERopf9djEKzKyePXnP0St5A4SGiMIntxJN7cTYyHfBJMkrq3UumL62-PUr_KXeLW-qA552ybzbvs0P1Cz6I-JMnKfIdsceaAw1nM1Mx1IElkqw==",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "qAwCa_DiMPyMjrEPlcrXgQ0",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 354,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 14843,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 14843
+   }
+  ],
+  "thoughts_token_count": 1306,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 16503,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Only Vulkan0 device (AMD Radeon RX 6750 XT) is available on this system."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Offloading KV cache to host RAM on a discrete GPU causes >90% throughput drop."
+   },
+   {
+    "knob": "no_op_offload",
+    "value": "false",
+    "reason": "Disabling op offload to GPU forces execution onto CPU, severely degrading performance."
+   },
+   {
+    "knob": "vk_prefer_host_memory",
+    "value": "false",
+    "reason": "Discrete RX 6750 XT GPU performance degrades drastically when preferring host memory."
+   },
+   {
+    "knob": "vk_disable_f16",
+    "value": "false",
+    "reason": "Disabling FP16 hardware acceleration on Vulkan causes severe performance loss."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 32,
+    "max": 99,
+    "reason": "Full or near-full GPU layer offload is required to maintain acceptable inference speed on discrete GPU."
+   }
+  ],
+  "narrowed_enum": []
+ }
+}

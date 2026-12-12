@@ -1,0 +1,118 @@
+{
+  "run_type": "in-run baseline",
+  "wall_s": {
+    "mean": 15.480249965399707,
+    "sd": 0.027342600250643546,
+    "min": 15.44739590500103,
+    "max": 15.51981064699794,
+    "unit": "s",
+    "better": "lower",
+    "meaning": "wall time of the whole llama bench call"
+  },
+  "trials": 5,
+  "ok": 5,
+  "pp_tps": {
+    "mean": 749.6681087999999,
+    "sd": 0.6264587989650179,
+    "min": 749.04406,
+    "max": 750.645002,
+    "unit": "tok/s",
+    "better": "higher",
+    "meaning": "prompt processing speed"
+  },
+  "tg_tps": {
+    "mean": 68.9944212,
+    "sd": 0.023076522088478595,
+    "min": 68.957268,
+    "max": 69.014489,
+    "unit": "tok/s",
+    "better": "higher",
+    "meaning": "token generation speed (throughput)"
+  },
+  "ttft_s": {
+    "mean": 0.6829692764985716,
+    "sd": 0.0005704310694738742,
+    "min": 0.6820800759824416,
+    "max": 0.6835378949537362,
+    "unit": "s",
+    "better": "lower",
+    "meaning": "time to first token = n_prompt / pp_tps (latency proxy)"
+  },
+  "tpot_ms": {
+    "mean": 14.49392678606063,
+    "sd": 0.004849053475157876,
+    "min": 14.489710993875503,
+    "max": 14.501734610483698,
+    "unit": "ms",
+    "better": "lower",
+    "meaning": "time per output token = 1000 / tg_tps"
+  },
+  "warmup_discarded": {
+    "ok": true,
+    "pp_tps": 750.342674,
+    "pp_tps_sd": 0.0,
+    "tg_tps": 68.959639,
+    "tg_tps_sd": 0.0,
+    "ttft_s": 0.6823548996228356,
+    "tpot_ms": 14.50123600560032,
+    "wall_s": 6.128712010002346,
+    "error": ""
+  },
+  "per_trial": [
+    {
+      "ok": true,
+      "pp_tps": 750.645002,
+      "pp_tps_sd": 0.815001,
+      "tg_tps": 69.014489,
+      "tg_tps_sd": 0.061866,
+      "ttft_s": 0.6820800759824416,
+      "tpot_ms": 14.489710993875503,
+      "wall_s": 15.51981064699794,
+      "error": ""
+    },
+    {
+      "ok": true,
+      "pp_tps": 749.619829,
+      "pp_tps_sd": 1.265185,
+      "tg_tps": 69.010778,
+      "tg_tps_sd": 0.088581,
+      "ttft_s": 0.6830128822539459,
+      "tpot_ms": 14.490490166622958,
+      "wall_s": 15.463649300003453,
+      "error": ""
+    },
+    {
+      "ok": true,
+      "pp_tps": 749.813597,
+      "pp_tps_sd": 1.259076,
+      "tg_tps": 69.001079,
+      "tg_tps_sd": 0.080275,
+      "ttft_s": 0.682836376998909,
+      "tpot_ms": 14.492526993672083,
+      "wall_s": 15.44739590500103,
+      "error": ""
+    },
+    {
+      "ok": true,
+      "pp_tps": 749.04406,
+      "pp_tps_sd": 1.174969,
+      "tg_tps": 68.957268,
+      "tg_tps_sd": 0.086316,
+      "ttft_s": 0.6835378949537362,
+      "tpot_ms": 14.501734610483698,
+      "wall_s": 15.481917795998015,
+      "error": ""
+    },
+    {
+      "ok": true,
+      "pp_tps": 749.218056,
+      "pp_tps_sd": 1.470442,
+      "tg_tps": 68.988492,
+      "tg_tps_sd": 0.045281,
+      "ttft_s": 0.6833791523038254,
+      "tpot_ms": 14.495171165648904,
+      "wall_s": 15.488476178998098,
+      "error": ""
+    }
+  ]
+}

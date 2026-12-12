@@ -1,0 +1,198 @@
+[opentune-base] warm-up (discarded): gen   68.92 tok/s | prompt    751.4 tok/s | TTFT  0.681 s |   14.5 ms/token | wall    6 s
+[opentune-base] baseline 1/5: gen   68.98 tok/s | prompt    750.0 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   15 s
+[opentune-base] baseline 2/5: gen   68.95 tok/s | prompt    750.4 tok/s | TTFT  0.682 s |   14.5 ms/token | wall   15 s
+[opentune-base] baseline 3/5: gen   68.98 tok/s | prompt    750.2 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   16 s
+[opentune-base] baseline 4/5: gen   68.92 tok/s | prompt    750.2 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   15 s
+[opentune-base] baseline 5/5: gen   68.99 tok/s | prompt    749.3 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   15 s
+========================================================================
+OPENTUNE BASE: plain OpenTuner search over the default knob registry.
+objective: score = tg_tps / baseline tg_tps (1.0 = baseline, higher is better)
+workload : llama bench, model Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf: prompt-processing test (512 prompt tokens) and token-generation test (128 generated tokens), context depth 0, 5 repetitions each, 0s delay between tests
+space    : 25 knobs: threads, cpu_mask, cpu_strict, poll, prio, batch, ubatch, n_gpu_layers, device, flash_attn, no_kv_offload, no_op_offload, no_host, repack, load_mode, cpu_tiled_mm, cpu_disable_fusion, vk_prefer_host_memory, vk_disable_host_visible_vidmem, vk_disable_f16, vk_disable_fusion, vk_disable_graph_optimize, vk_disable_async, vk_disable_mmvq, vk_force_mmvq
+pinned   : none
+seeds    : defaults + 0 from space file
+baseline : gen   68.96 tok/s | prompt    750.0 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   15 s
+           from measured at the start of this run: mean of 5/5 default-config trials, 83.6 s, not in the tuning time (baseline.json)
+output   : <project>/LLMTune/ai_workloads/runs/20261203-004425_llama-Meta-Llama-3.1-8B-Instruct-Q4_K_M_windows_opentune-base_throughput
+========================================================================
+[opentune-base] eval   1 (seed): score 1.000 (best 1.000) | gen   68.98 tok/s | prompt    750.2 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   15 s
+                                 changed vs default: nothing
+[opentune-base] eval   2 (UniformGreedyMutation): score 0.510 (best 1.000) | gen   35.15 tok/s | prompt    455.1 tok/s | TTFT  1.125 s |   28.4 ms/token | wall   26 s
+                                                  changed vs default: {'threads': 9, 'poll': 69, 'prio': '1', 'batch': 1024, 'ubatch': 64, 'n_gpu_layers': 81, 'no_kv_offload': True, 'no_op_offload': True, 'no_host': True, 'repack': False, 'load_mode': 'mmap', 'cpu_disable_fusion': True, 'vk_disable_f16': True, 'vk_disable_graph_optimize': True, 'vk_force_mmvq': True}
+[opentune-base] eval   3 (DifferentialEvolutionAlt): SKIPPED/FAILED: timeout
+                                                     changed vs default: {'n_gpu_layers': 4, 'no_op_offload': True, 'cpu_disable_fusion': True, 'vk_disable_host_visible_vidmem': True, 'cpu_tiled_mm': True, 'prio': '2', 'batch': 4096, 'poll': 28, 'vk_disable_mmvq': True, 'cpu_mask': '0xFFFFFFFF', 'flash_attn': 'off', 'vk_disable_graph_optimize': True, 'cpu_strict': True, 'threads': 10, 'ubatch': 1024}
+[opentune-base] eval   4 (RandomNelderMead): SKIPPED/FAILED: constraint: ubatch > batch; vk_disable_mmvq and vk_force_mmvq both set
+                                             changed vs default: {'n_gpu_layers': 12, 'vk_force_mmvq': True, 'repack': False, 'vk_disable_async': True, 'vk_disable_f16': True, 'no_kv_offload': True, 'prio': '1', 'batch': 512, 'poll': 12, 'vk_disable_mmvq': True, 'cpu_mask': '0x55555555', 'load_mode': 'none', 'vk_disable_fusion': True, 'vk_disable_graph_optimize': True, 'threads': 12, 'ubatch': 1024}
+[   191s]    INFO opentuner.search.plugin.DisplayPlugin: tests=4, best #1, cost time=15.4743, accuracy=1.0002, found by seed
+[opentune-base] eval   5 (NormalGreedyMutation): score 0.945 (best 1.000) | gen   65.19 tok/s | prompt    747.1 tok/s | TTFT  0.685 s |   15.3 ms/token | wall   16 s
+                                                 changed vs default: {'cpu_strict': True, 'poll': 44, 'repack': False, 'vk_disable_fusion': True}
+[opentune-base] eval   6 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                 changed vs default: {'threads': 19, 'cpu_strict': True, 'n_gpu_layers': 90, 'load_mode': 'dio', 'cpu_tiled_mm': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'vk_disable_mmvq': True, 'vk_force_mmvq': True}
+[opentune-base] eval   7 (NormalGreedyMutation): score 0.985 (best 1.000) | gen   67.96 tok/s | prompt    748.7 tok/s | TTFT  0.684 s |   14.7 ms/token | wall   16 s
+                                                 changed vs default: {'poll': 61, 'prio': '2', 'cpu_disable_fusion': True, 'vk_disable_graph_optimize': True}
+[opentune-base] eval   8 (NormalGreedyMutation): score 0.509 (best 1.000) | gen   35.11 tok/s | prompt    701.2 tok/s | TTFT  0.730 s |   28.5 ms/token | wall   22 s
+                                                 changed vs default: {'poll': 67, 'prio': '2', 'no_kv_offload': True, 'repack': False, 'load_mode': 'none', 'cpu_tiled_mm': True, 'vk_disable_graph_optimize': True, 'vk_disable_async': True, 'vk_disable_mmvq': True}
+[   245s]    INFO opentuner.search.plugin.DisplayPlugin: tests=8, best #1, cost time=15.4743, accuracy=1.0002, found by seed
+[opentune-base] eval   9 (UniformGreedyMutation): score 1.000 (best 1.000) | gen   68.96 tok/s | prompt    750.1 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   15 s
+                                                  changed vs default: {'no_op_offload': True}
+[opentune-base] eval  10 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                     changed vs default: {'n_gpu_layers': 52, 'no_op_offload': True, 'vk_force_mmvq': True, 'vk_disable_async': True, 'no_kv_offload': True, 'batch': 128, 'poll': 5, 'cpu_mask': '0xFFFF', 'vk_prefer_host_memory': True, 'vk_disable_graph_optimize': True, 'threads': 22, 'ubatch': 2048}
+[opentune-base] eval  11 (UniformGreedyMutation): score 1.000 (best 1.000) | gen   68.99 tok/s | prompt    749.7 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   15 s
+                                                  changed vs default: {'cpu_strict': True}
+[opentune-base] eval  12 (RandomNelderMead): SKIPPED/FAILED: timeout
+                                             changed vs default: {'n_gpu_layers': 49, 'vk_force_mmvq': True, 'cpu_disable_fusion': True, 'repack': False, 'vk_disable_async': True, 'vk_disable_f16': True, 'no_kv_offload': True, 'vk_disable_host_visible_vidmem': True, 'cpu_tiled_mm': True, 'prio': '2', 'batch': 1024, 'poll': 19, 'cpu_mask': '0x55555555', 'vk_prefer_host_memory': True, 'flash_attn': 'off', 'load_mode': 'mlock', 'vk_disable_graph_optimize': True, 'threads': 24}
+[   341s]    INFO opentuner.search.plugin.DisplayPlugin: tests=12, best #1271, cost time=15.4605, accuracy=1.0003, found by UniformGreedyMutation
+[opentune-base] eval  13 (UniformGreedyMutation): score 0.990 (best 1.000) | gen   68.27 tok/s | prompt    750.2 tok/s | TTFT  0.682 s |   14.6 ms/token | wall   16 s
+                                                  changed vs default: {'vk_disable_host_visible_vidmem': True}
+[opentune-base] eval  14 (UniformGreedyMutation): SKIPPED/FAILED: timeout
+                                                  changed vs default: {'cpu_strict': True, 'vk_prefer_host_memory': True, 'vk_disable_fusion': True}
+[opentune-base] eval  15 (UniformGreedyMutation): score 0.989 (best 1.000) | gen   68.24 tok/s | prompt    751.0 tok/s | TTFT  0.682 s |   14.7 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'poll': 69, 'vk_disable_host_visible_vidmem': True}
+[opentune-base] eval  16 (UniformGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                  changed vs default: {'cpu_strict': True, 'cpu_disable_fusion': True, 'vk_disable_mmvq': True, 'vk_force_mmvq': True}
+[   438s]    INFO opentuner.search.plugin.DisplayPlugin: tests=16, best #1271, cost time=15.4605, accuracy=1.0003, found by UniformGreedyMutation
+[opentune-base] eval  17 (UniformGreedyMutation): score 0.980 (best 1.000) | gen   67.56 tok/s | prompt    864.7 tok/s | TTFT  0.592 s |   14.8 ms/token | wall   15 s
+                                                  changed vs default: {'flash_attn': 'off'}
+[opentune-base] eval  18 (UniformGreedyMutation): score 0.989 (best 1.000) | gen   68.24 tok/s | prompt    750.3 tok/s | TTFT  0.682 s |   14.7 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'poll': 81, 'prio': '2', 'vk_disable_host_visible_vidmem': True, 'vk_force_mmvq': True}
+[opentune-base] eval  19 (UniformGreedyMutation): score 1.001 (best 1.001) | gen   69.00 tok/s | prompt    750.4 tok/s | TTFT  0.682 s |   14.5 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True}
+[opentune-base] eval  20 (UniformGreedyMutation): score 1.000 (best 1.001) | gen   68.99 tok/s | prompt    749.3 tok/s | TTFT  0.683 s |   14.5 ms/token | wall   15 s
+                                                  changed vs default: {'cpu_strict': True, 'batch': 4096, 'vk_force_mmvq': True}
+[   500s]    INFO opentuner.search.plugin.DisplayPlugin: tests=20, best #1278, cost time=15.5904, accuracy=1.0006, found by UniformGreedyMutation
+[opentune-base] eval  21 (UniformGreedyMutation): score 0.989 (best 1.001) | gen   68.23 tok/s | prompt    750.9 tok/s | TTFT  0.682 s |   14.7 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'n_gpu_layers': 97, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_host_visible_vidmem': True}
+[opentune-base] eval  22 (UniformGreedyMutation): score 0.511 (best 1.001) | gen   35.27 tok/s | prompt    703.4 tok/s | TTFT  0.728 s |   28.4 ms/token | wall   24 s
+                                                  changed vs default: {'cpu_strict': True, 'poll': 67, 'no_kv_offload': True, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True}
+[opentune-base] eval  23 (UniformGreedyMutation): score 0.940 (best 1.001) | gen   64.80 tok/s | prompt    793.3 tok/s | TTFT  0.645 s |   15.4 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_mask': '0x55555555', 'cpu_strict': True, 'prio': '2', 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_f16': True, 'vk_disable_fusion': True, 'vk_disable_graph_optimize': True}
+[opentune-base] eval  24 (UniformGreedyMutation): score 0.985 (best 1.001) | gen   67.92 tok/s | prompt    797.2 tok/s | TTFT  0.642 s |   14.7 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'poll': 58, 'prio': '2', 'no_op_offload': True, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_f16': True, 'vk_disable_graph_optimize': True}
+[   571s]    INFO opentuner.search.plugin.DisplayPlugin: tests=24, best #1278, cost time=15.5904, accuracy=1.0006, found by UniformGreedyMutation
+[opentune-base] eval  25 (UniformGreedyMutation): score 0.993 (best 1.001) | gen   68.48 tok/s | prompt    749.3 tok/s | TTFT  0.683 s |   14.6 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'repack': False, 'load_mode': 'mmap', 'cpu_disable_fusion': True, 'vk_disable_async': True}
+[opentune-base] eval  26 (UniformGreedyMutation): score 0.990 (best 1.001) | gen   68.24 tok/s | prompt    750.2 tok/s | TTFT  0.682 s |   14.7 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_host_visible_vidmem': True}
+[opentune-base] eval  27 (UniformGreedyMutation): score 0.992 (best 1.001) | gen   68.43 tok/s | prompt    750.6 tok/s | TTFT  0.682 s |   14.6 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'load_mode': 'mmap+mlock', 'vk_disable_async': True}
+[opentune-base] eval  28 (UniformGreedyMutation): score 1.000 (best 1.001) | gen   68.94 tok/s | prompt    750.2 tok/s | TTFT  0.682 s |   14.5 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'poll': 41, 'prio': '2', 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_force_mmvq': True}
+[   634s]    INFO opentuner.search.plugin.DisplayPlugin: tests=28, best #1278, cost time=15.5904, accuracy=1.0006, found by UniformGreedyMutation
+[opentune-base] eval  29 (DifferentialEvolutionAlt): SKIPPED/FAILED: timeout
+                                                     changed vs default: {'n_gpu_layers': 3, 'no_op_offload': True, 'cpu_disable_fusion': True, 'no_host': True, 'repack': False, 'no_kv_offload': True, 'cpu_tiled_mm': True, 'prio': '2', 'poll': 30, 'cpu_mask': '0xFFFF', 'flash_attn': 'off', 'load_mode': 'dio', 'threads': 24, 'ubatch': 128}
+[opentune-base] eval  30 (DifferentialEvolutionAlt): score 0.414 (best 1.001) | gen   28.57 tok/s | prompt    137.9 tok/s | TTFT  3.712 s |   35.0 ms/token | wall   43 s
+                                                     changed vs default: {'n_gpu_layers': 59, 'vk_disable_async': True, 'no_kv_offload': True, 'prio': '2', 'batch': 64, 'poll': 58, 'vk_disable_mmvq': True, 'cpu_mask': '0x5555', 'flash_attn': 'off', 'load_mode': 'dio', 'threads': 1, 'ubatch': 32}
+[opentune-base] eval  31 (RandomNelderMead): SKIPPED/FAILED: constraint: ubatch > batch
+                                             changed vs default: {'n_gpu_layers': 35, 'no_op_offload': True, 'no_host': True, 'no_kv_offload': True, 'cpu_tiled_mm': True, 'prio': '1', 'batch': 32, 'poll': 47, 'vk_prefer_host_memory': True, 'flash_attn': 'on', 'load_mode': 'dio', 'vk_disable_fusion': True, 'cpu_strict': True, 'threads': 12}
+[opentune-base] eval  32 (RandomNelderMead): score 0.419 (best 1.001) | gen   28.87 tok/s | prompt    701.5 tok/s | TTFT  0.730 s |   34.6 ms/token | wall   28 s
+                                             changed vs default: {'n_gpu_layers': 55, 'no_op_offload': True, 'no_host': True, 'vk_disable_async': True, 'no_kv_offload': True, 'vk_disable_host_visible_vidmem': True, 'cpu_tiled_mm': True, 'prio': '1', 'batch': 1024, 'poll': 25, 'cpu_mask': '0xFFFFFFFF', 'load_mode': 'mmap', 'vk_disable_graph_optimize': True, 'threads': 23, 'ubatch': 1024}
+[   769s]    INFO opentuner.search.plugin.DisplayPlugin: tests=32, best #1278, cost time=15.5904, accuracy=1.0006, found by UniformGreedyMutation
+[opentune-base] eval  33 (UniformGreedyMutation): score 1.000 (best 1.001) | gen   69.00 tok/s | prompt    751.6 tok/s | TTFT  0.681 s |   14.5 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'poll': 47, 'prio': '2', 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True}
+[opentune-base] eval  34 (UniformGreedyMutation): score 0.964 (best 1.001) | gen   66.48 tok/s | prompt    750.6 tok/s | TTFT  0.682 s |   15.0 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'n_gpu_layers': 94, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_mmvq': True}
+[opentune-base] eval  35 (UniformGreedyMutation): score 0.985 (best 1.001) | gen   67.95 tok/s | prompt    748.2 tok/s | TTFT  0.684 s |   14.7 ms/token | wall   14 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'load_mode': 'mlock', 'cpu_disable_fusion': True, 'vk_disable_graph_optimize': True}
+[opentune-base] eval  36 (UniformGreedyMutation): SKIPPED/FAILED: constraint: ubatch > batch
+                                                  changed vs default: {'threads': 31, 'cpu_strict': True, 'prio': '2', 'batch': 32, 'ubatch': 64, 'n_gpu_layers': 68, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_f16': True}
+[   815s]    INFO opentuner.search.plugin.DisplayPlugin: tests=36, best #1278, cost time=15.5904, accuracy=1.0006, found by UniformGreedyMutation
+[   815s] WARNING opentuner.search.driver: duplicate configuration request #39 UniformGreedyMutation/UniformGreedyMutation OLD
+[opentune-base] eval  37 (UniformGreedyMutation): score 0.993 (best 1.001) | gen   68.46 tok/s | prompt    750.0 tok/s | TTFT  0.683 s |   14.6 ms/token | wall   16 s
+                                                  changed vs default: {'prio': '2', 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_async': True}
+[opentune-base] eval  38 (UniformGreedyMutation): score 0.946 (best 1.001) | gen   65.21 tok/s | prompt    746.1 tok/s | TTFT  0.686 s |   15.3 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'batch': 512, 'n_gpu_layers': 39, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_fusion': True}
+[opentune-base] eval  39 (UniformGreedyMutation): SKIPPED/FAILED: constraint: ubatch > batch
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'batch': 128, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_prefer_host_memory': True, 'vk_disable_async': True}
+[   847s]    INFO opentuner.search.plugin.DisplayPlugin: tests=39, best #1278, cost time=15.5904, accuracy=1.0006, found by UniformGreedyMutation
+[opentune-base] eval  40 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                     changed vs default: {'n_gpu_layers': 77, 'no_op_offload': True, 'no_host': True, 'repack': False, 'vk_disable_f16': True, 'no_kv_offload': True, 'prio': '1', 'batch': 128, 'poll': 48, 'vk_disable_mmvq': True, 'cpu_mask': '0x55555555', 'vk_prefer_host_memory': True, 'flash_attn': 'off', 'load_mode': 'mmap', 'vk_disable_graph_optimize': True, 'cpu_strict': True, 'threads': 31, 'ubatch': 256}
+[opentune-base] eval  41 (DifferentialEvolutionAlt): SKIPPED/FAILED: timeout
+                                                     changed vs default: {'n_gpu_layers': 15, 'no_op_offload': True, 'repack': False, 'vk_disable_async': True, 'no_kv_offload': True, 'vk_disable_host_visible_vidmem': True, 'prio': '2', 'batch': 1024, 'poll': 46, 'vk_disable_mmvq': True, 'cpu_mask': '0xFFFF', 'vk_prefer_host_memory': True, 'flash_attn': 'off', 'vk_disable_fusion': True, 'cpu_strict': True, 'threads': 13, 'ubatch': 32}
+[opentune-base] eval  42 (RandomNelderMead): SKIPPED/FAILED: timeout
+                                             changed vs default: {'n_gpu_layers': 2, 'no_op_offload': True, 'cpu_disable_fusion': True, 'no_host': True, 'repack': False, 'vk_disable_f16': True, 'vk_disable_host_visible_vidmem': True, 'cpu_tiled_mm': True, 'prio': '2', 'batch': 1024, 'poll': 78, 'vk_disable_mmvq': True, 'cpu_mask': '0x55555555', 'flash_attn': 'off', 'vk_disable_fusion': True, 'threads': 6, 'ubatch': 256}
+[opentune-base] eval  43 (DifferentialEvolutionAlt): SKIPPED/FAILED: timeout
+                                                     changed vs default: {'n_gpu_layers': 48, 'no_op_offload': True, 'vk_force_mmvq': True, 'no_host': True, 'repack': False, 'vk_disable_async': True, 'no_kv_offload': True, 'vk_disable_host_visible_vidmem': True, 'cpu_tiled_mm': True, 'prio': '1', 'poll': 44, 'cpu_mask': '0xFFFF', 'vk_prefer_host_memory': True, 'flash_attn': 'on', 'load_mode': 'mlock', 'cpu_strict': True, 'threads': 10, 'ubatch': 2048}
+[  1042s]    INFO opentuner.search.plugin.DisplayPlugin: tests=43, best #1278, cost time=15.5904, accuracy=1.0006, found by UniformGreedyMutation
+[opentune-base] eval  44 (NormalGreedyMutation): SKIPPED/FAILED: timeout
+                                                 changed vs default: {'cpu_mask': '0x55555555', 'cpu_strict': True, 'poll': 41, 'prio': '2', 'no_op_offload': True, 'repack': False, 'load_mode': 'mlock', 'cpu_disable_fusion': True, 'vk_prefer_host_memory': True, 'vk_disable_f16': True}
+[opentune-base] eval  45 (NormalGreedyMutation): SKIPPED/FAILED: timeout
+                                                 changed vs default: {'cpu_strict': True, 'prio': '2', 'ubatch': 2048, 'flash_attn': 'on', 'no_host': True, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_prefer_host_memory': True, 'vk_disable_fusion': True, 'vk_disable_graph_optimize': True, 'vk_disable_mmvq': True}
+[opentune-base] eval  46 (NormalGreedyMutation): score 0.978 (best 1.001) | gen   67.45 tok/s | prompt    750.3 tok/s | TTFT  0.682 s |   14.8 ms/token | wall   16 s
+                                                 changed vs default: {'cpu_strict': True, 'poll': 45, 'prio': '2', 'n_gpu_layers': 97, 'load_mode': 'mmap+mlock', 'vk_disable_graph_optimize': True, 'vk_disable_async': True}
+[opentune-base] eval  47 (NormalGreedyMutation): score 0.985 (best 1.001) | gen   67.90 tok/s | prompt    749.2 tok/s | TTFT  0.683 s |   14.7 ms/token | wall   16 s
+                                                 changed vs default: {'cpu_mask': '0x55555555', 'cpu_strict': True, 'prio': '2', 'ubatch': 2048, 'no_op_offload': True, 'repack': False, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_graph_optimize': True, 'vk_force_mmvq': True}
+[  1204s]    INFO opentuner.search.plugin.DisplayPlugin: tests=47, best #1278, cost time=15.5904, accuracy=1.0006, found by UniformGreedyMutation
+[opentune-base] eval  48 (RandomNelderMead): SKIPPED/FAILED: timeout
+                                             changed vs default: {'n_gpu_layers': 40, 'cpu_disable_fusion': True, 'repack': False, 'cpu_tiled_mm': True, 'poll': 85, 'cpu_mask': '0x55555555', 'vk_prefer_host_memory': True, 'flash_attn': 'on', 'load_mode': 'dio', 'vk_disable_fusion': True, 'vk_disable_graph_optimize': True, 'threads': 30, 'ubatch': 32}
+[opentune-base] eval  49 (UniformGreedyMutation): score 0.986 (best 1.001) | gen   67.97 tok/s | prompt    749.6 tok/s | TTFT  0.683 s |   14.7 ms/token | wall   16 s
+                                                  changed vs default: {'threads': 23, 'cpu_strict': True, 'prio': '2', 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_graph_optimize': True}
+[opentune-base] eval  50 (UniformGreedyMutation): score 0.967 (best 1.001) | gen   66.70 tok/s | prompt    751.2 tok/s | TTFT  0.682 s |   15.0 ms/token | wall   16 s
+                                                  changed vs default: {'threads': 31, 'cpu_strict': True, 'prio': '2', 'batch': 4096, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_host_visible_vidmem': True, 'vk_disable_mmvq': True}
+[opentune-base] eval  51 (UniformGreedyMutation): score 0.984 (best 1.001) | gen   67.87 tok/s | prompt    749.5 tok/s | TTFT  0.683 s |   14.7 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_disable_graph_optimize': True, 'vk_force_mmvq': True}
+[  1317s]    INFO opentuner.search.plugin.DisplayPlugin: tests=51, best #1278, cost time=15.5904, accuracy=1.0006, found by UniformGreedyMutation
+[opentune-base] eval  52 (RandomNelderMead): SKIPPED/FAILED: constraint: ubatch > batch
+                                             changed vs default: {'n_gpu_layers': 16, 'cpu_disable_fusion': True, 'no_kv_offload': True, 'vk_disable_host_visible_vidmem': True, 'cpu_tiled_mm': True, 'prio': '2', 'batch': 32, 'poll': 0, 'cpu_mask': '0xFFFF', 'vk_prefer_host_memory': True, 'load_mode': 'none', 'vk_disable_fusion': True, 'vk_disable_graph_optimize': True, 'threads': 1, 'ubatch': 2048}
+[opentune-base] eval  53 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                     changed vs default: {'n_gpu_layers': 64, 'no_op_offload': True, 'vk_force_mmvq': True, 'cpu_disable_fusion': True, 'vk_disable_async': True, 'vk_disable_host_visible_vidmem': True, 'cpu_tiled_mm': True, 'prio': '2', 'batch': 1024, 'poll': 97, 'vk_disable_mmvq': True, 'cpu_mask': '0x55555555', 'load_mode': 'none', 'vk_disable_fusion': True, 'vk_disable_graph_optimize': True, 'threads': 27, 'ubatch': 64}
+[opentune-base] eval  54 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                     changed vs default: {'n_gpu_layers': 27, 'cpu_disable_fusion': True, 'no_host': True, 'repack': False, 'vk_disable_async': True, 'vk_disable_host_visible_vidmem': True, 'batch': 128, 'poll': 39, 'cpu_mask': '0x55555555', 'vk_prefer_host_memory': True, 'load_mode': 'mlock', 'vk_disable_fusion': True, 'vk_disable_graph_optimize': True, 'cpu_strict': True, 'threads': 6, 'ubatch': 2048}
+[opentune-base] eval  55 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch; vk_disable_mmvq and vk_force_mmvq both set
+                                                     changed vs default: {'n_gpu_layers': 72, 'no_op_offload': True, 'vk_force_mmvq': True, 'no_host': True, 'repack': False, 'no_kv_offload': True, 'prio': '2', 'batch': 512, 'poll': 95, 'vk_disable_mmvq': True, 'cpu_mask': '0xFFFF', 'load_mode': 'mmap', 'threads': 28, 'ubatch': 1024}
+[opentune-base] eval  56 (RandomNelderMead): SKIPPED/FAILED: constraint: ubatch > batch
+                                             changed vs default: {'n_gpu_layers': 24, 'vk_disable_async': True, 'no_kv_offload': True, 'vk_disable_host_visible_vidmem': True, 'cpu_tiled_mm': True, 'prio': '1', 'batch': 128, 'poll': 22, 'cpu_mask': '0x5555', 'vk_prefer_host_memory': True, 'load_mode': 'mmap', 'vk_disable_graph_optimize': True, 'threads': 10, 'ubatch': 1024}
+[opentune-base] eval  57 (NormalGreedyMutation): SKIPPED/FAILED: timeout
+                                                 changed vs default: {'cpu_mask': '0x55555555', 'cpu_strict': True, 'poll': 57, 'prio': '2', 'batch': 4096, 'n_gpu_layers': 90, 'repack': False, 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True, 'vk_prefer_host_memory': True, 'vk_disable_f16': True}
+[opentune-base] eval  58 (NormalGreedyMutation): score 0.423 (best 1.001) | gen   29.17 tok/s | prompt    498.5 tok/s | TTFT  1.027 s |   34.3 ms/token | wall   29 s
+                                                 changed vs default: {'poll': 59, 'prio': '2', 'flash_attn': 'off', 'no_kv_offload': True, 'no_op_offload': True, 'no_host': True, 'load_mode': 'mmap+mlock', 'cpu_tiled_mm': True, 'cpu_disable_fusion': True, 'vk_disable_host_visible_vidmem': True, 'vk_force_mmvq': True}
+[opentune-base] eval  59 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                 changed vs default: {'threads': 13, 'cpu_strict': True, 'prio': '2', 'no_kv_offload': True, 'cpu_disable_fusion': True, 'vk_prefer_host_memory': True, 'vk_disable_host_visible_vidmem': True, 'vk_disable_f16': True, 'vk_disable_graph_optimize': True, 'vk_disable_mmvq': True, 'vk_force_mmvq': True}
+[  1411s]    INFO opentuner.search.plugin.DisplayPlugin: tests=59, best #1278, cost time=15.5904, accuracy=1.0006, found by UniformGreedyMutation
+[opentune-base] eval  60 (RandomNelderMead): SKIPPED/FAILED: timeout
+                                             changed vs default: {'n_gpu_layers': 42, 'no_host': True, 'vk_disable_async': True, 'no_kv_offload': True, 'vk_disable_host_visible_vidmem': True, 'cpu_tiled_mm': True, 'prio': '1', 'batch': 1024, 'poll': 58, 'cpu_mask': '0xFFFF', 'vk_prefer_host_memory': True, 'load_mode': 'mmap', 'vk_disable_graph_optimize': True, 'threads': 25, 'ubatch': 128}
+[opentune-base] eval  61 (UniformGreedyMutation): score 1.000 (best 1.001) | gen   68.99 tok/s | prompt    752.2 tok/s | TTFT  0.681 s |   14.5 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'load_mode': 'mmap+mlock', 'cpu_tiled_mm': True, 'cpu_disable_fusion': True}
+[opentune-base] eval  62 (UniformGreedyMutation): score 1.000 (best 1.001) | gen   68.98 tok/s | prompt    751.6 tok/s | TTFT  0.681 s |   14.5 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'flash_attn': 'on', 'load_mode': 'mmap+mlock', 'cpu_disable_fusion': True}
+[opentune-base] eval  63 (UniformGreedyMutation): score 1.040 (best 1.040) | gen   71.75 tok/s | prompt    390.4 tok/s | TTFT  1.311 s |   13.9 ms/token | wall   19 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'ubatch': 32, 'no_host': True, 'load_mode': 'mmap+mlock'}
+[  1526s]    INFO opentuner.search.plugin.DisplayPlugin: tests=63, best #1310, cost time=18.6975, accuracy=1.0405, found by UniformGreedyMutation
+[opentune-base] eval  64 (UniformGreedyMutation): score 1.032 (best 1.040) | gen   71.16 tok/s | prompt    388.8 tok/s | TTFT  1.317 s |   14.1 ms/token | wall   19 s
+                                                  changed vs default: {'threads': 22, 'cpu_strict': True, 'prio': '2', 'ubatch': 32, 'no_host': True, 'load_mode': 'mmap+mlock', 'vk_disable_async': True}
+[opentune-base] eval  65 (UniformGreedyMutation): score 1.003 (best 1.040) | gen   69.17 tok/s | prompt    388.1 tok/s | TTFT  1.319 s |   14.5 ms/token | wall   19 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'ubatch': 32, 'no_host': True, 'load_mode': 'mmap+mlock', 'vk_disable_fusion': True}
+[opentune-base] eval  66 (UniformGreedyMutation): score 1.026 (best 1.040) | gen   70.79 tok/s | prompt    369.9 tok/s | TTFT  1.384 s |   14.1 ms/token | wall   19 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'ubatch': 32, 'no_host': True, 'load_mode': 'mmap+mlock', 'vk_disable_graph_optimize': True}
+[opentune-base] eval  67 (UniformGreedyMutation): score 1.036 (best 1.040) | gen   71.44 tok/s | prompt    390.6 tok/s | TTFT  1.311 s |   14.0 ms/token | wall   19 s
+                                                  changed vs default: {'cpu_mask': '0xFFFFFFFF', 'cpu_strict': True, 'prio': '2', 'ubatch': 32, 'no_host': True, 'load_mode': 'mmap+mlock'}
+[  1602s]    INFO opentuner.search.plugin.DisplayPlugin: tests=67, best #1310, cost time=18.6975, accuracy=1.0405, found by UniformGreedyMutation
+[opentune-base] eval  68 (UniformGreedyMutation): score 1.036 (best 1.040) | gen   71.42 tok/s | prompt    390.6 tok/s | TTFT  1.311 s |   14.0 ms/token | wall   19 s
+                                                  changed vs default: {'cpu_mask': '0xFFFF', 'cpu_strict': True, 'prio': '2', 'ubatch': 32, 'no_host': True, 'load_mode': 'mmap+mlock'}
+[opentune-base] eval  69 (UniformGreedyMutation): score 1.035 (best 1.040) | gen   71.39 tok/s | prompt    390.5 tok/s | TTFT  1.311 s |   14.0 ms/token | wall   19 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'ubatch': 32, 'no_host': True}
+[opentune-base] eval  70 (UniformGreedyMutation): score 1.035 (best 1.040) | gen   71.36 tok/s | prompt    390.8 tok/s | TTFT  1.310 s |   14.0 ms/token | wall   17 s
+                                                  changed vs default: {'threads': 14, 'cpu_strict': True, 'poll': 49, 'prio': '2', 'ubatch': 32, 'no_host': True, 'repack': False, 'load_mode': 'none'}
+[opentune-base] eval  71 (UniformGreedyMutation): score 0.517 (best 1.040) | gen   35.67 tok/s | prompt    293.3 tok/s | TTFT  1.746 s |   28.0 ms/token | wall   30 s
+                                                  changed vs default: {'poll': 39, 'prio': '2', 'ubatch': 32, 'no_kv_offload': True, 'no_host': True, 'load_mode': 'mmap+mlock'}
+[  1686s]    INFO opentuner.search.plugin.DisplayPlugin: tests=71, best #1310, cost time=18.6975, accuracy=1.0405, found by UniformGreedyMutation
+[  1686s] WARNING opentuner.search.driver: duplicate configuration request #74 UniformGreedyMutation/UniformGreedyMutation PENDING
+[opentune-base] eval  72 (UniformGreedyMutation): score 1.036 (best 1.040) | gen   71.46 tok/s | prompt    390.6 tok/s | TTFT  1.311 s |   14.0 ms/token | wall   19 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '1', 'ubatch': 32, 'no_host': True, 'load_mode': 'mmap+mlock'}
+[opentune-base] eval  73 (UniformGreedyMutation): score 1.035 (best 1.040) | gen   71.40 tok/s | prompt    413.6 tok/s | TTFT  1.238 s |   14.0 ms/token | wall   18 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'ubatch': 32, 'no_host': True, 'load_mode': 'mmap+mlock', 'vk_disable_f16': True}
+[opentune-base] eval  74 (UniformGreedyMutation): score 1.035 (best 1.040) | gen   71.39 tok/s | prompt    390.7 tok/s | TTFT  1.310 s |   14.0 ms/token | wall   19 s
+                                                  changed vs default: {'threads': 7, 'cpu_mask': '0xFFFFFFFF', 'prio': '2', 'ubatch': 32, 'no_host': True, 'load_mode': 'mmap+mlock'}
+[  1742s]    INFO opentuner.search.plugin.DisplayPlugin: tests=74, best #1310, cost time=18.6975, accuracy=1.0405, found by UniformGreedyMutation
+[opentune-base] eval  75 (UniformGreedyMutation): SKIPPED/FAILED: timeout
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'batch': 32, 'ubatch': 32, 'n_gpu_layers': 0, 'no_host': True, 'load_mode': 'dio'}
+[opentune-base] eval  76 (UniformGreedyMutation): score 0.990 (best 1.040) | gen   68.29 tok/s | prompt    387.9 tok/s | TTFT  1.320 s |   14.6 ms/token | wall   19 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'ubatch': 32, 'no_host': True, 'vk_disable_host_visible_vidmem': True}
+[opentune-base] eval  77 (UniformGreedyMutation): score 1.040 (best 1.040) | gen   71.69 tok/s | prompt    413.5 tok/s | TTFT  1.238 s |   13.9 ms/token | wall   18 s
+                                                  changed vs default: {'prio': '2', 'ubatch': 32, 'no_host': True, 'load_mode': 'mmap+mlock', 'vk_disable_f16': True, 'vk_force_mmvq': True}
+[opentune-base] eval  78 (UniformGreedyMutation): score 0.511 (best 1.040) | gen   35.22 tok/s | prompt    293.0 tok/s | TTFT  1.748 s |   28.4 ms/token | wall   28 s
+                                                  changed vs default: {'threads': 27, 'cpu_strict': True, 'prio': '2', 'ubatch': 32, 'no_kv_offload': True, 'no_host': True, 'load_mode': 'none'}
+[  1873s]    INFO opentuner.search.plugin.DisplayPlugin: tests=78, best #1310, cost time=18.6975, accuracy=1.0405, found by UniformGreedyMutation
+[opentune-base] eval  79 (UniformGreedyMutation): score 1.001 (best 1.040) | gen   69.04 tok/s | prompt    750.6 tok/s | TTFT  0.682 s |   14.5 ms/token | wall   16 s
+                                                  changed vs default: {'cpu_strict': True, 'prio': '2', 'load_mode': 'mmap+mlock'}
+[opentune-base] --budget-s 1800 reached (elapsed 1804 s)
+[opentune-base] stopped early. best so far -> <project>/LLMTune/ai_workloads/runs/20261203-004425_llama-Meta-Llama-3.1-8B-Instruct-Q4_K_M_windows_opentune-base_throughput/best_config.json

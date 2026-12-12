@@ -1,0 +1,17 @@
+{
+  "fixed": {
+    "device": "Vulkan0"
+  },
+  "ranges": {},
+  "source": {
+    "llm": "claude",
+    "requested_model": "claude-opus-5-5",
+    "model": "claude-opus-5-5",
+    "api_s": 11.028,
+    "input_tokens": 7215,
+    "output_tokens": 955,
+    "thinking_tokens": 437,
+    "cost_usd": 0.0654396,
+    "wall_s": 12.1
+  }
+}

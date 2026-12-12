@@ -1,0 +1,522 @@
+# split from runs/evening-20261130/log.txt
+=== run_with_llm.py --platform windows --model /mnt/c/Users/USER/llama-b11429-win-vulkan/Qwen3.5-0.8B-Q8_0.gguf --objective throughput --timeout 300 --llm claude --warmup-frac 0.1 --budget-s 1800 --stop-after 3600 start 19:42
+[llm-restrict] warm-up: <project>/LLMTune/ai_workloads/run_opentune_base.py --platform windows --model /mnt/c/Users/USER/llama-b11429-win-vulkan/Qwen3.5-0.8B-Q8_0.gguf -p 512 -n 128 -d 0 --reps 5 --delay 0 --timeout 300 --objective throughput --weight 0.5 --stop-after 3600 --out <project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput/warmup --budget-s 180
+[opentune-base] warm-up (discarded): gen   97.25 tok/s | prompt   5942.8 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    3 s
+[opentune-base] baseline 1/5: gen   97.30 tok/s | prompt   5939.0 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    8 s
+[opentune-base] baseline 2/5: gen   98.23 tok/s | prompt   5915.2 tok/s | TTFT  0.087 s |   10.2 ms/token | wall    8 s
+[opentune-base] baseline 3/5: gen   97.44 tok/s | prompt   5929.3 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    8 s
+[opentune-base] baseline 4/5: gen   97.45 tok/s | prompt   5925.2 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    8 s
+[opentune-base] baseline 5/5: gen   97.45 tok/s | prompt   5939.9 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    8 s
+========================================================================
+OPENTUNE BASE: plain OpenTuner search over the default knob registry.
+objective: score = tg_tps / baseline tg_tps (1.0 = baseline, higher is better)
+workload : llama bench, model Qwen3.5-0.8B-Q8_0.gguf: prompt-processing test (512 prompt tokens) and token-generation test (128 generated tokens), context depth 0, 5 repetitions each, 0s delay between tests
+space    : 25 knobs: threads, cpu_mask, cpu_strict, poll, prio, batch, ubatch, n_gpu_layers, device, flash_attn, no_kv_offload, no_op_offload, no_host, repack, load_mode, cpu_tiled_mm, cpu_disable_fusion, vk_prefer_host_memory, vk_disable_host_visible_vidmem, vk_disable_f16, vk_disable_fusion, vk_disable_graph_optimize, vk_disable_async, vk_disable_mmvq, vk_force_mmvq
+pinned   : none
+seeds    : defaults + 0 from space file
+baseline : gen   97.57 tok/s | prompt   5929.7 tok/s | TTFT  0.086 s |   10.2 ms/token | wall    8 s
+           from measured at the start of this run: mean of 5/5 default-config trials, 44.5 s, not in the tuning time (baseline.json)
+output   : <project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput
+========================================================================
+[llm-restrict-claude] eval   8 (seed): score 0.999 (best 0.999) | gen   97.47 tok/s | prompt   5922.5 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    8 s
+                                       changed vs default: nothing
+[llm-restrict-claude] eval   9 (UniformGreedyMutation): score 0.977 (best 0.999) | gen   95.30 tok/s | prompt   1142.2 tok/s | TTFT  0.448 s |   10.5 ms/token | wall   11 s
+                                                        changed vs default: {'threads': 8, 'cpu_mask': '0xFFFF', 'poll': 17, 'prio': '2', 'batch': 128, 'ubatch': 128, 'flash_attn': 'off', 'vk_disable_graph_optimize': True}
+[llm-restrict-claude] eval  10 (RandomNelderMead): score 0.978 (best 0.999) | gen   95.45 tok/s | prompt   1411.0 tok/s | TTFT  0.363 s |   10.5 ms/token | wall   10 s
+                                                   changed vs default: {'threads': 5, 'batch': 256, 'ubatch': 256, 'cpu_strict': True, 'prio': '1', 'no_op_offload': True, 'vk_force_mmvq': True, 'load_mode': 'dio', 'cpu_mask': '0xFFFF', 'no_host': True, 'poll': 39}
+[    30s]    INFO opentuner.search.plugin.DisplayPlugin: tests=3, best #10260, cost time=8.3023, accuracy=0.9990, found by seed
+[llm-restrict-claude] eval  11 (NormalGreedyMutation): score 0.914 (best 0.999) | gen   89.22 tok/s | prompt   5948.5 tok/s | TTFT  0.086 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'cpu_mask': '0x55555555', 'poll': 49, 'batch': 1024, 'flash_attn': 'off', 'vk_disable_fusion': True}
+[llm-restrict-claude] eval  12 (NormalGreedyMutation): score 1.000 (best 1.000) | gen   97.55 tok/s | prompt   5936.0 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'no_op_offload': True, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval  13 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'vk_disable_graph_optimize': True, 'vk_disable_async': True, 'vk_disable_mmvq': True, 'vk_force_mmvq': True}
+[llm-restrict-claude] eval  14 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                           changed vs default: {'no_host': True, 'threads': 1, 'ubatch': 1024, 'vk_force_mmvq': True, 'vk_disable_fusion': True, 'poll': 44, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 256, 'no_op_offload': True, 'load_mode': 'mmap+mlock'}
+[    48s]    INFO opentuner.search.plugin.DisplayPlugin: tests=7, best #10268, cost time=8.4312, accuracy=0.9998, found by NormalGreedyMutation
+[llm-restrict-claude] eval  15 (NormalGreedyMutation): score 0.982 (best 1.000) | gen   95.78 tok/s | prompt   5943.3 tok/s | TTFT  0.086 s |   10.4 ms/token | wall    8 s
+                                                       changed vs default: {'no_op_offload': True, 'load_mode': 'mmap+mlock', 'vk_force_mmvq': True}
+[llm-restrict-claude] eval  16 (NormalGreedyMutation): score 0.904 (best 1.000) | gen   88.23 tok/s | prompt   1166.0 tok/s | TTFT  0.439 s |   11.3 ms/token | wall   11 s
+                                                       changed vs default: {'ubatch': 256, 'no_host': True, 'load_mode': 'mmap+mlock', 'vk_disable_fusion': True, 'vk_disable_graph_optimize': True, 'vk_disable_async': True, 'vk_disable_mmvq': True}
+[llm-restrict-claude] eval  17 (NormalGreedyMutation): score 0.935 (best 1.000) | gen   91.22 tok/s | prompt   5725.0 tok/s | TTFT  0.089 s |   11.0 ms/token | wall    9 s
+                                                       changed vs default: {'prio': '1', 'flash_attn': 'on', 'no_op_offload': True, 'no_host': True, 'load_mode': 'mmap+mlock', 'vk_disable_fusion': True, 'vk_disable_async': True, 'vk_disable_mmvq': True}
+[llm-restrict-claude] eval  18 (NormalGreedyMutation): score 0.947 (best 1.000) | gen   92.41 tok/s | prompt   5811.6 tok/s | TTFT  0.088 s |   10.8 ms/token | wall    9 s
+                                                       changed vs default: {'no_op_offload': True, 'load_mode': 'mmap+mlock', 'vk_disable_graph_optimize': True, 'vk_disable_async': True, 'vk_force_mmvq': True}
+[    85s]    INFO opentuner.search.plugin.DisplayPlugin: tests=11, best #10268, cost time=8.4312, accuracy=0.9998, found by NormalGreedyMutation
+[llm-restrict-claude] eval  19 (UniformGreedyMutation): score 0.940 (best 1.000) | gen   91.72 tok/s | prompt   5760.4 tok/s | TTFT  0.089 s |   10.9 ms/token | wall    9 s
+                                                        changed vs default: {'load_mode': 'mmap+mlock', 'vk_disable_fusion': True}
+[llm-restrict-claude] eval  20 (DifferentialEvolutionAlt): score 0.958 (best 1.000) | gen   93.47 tok/s | prompt   1139.8 tok/s | TTFT  0.449 s |   10.7 ms/token | wall   11 s
+                                                           changed vs default: {'flash_attn': 'off', 'threads': 8, 'ubatch': 128, 'vk_force_mmvq': True, 'poll': 43, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'batch': 128, 'no_op_offload': True, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval  21 (UniformGreedyMutation): SKIPPED/FAILED: constraint: ubatch > batch
+                                                        changed vs default: {'prio': '2', 'batch': 256, 'no_op_offload': True, 'load_mode': 'dio'}
+[llm-restrict-claude] eval  22 (DifferentialEvolutionAlt): score 1.002 (best 1.002) | gen   97.79 tok/s | prompt   6149.7 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                           changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'ubatch': 1024, 'poll': 36, 'cpu_mask': '0x5555', 'load_mode': 'mmap'}
+[   113s]    INFO opentuner.search.plugin.DisplayPlugin: tests=15, best #10272, cost time=8.3315, accuracy=1.0022, found by DifferentialEvolutionAlt
+[llm-restrict-claude] eval  23 (DifferentialEvolutionAlt): score 1.001 (best 1.002) | gen   97.69 tok/s | prompt   1393.7 tok/s | TTFT  0.367 s |   10.2 ms/token | wall   10 s
+                                                           changed vs default: {'flash_attn': 'on', 'threads': 9, 'ubatch': 256, 'prio': '1', 'poll': 61, 'cpu_mask': '0x5555', 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval  24 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                           changed vs default: {'flash_attn': 'off', 'threads': 12, 'vk_disable_mmvq': True, 'poll': 40, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 256, 'no_op_offload': True, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval  25 (DifferentialEvolutionAlt): score 0.972 (best 1.002) | gen   94.88 tok/s | prompt   1330.1 tok/s | TTFT  0.385 s |   10.5 ms/token | wall   10 s
+                                                           changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 8, 'vk_disable_mmvq': True, 'ubatch': 256, 'prio': '2', 'vk_disable_async': True, 'poll': 34, 'vk_disable_graph_optimize': True, 'cpu_mask': '0xFFFF', 'cpu_strict': True, 'no_op_offload': True, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval  26 (DifferentialEvolutionAlt): score 0.968 (best 1.002) | gen   94.50 tok/s | prompt   5825.4 tok/s | TTFT  0.088 s |   10.6 ms/token | wall    9 s
+                                                           changed vs default: {'flash_attn': 'on', 'threads': 14, 'ubatch': 2048, 'vk_disable_async': True, 'poll': 34, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'batch': 4096}
+[   142s]    INFO opentuner.search.plugin.DisplayPlugin: tests=19, best #10272, cost time=8.3315, accuracy=1.0022, found by DifferentialEvolutionAlt
+[llm-restrict-claude] eval  27 (DifferentialEvolutionAlt): score 0.907 (best 1.002) | gen   88.46 tok/s | prompt    964.2 tok/s | TTFT  0.531 s |   11.3 ms/token | wall   12 s
+                                                           changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'ubatch': 128, 'prio': '2', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 31, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'cpu_strict': True, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval  28 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                           changed vs default: {'flash_attn': 'on', 'threads': 12, 'vk_disable_mmvq': True, 'ubatch': 128, 'vk_force_mmvq': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 57, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 1024, 'load_mode': 'none'}
+[llm-restrict-claude] eval  29 (DifferentialEvolutionAlt): score 0.966 (best 1.002) | gen   94.29 tok/s | prompt   5817.5 tok/s | TTFT  0.088 s |   10.6 ms/token | wall    9 s
+                                                           changed vs default: {'flash_attn': 'on', 'threads': 6, 'vk_disable_mmvq': True, 'vk_disable_async': True, 'poll': 52, 'vk_disable_graph_optimize': True, 'cpu_mask': '0xFFFFFFFF', 'cpu_strict': True, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval  30 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                           changed vs default: {'flash_attn': 'on', 'threads': 13, 'vk_disable_mmvq': True, 'ubatch': 128, 'vk_force_mmvq': True, 'vk_disable_fusion': True, 'poll': 36, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 128, 'load_mode': 'dio'}
+[   162s]    INFO opentuner.search.plugin.DisplayPlugin: tests=23, best #10272, cost time=8.3315, accuracy=1.0022, found by DifferentialEvolutionAlt
+[llm-restrict-claude] eval  31 (RandomNelderMead): score 0.908 (best 1.002) | gen   88.59 tok/s | prompt   1136.4 tok/s | TTFT  0.451 s |   11.3 ms/token | wall   11 s
+                                                   changed vs default: {'threads': 6, 'batch': 512, 'ubatch': 256, 'vk_disable_graph_optimize': True, 'prio': '2', 'flash_attn': 'off', 'vk_disable_fusion': True, 'vk_disable_async': True, 'load_mode': 'mmap', 'cpu_mask': '0x55555555', 'vk_disable_mmvq': True, 'poll': 63}
+[llm-restrict-claude] eval  32 (RandomNelderMead): score 0.904 (best 1.002) | gen   88.16 tok/s | prompt    980.1 tok/s | TTFT  0.522 s |   11.3 ms/token | wall   12 s
+                                                   changed vs default: {'threads': 13, 'batch': 1024, 'ubatch': 128, 'cpu_strict': True, 'vk_disable_graph_optimize': True, 'prio': '2', 'flash_attn': 'on', 'vk_disable_fusion': True, 'vk_disable_async': True, 'load_mode': 'mmap+mlock', 'cpu_mask': '0xFFFFFFFF', 'vk_disable_mmvq': True, 'poll': 29}
+[llm-restrict-claude] eval  33 (RandomNelderMead): score 0.980 (best 1.002) | gen   95.62 tok/s | prompt   5938.1 tok/s | TTFT  0.086 s |   10.5 ms/token | wall    8 s
+                                                   changed vs default: {'threads': 14, 'ubatch': 2048, 'cpu_strict': True, 'prio': '1', 'no_op_offload': True, 'vk_disable_async': True, 'load_mode': 'dio', 'cpu_mask': '0x55555555', 'no_host': True, 'poll': 97}
+[llm-restrict-claude] eval  34 (RandomNelderMead): SKIPPED/FAILED: constraint: ubatch > batch
+                                                   changed vs default: {'threads': 5, 'batch': 1024, 'ubatch': 2048, 'cpu_strict': True, 'vk_disable_graph_optimize': True, 'prio': '2', 'vk_disable_fusion': True, 'load_mode': 'none', 'poll': 34}
+[   193s]    INFO opentuner.search.plugin.DisplayPlugin: tests=27, best #10272, cost time=8.3315, accuracy=1.0022, found by DifferentialEvolutionAlt
+[llm-restrict-claude] eval  35 (NormalGreedyMutation): score 0.935 (best 1.002) | gen   91.26 tok/s | prompt   5704.5 tok/s | TTFT  0.090 s |   11.0 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 3, 'ubatch': 1024, 'vk_disable_fusion': True, 'poll': 36, 'cpu_mask': '0xFFFFFFFF', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  36 (NormalGreedyMutation): score 0.947 (best 1.002) | gen   92.44 tok/s | prompt   6006.3 tok/s | TTFT  0.085 s |   10.8 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 3, 'ubatch': 1024, 'vk_force_mmvq': True, 'prio': '1', 'vk_disable_async': True, 'poll': 36, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  37 (NormalGreedyMutation): score 0.916 (best 1.002) | gen   89.38 tok/s | prompt   5944.3 tok/s | TTFT  0.086 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_disable_fusion': True, 'poll': 27, 'cpu_mask': '0x5555', 'cpu_strict': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  38 (NormalGreedyMutation): score 0.994 (best 1.002) | gen   97.02 tok/s | prompt   6124.5 tok/s | TTFT  0.084 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_disable_async': True, 'poll': 53, 'cpu_mask': '0x5555', 'cpu_strict': True, 'no_op_offload': True, 'load_mode': 'mmap'}
+[   229s]    INFO opentuner.search.plugin.DisplayPlugin: tests=31, best #10272, cost time=8.3315, accuracy=1.0022, found by DifferentialEvolutionAlt
+[llm-restrict-claude] eval  39 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch; vk_disable_mmvq and vk_force_mmvq both set
+                                                           changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 15, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'prio': '1', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 20, 'batch': 256, 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  40 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                           changed vs default: {'no_host': True, 'threads': 11, 'ubatch': 256, 'prio': '2', 'vk_disable_async': True, 'poll': 93, 'vk_disable_graph_optimize': True, 'cpu_mask': '0xFFFFFFFF', 'cpu_strict': True, 'batch': 128}
+[llm-restrict-claude] eval  41 (DifferentialEvolutionAlt): score 0.910 (best 1.002) | gen   88.75 tok/s | prompt   1136.3 tok/s | TTFT  0.451 s |   11.3 ms/token | wall   11 s
+                                                           changed vs default: {'flash_attn': 'off', 'threads': 7, 'vk_disable_mmvq': True, 'ubatch': 256, 'prio': '1', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 51, 'vk_disable_graph_optimize': True, 'cpu_mask': '0xFFFF', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval  42 (DifferentialEvolutionAlt): score 0.982 (best 1.002) | gen   95.81 tok/s | prompt   6049.1 tok/s | TTFT  0.085 s |   10.4 ms/token | wall    8 s
+                                                           changed vs default: {'flash_attn': 'off', 'threads': 5, 'vk_disable_mmvq': True, 'poll': 26, 'vk_disable_graph_optimize': True, 'cpu_mask': '0xFFFFFFFF', 'cpu_strict': True, 'no_op_offload': True, 'load_mode': 'dio'}
+[   248s]    INFO opentuner.search.plugin.DisplayPlugin: tests=35, best #10272, cost time=8.3315, accuracy=1.0022, found by DifferentialEvolutionAlt
+[llm-restrict-claude] eval  43 (UniformGreedyMutation): score 0.948 (best 1.002) | gen   92.48 tok/s | prompt   5949.3 tok/s | TTFT  0.086 s |   10.8 ms/token | wall    9 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_disable_fusion': True, 'poll': 36, 'cpu_mask': '0x5555', 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  44 (UniformGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 1, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_force_mmvq': True, 'prio': '2', 'poll': 36, 'cpu_mask': '0x5555', 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  45 (UniformGreedyMutation): score 0.940 (best 1.002) | gen   91.71 tok/s | prompt   5944.7 tok/s | TTFT  0.086 s |   10.9 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 36, 'cpu_mask': '0x55555555', 'load_mode': 'dio'}
+[llm-restrict-claude] eval  46 (UniformGreedyMutation): score 0.978 (best 1.002) | gen   95.39 tok/s | prompt   5848.4 tok/s | TTFT  0.088 s |   10.5 ms/token | wall    8 s
+                                                        changed vs default: {'flash_attn': 'on', 'threads': 3, 'vk_disable_mmvq': True, 'ubatch': 1024, 'poll': 36, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'load_mode': 'mmap'}
+[   273s]    INFO opentuner.search.plugin.DisplayPlugin: tests=39, best #10272, cost time=8.3315, accuracy=1.0022, found by DifferentialEvolutionAlt
+[llm-restrict-claude] eval  47 (NormalGreedyMutation): score 0.992 (best 1.002) | gen   96.79 tok/s | prompt   6142.8 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_disable_async': True, 'poll': 46, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  48 (NormalGreedyMutation): score 1.002 (best 1.002) | gen   97.80 tok/s | prompt   6165.5 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'ubatch': 1024, 'poll': 36, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  49 (NormalGreedyMutation): score 1.002 (best 1.002) | gen   97.79 tok/s | prompt   5967.7 tok/s | TTFT  0.086 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 3, 'vk_disable_mmvq': True, 'ubatch': 1024, 'poll': 38, 'cpu_mask': '0x5555', 'cpu_strict': True, 'no_op_offload': True, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval  50 (NormalGreedyMutation): score 1.002 (best 1.002) | gen   97.74 tok/s | prompt   6170.1 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'ubatch': 1024, 'poll': 36, 'cpu_mask': '0x5555', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'dio'}
+[   306s]    INFO opentuner.search.plugin.DisplayPlugin: tests=43, best #10315, cost time=8.3428, accuracy=1.0023, found by NormalGreedyMutation
+[llm-restrict-claude] eval  51 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_force_mmvq': True, 'vk_disable_async': True, 'poll': 34, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  52 (NormalGreedyMutation): score 0.980 (best 1.002) | gen   95.59 tok/s | prompt   6128.1 tok/s | TTFT  0.084 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 3, 'ubatch': 1024, 'vk_force_mmvq': True, 'poll': 36, 'cpu_mask': '0x55555555', 'batch': 4096, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval  53 (NormalGreedyMutation): score 1.002 (best 1.002) | gen   97.81 tok/s | prompt   6146.6 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'ubatch': 1024, 'prio': '1', 'poll': 45, 'cpu_mask': '0x5555', 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  54 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_force_mmvq': True, 'vk_disable_async': True, 'poll': 36, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'mmap'}
+[   323s]    INFO opentuner.search.plugin.DisplayPlugin: tests=47, best #10320, cost time=8.3275, accuracy=1.0024, found by NormalGreedyMutation
+[llm-restrict-claude] eval  55 (NormalGreedyMutation): score 0.917 (best 1.002) | gen   89.48 tok/s | prompt   5853.7 tok/s | TTFT  0.087 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'ubatch': 1024, 'prio': '1', 'vk_disable_fusion': True, 'poll': 35, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  56 (NormalGreedyMutation): score 0.965 (best 1.002) | gen   94.21 tok/s | prompt   5822.6 tok/s | TTFT  0.088 s |   10.6 ms/token | wall    9 s
+                                                       changed vs default: {'threads': 2, 'ubatch': 1024, 'prio': '1', 'vk_disable_async': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  57 (NormalGreedyMutation): score 0.940 (best 1.002) | gen   91.74 tok/s | prompt   5949.7 tok/s | TTFT  0.086 s |   10.9 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'prio': '1', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 45, 'cpu_mask': '0x5555', 'cpu_strict': True, 'no_op_offload': True, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval  58 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 2048, 'vk_force_mmvq': True, 'prio': '1', 'vk_disable_fusion': True, 'poll': 45, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[   350s]    INFO opentuner.search.plugin.DisplayPlugin: tests=51, best #10320, cost time=8.3275, accuracy=1.0024, found by NormalGreedyMutation
+[llm-restrict-claude] eval  59 (NormalGreedyMutation): score 1.001 (best 1.002) | gen   97.63 tok/s | prompt   6155.8 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'ubatch': 1024, 'prio': '1', 'poll': 61, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  60 (NormalGreedyMutation): score 0.967 (best 1.002) | gen   94.31 tok/s | prompt   5821.8 tok/s | TTFT  0.088 s |   10.6 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 2, 'ubatch': 1024, 'vk_disable_async': True, 'poll': 45, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'cpu_strict': True, 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  61 (NormalGreedyMutation): score 0.915 (best 1.002) | gen   89.33 tok/s | prompt   5844.0 tok/s | TTFT  0.088 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 1, 'ubatch': 1024, 'prio': '1', 'vk_disable_fusion': True, 'poll': 47, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  62 (NormalGreedyMutation): score 0.959 (best 1.002) | gen   93.53 tok/s | prompt   6051.4 tok/s | TTFT  0.085 s |   10.7 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'ubatch': 1024, 'vk_force_mmvq': True, 'prio': '1', 'poll': 45, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'load_mode': 'mmap'}
+[   384s]    INFO opentuner.search.plugin.DisplayPlugin: tests=55, best #10320, cost time=8.3275, accuracy=1.0024, found by NormalGreedyMutation
+[llm-restrict-claude] eval  63 (NormalGreedyMutation): score 0.931 (best 1.002) | gen   90.81 tok/s | prompt   5974.7 tok/s | TTFT  0.086 s |   11.0 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_force_mmvq': True, 'prio': '1', 'vk_disable_fusion': True, 'poll': 46, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  64 (NormalGreedyMutation): score 0.982 (best 1.002) | gen   95.86 tok/s | prompt   6040.5 tok/s | TTFT  0.085 s |   10.4 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'prio': '1', 'poll': 45, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  65 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'prio': '1', 'vk_disable_async': True, 'vk_disable_graph_optimize': True, 'cpu_mask': '0xFFFF', 'cpu_strict': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  66 (NormalGreedyMutation): score 0.939 (best 1.002) | gen   91.58 tok/s | prompt   5949.4 tok/s | TTFT  0.086 s |   10.9 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'ubatch': 1024, 'prio': '1', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 45, 'cpu_mask': '0xFFFF'}
+[   410s]    INFO opentuner.search.plugin.DisplayPlugin: tests=59, best #10320, cost time=8.3275, accuracy=1.0024, found by NormalGreedyMutation
+[llm-restrict-claude] eval  67 (NormalGreedyMutation): score 1.003 (best 1.003) | gen   97.88 tok/s | prompt   6170.3 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'poll': 42, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  68 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_force_mmvq': True, 'prio': '1', 'vk_disable_async': True, 'poll': 40, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'load_mode': 'none'}
+[llm-restrict-claude] eval  69 (NormalGreedyMutation): score 1.001 (best 1.003) | gen   97.69 tok/s | prompt   5966.2 tok/s | TTFT  0.086 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 3, 'ubatch': 1024, 'prio': '1', 'poll': 45, 'cpu_mask': '0x5555', 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  70 (NormalGreedyMutation): score 0.938 (best 1.003) | gen   91.53 tok/s | prompt   5933.9 tok/s | TTFT  0.086 s |   10.9 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'prio': '1', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 45, 'load_mode': 'mmap'}
+[   436s]    INFO opentuner.search.plugin.DisplayPlugin: tests=63, best #10334, cost time=8.3241, accuracy=1.0031, found by NormalGreedyMutation
+[llm-restrict-claude] eval  71 (NormalGreedyMutation): score 0.974 (best 1.003) | gen   95.00 tok/s | prompt   5851.8 tok/s | TTFT  0.087 s |   10.5 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'poll': 30, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  72 (NormalGreedyMutation): score 1.001 (best 1.003) | gen   97.65 tok/s | prompt   5963.0 tok/s | TTFT  0.086 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'poll': 42, 'cpu_mask': '0x5555', 'batch': 1024, 'no_op_offload': True, 'load_mode': 'none'}
+[llm-restrict-claude] eval  73 (NormalGreedyMutation): score 0.916 (best 1.003) | gen   89.39 tok/s | prompt   5861.1 tok/s | TTFT  0.087 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_disable_fusion': True, 'poll': 42, 'vk_disable_graph_optimize': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  74 (NormalGreedyMutation): score 1.001 (best 1.003) | gen   97.70 tok/s | prompt   6156.2 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'poll': 42, 'cpu_mask': '0x5555', 'cpu_strict': True, 'no_op_offload': True, 'load_mode': 'mmap'}
+[   470s]    INFO opentuner.search.plugin.DisplayPlugin: tests=67, best #10334, cost time=8.3241, accuracy=1.0031, found by NormalGreedyMutation
+[llm-restrict-claude] eval  75 (NormalGreedyMutation): score 0.983 (best 1.003) | gen   95.87 tok/s | prompt   6039.5 tok/s | TTFT  0.085 s |   10.4 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'ubatch': 1024, 'poll': 42, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval  76 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 4, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_force_mmvq': True, 'poll': 42, 'cpu_strict': True, 'batch': 1024}
+[llm-restrict-claude] eval  77 (NormalGreedyMutation): score 0.912 (best 1.003) | gen   89.04 tok/s | prompt   5652.9 tok/s | TTFT  0.091 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 4, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_disable_fusion': True, 'poll': 42, 'vk_disable_graph_optimize': True, 'cpu_strict': True, 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  78 (NormalGreedyMutation): score 0.983 (best 1.003) | gen   95.87 tok/s | prompt   6161.2 tok/s | TTFT  0.083 s |   10.4 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'poll': 46, 'cpu_mask': '0x5555', 'cpu_strict': True, 'load_mode': 'mmap'}
+[   496s]    INFO opentuner.search.plugin.DisplayPlugin: tests=71, best #10334, cost time=8.3241, accuracy=1.0031, found by NormalGreedyMutation
+[llm-restrict-claude] eval  79 (NormalGreedyMutation): score 0.976 (best 1.003) | gen   95.27 tok/s | prompt   6036.6 tok/s | TTFT  0.085 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'prio': '2', 'poll': 44, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  80 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_force_mmvq': True, 'poll': 42, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  81 (NormalGreedyMutation): score 0.993 (best 1.003) | gen   96.88 tok/s | prompt   6116.9 tok/s | TTFT  0.084 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_disable_async': True, 'poll': 42, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 1024, 'no_op_offload': True, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval  82 (NormalGreedyMutation): score 0.967 (best 1.003) | gen   94.32 tok/s | prompt   5932.1 tok/s | TTFT  0.086 s |   10.6 ms/token | wall    9 s
+                                                       changed vs default: {'threads': 1, 'ubatch': 1024, 'poll': 42, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[   521s]    INFO opentuner.search.plugin.DisplayPlugin: tests=75, best #10334, cost time=8.3241, accuracy=1.0031, found by NormalGreedyMutation
+[llm-restrict-claude] eval  83 (NormalGreedyMutation): score 0.981 (best 1.003) | gen   95.68 tok/s | prompt   6054.8 tok/s | TTFT  0.085 s |   10.5 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'poll': 47, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval  84 (NormalGreedyMutation): score 0.974 (best 1.003) | gen   95.06 tok/s | prompt   6044.4 tok/s | TTFT  0.085 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'ubatch': 1024, 'prio': '1', 'vk_disable_async': True, 'poll': 42, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  85 (NormalGreedyMutation): score 0.968 (best 1.003) | gen   94.44 tok/s | prompt   6136.9 tok/s | TTFT  0.083 s |   10.6 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'ubatch': 1024, 'vk_force_mmvq': True, 'vk_disable_async': True, 'poll': 47, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  86 (NormalGreedyMutation): score 0.983 (best 1.003) | gen   95.89 tok/s | prompt   6158.7 tok/s | TTFT  0.083 s |   10.4 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'ubatch': 1024, 'vk_force_mmvq': True, 'poll': 42, 'cpu_mask': '0x55555555', 'no_op_offload': True, 'load_mode': 'mmap'}
+[   555s]    INFO opentuner.search.plugin.DisplayPlugin: tests=79, best #10334, cost time=8.3241, accuracy=1.0031, found by NormalGreedyMutation
+[llm-restrict-claude] eval  87 (RandomNelderMead): score 0.934 (best 1.003) | gen   91.15 tok/s | prompt   1000.7 tok/s | TTFT  0.512 s |   11.0 ms/token | wall   11 s
+                                                   changed vs default: {'batch': 1024, 'ubatch': 128, 'cpu_strict': True, 'prio': '2', 'vk_disable_fusion': True, 'vk_disable_async': True, 'load_mode': 'mlock', 'cpu_mask': '0xFFFF', 'no_host': True, 'poll': 88}
+[llm-restrict-claude] eval  88 (NormalGreedyMutation): score 0.976 (best 1.003) | gen   95.21 tok/s | prompt   5840.4 tok/s | TTFT  0.088 s |   10.5 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'prio': '2', 'poll': 42, 'vk_disable_graph_optimize': True, 'cpu_mask': '0xFFFFFFFF', 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  89 (NormalGreedyMutation): score 1.005 (best 1.005) | gen   98.11 tok/s | prompt   6158.3 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'poll': 43, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  90 (NormalGreedyMutation): score 0.942 (best 1.005) | gen   91.90 tok/s | prompt   5753.9 tok/s | TTFT  0.089 s |   10.9 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_disable_fusion': True, 'poll': 47, 'cpu_mask': '0x5555', 'no_op_offload': True, 'load_mode': 'none'}
+[   592s]    INFO opentuner.search.plugin.DisplayPlugin: tests=83, best #10356, cost time=8.3160, accuracy=1.0055, found by NormalGreedyMutation
+[llm-restrict-claude] eval  91 (NormalGreedyMutation): score 0.994 (best 1.005) | gen   96.96 tok/s | prompt   6147.6 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_async': True, 'poll': 43, 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  92 (NormalGreedyMutation): score 0.948 (best 1.005) | gen   92.51 tok/s | prompt   5969.3 tok/s | TTFT  0.086 s |   10.8 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_fusion': True, 'poll': 43, 'cpu_mask': '0x5555', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mmap'}
+[llm-restrict-claude] eval  93 (NormalGreedyMutation): score 1.006 (best 1.006) | gen   98.19 tok/s | prompt   6173.5 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'prio': '2', 'poll': 43, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[llm-restrict-claude] eval  94 (NormalGreedyMutation): score 0.996 (best 1.006) | gen   97.15 tok/s | prompt   6134.7 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_async': True, 'poll': 43, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mmap'}
+[   626s]    INFO opentuner.search.plugin.DisplayPlugin: tests=87, best #10360, cost time=7.9830, accuracy=1.0063, found by NormalGreedyMutation
+[llm-restrict-claude] eval  95 (NormalGreedyMutation): score 0.996 (best 1.006) | gen   97.19 tok/s | prompt   6115.0 tok/s | TTFT  0.084 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 1, 'vk_disable_mmvq': True, 'prio': '2', 'vk_disable_async': True, 'poll': 43, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[llm-restrict-claude] eval  96 (NormalGreedyMutation): score 0.932 (best 1.006) | gen   90.91 tok/s | prompt   5957.7 tok/s | TTFT  0.086 s |   11.0 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'vk_force_mmvq': True, 'prio': '2', 'vk_disable_fusion': True, 'poll': 43, 'cpu_mask': '0x5555', 'batch': 4096, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval  97 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 256, 'vk_force_mmvq': True, 'prio': '1', 'poll': 43, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True, 'load_mode': 'dio'}
+[llm-restrict-claude] eval  98 (NormalGreedyMutation): score 0.984 (best 1.006) | gen   96.02 tok/s | prompt   6050.0 tok/s | TTFT  0.085 s |   10.4 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 1, 'prio': '2', 'poll': 43, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[   651s]    INFO opentuner.search.plugin.DisplayPlugin: tests=91, best #10360, cost time=7.9830, accuracy=1.0063, found by NormalGreedyMutation
+[llm-restrict-claude] eval  99 (NormalGreedyMutation): score 0.891 (best 1.006) | gen   86.93 tok/s | prompt   5823.4 tok/s | TTFT  0.088 s |   11.5 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_force_mmvq': True, 'prio': '2', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 18, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'batch': 4096, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 100 (NormalGreedyMutation): score 1.003 (best 1.006) | gen   97.88 tok/s | prompt   1342.4 tok/s | TTFT  0.381 s |   10.2 ms/token | wall   10 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'ubatch': 256, 'poll': 43, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 101 (NormalGreedyMutation): score 0.972 (best 1.006) | gen   94.84 tok/s | prompt   6008.5 tok/s | TTFT  0.085 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'prio': '2', 'vk_disable_async': True, 'poll': 43, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'cpu_strict': True, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 102 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 2, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'poll': 43, 'cpu_mask': '0x5555', 'cpu_strict': True, 'load_mode': 'dio'}
+[   678s]    INFO opentuner.search.plugin.DisplayPlugin: tests=95, best #10360, cost time=7.9830, accuracy=1.0063, found by NormalGreedyMutation
+[llm-restrict-claude] eval 103 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'prio': '2', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 43, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 104 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 2, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'poll': 43, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 105 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 1, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'vk_disable_fusion': True, 'poll': 45, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 106 (NormalGreedyMutation): score 1.006 (best 1.006) | gen   98.20 tok/s | prompt   6155.5 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 5, 'prio': '2', 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 107 (NormalGreedyMutation): score 0.930 (best 1.006) | gen   90.71 tok/s | prompt   5952.9 tok/s | TTFT  0.086 s |   11.0 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 5, 'vk_force_mmvq': True, 'prio': '2', 'vk_disable_fusion': True, 'poll': 48, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval 108 (NormalGreedyMutation): score 0.980 (best 1.006) | gen   95.64 tok/s | prompt   6062.4 tok/s | TTFT  0.084 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 7, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096, 'load_mode': 'none'}
+[llm-restrict-claude] eval 109 (NormalGreedyMutation): score 1.004 (best 1.006) | gen   97.96 tok/s | prompt   6165.8 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'poll': 59, 'cpu_mask': '0xFFFFFFFF', 'batch': 4096}
+[llm-restrict-claude] eval 110 (NormalGreedyMutation): score 1.004 (best 1.006) | gen   97.98 tok/s | prompt   6150.1 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 5, 'vk_disable_mmvq': True, 'prio': '2', 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096, 'load_mode': 'mlock'}
+[   719s]    INFO opentuner.search.plugin.DisplayPlugin: tests=103, best #10373, cost time=8.2381, accuracy=1.0064, found by NormalGreedyMutation
+[llm-restrict-claude] eval 111 (NormalGreedyMutation): score 0.992 (best 1.006) | gen   96.77 tok/s | prompt   6145.2 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 5, 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 112 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 6, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'prio': '2', 'poll': 58, 'batch': 4096}
+[llm-restrict-claude] eval 113 (NormalGreedyMutation): score 0.909 (best 1.006) | gen   88.72 tok/s | prompt   5815.9 tok/s | TTFT  0.088 s |   11.3 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 5, 'prio': '2', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 114 (NormalGreedyMutation): score 1.006 (best 1.006) | gen   98.20 tok/s | prompt   6176.4 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[   745s]    INFO opentuner.search.plugin.DisplayPlugin: tests=107, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 115 (NormalGreedyMutation): score 0.915 (best 1.006) | gen   89.26 tok/s | prompt   5866.4 tok/s | TTFT  0.087 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0xFFFF', 'batch': 4096}
+[llm-restrict-claude] eval 116 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 4, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'vk_disable_async': True, 'poll': 55, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 117 (NormalGreedyMutation): score 0.942 (best 1.006) | gen   91.90 tok/s | prompt   5750.7 tok/s | TTFT  0.089 s |   10.9 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 4, 'vk_disable_fusion': True, 'poll': 61, 'cpu_mask': '0x55555555', 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval 118 (NormalGreedyMutation): score 0.939 (best 1.006) | gen   91.61 tok/s | prompt   5944.6 tok/s | TTFT  0.086 s |   10.9 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[   772s]    INFO opentuner.search.plugin.DisplayPlugin: tests=111, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 119 (NormalGreedyMutation): score 0.973 (best 1.006) | gen   94.97 tok/s | prompt   6143.6 tok/s | TTFT  0.083 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 5, 'vk_force_mmvq': True, 'prio': '2', 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0xFFFFFFFF', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'none'}
+[llm-restrict-claude] eval 120 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 121 (NormalGreedyMutation): score 0.922 (best 1.006) | gen   89.92 tok/s | prompt   5952.8 tok/s | TTFT  0.086 s |   11.1 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 6, 'vk_force_mmvq': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 122 (NormalGreedyMutation): score 0.986 (best 1.006) | gen   96.22 tok/s | prompt   6157.0 tok/s | TTFT  0.083 s |   10.4 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 8, 'prio': '2', 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[   797s]    INFO opentuner.search.plugin.DisplayPlugin: tests=115, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 123 (NormalGreedyMutation): score 0.966 (best 1.006) | gen   94.27 tok/s | prompt   6119.6 tok/s | TTFT  0.084 s |   10.6 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'ubatch': 1024, 'vk_force_mmvq': True, 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 124 (NormalGreedyMutation): score 0.979 (best 1.006) | gen   95.54 tok/s | prompt   6044.2 tok/s | TTFT  0.085 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'poll': 59, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 125 (NormalGreedyMutation): score 0.920 (best 1.006) | gen   89.81 tok/s | prompt   5947.8 tok/s | TTFT  0.086 s |   11.1 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 126 (NormalGreedyMutation): score 0.972 (best 1.006) | gen   94.80 tok/s | prompt   6159.8 tok/s | TTFT  0.083 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_force_mmvq': True, 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True, 'load_mode': 'dio'}
+[   831s]    INFO opentuner.search.plugin.DisplayPlugin: tests=119, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 127 (NormalGreedyMutation): score 0.968 (best 1.006) | gen   94.49 tok/s | prompt   5850.2 tok/s | TTFT  0.088 s |   10.6 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 4, 'prio': '2', 'vk_disable_async': True, 'poll': 41, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 128 (NormalGreedyMutation): score 1.005 (best 1.006) | gen   98.06 tok/s | prompt   6162.0 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'poll': 51, 'cpu_mask': '0x55555555'}
+[llm-restrict-claude] eval 129 (NormalGreedyMutation): score 0.909 (best 1.006) | gen   88.74 tok/s | prompt   5853.5 tok/s | TTFT  0.087 s |   11.3 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096, 'load_mode': 'none'}
+[llm-restrict-claude] eval 130 (NormalGreedyMutation): score 1.005 (best 1.006) | gen   98.06 tok/s | prompt   6157.1 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 3, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[   865s]    INFO opentuner.search.plugin.DisplayPlugin: tests=123, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 131 (NormalGreedyMutation): score 0.947 (best 1.006) | gen   92.42 tok/s | prompt   5947.2 tok/s | TTFT  0.086 s |   10.8 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'prio': '2', 'vk_disable_fusion': True, 'poll': 61, 'cpu_mask': '0xFFFF', 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 132 (NormalGreedyMutation): score 0.993 (best 1.006) | gen   96.90 tok/s | prompt   6124.2 tok/s | TTFT  0.084 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 6, 'vk_disable_mmvq': True, 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 133 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'vk_disable_fusion': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval 134 (NormalGreedyMutation): score 1.003 (best 1.006) | gen   97.90 tok/s | prompt   6153.3 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mlock'}
+[   891s]    INFO opentuner.search.plugin.DisplayPlugin: tests=127, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 135 (NormalGreedyMutation): score 0.962 (best 1.006) | gen   93.86 tok/s | prompt   6068.4 tok/s | TTFT  0.084 s |   10.7 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_force_mmvq': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 136 (NormalGreedyMutation): score 0.980 (best 1.006) | gen   95.63 tok/s | prompt   6152.0 tok/s | TTFT  0.083 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_force_mmvq': True, 'prio': '1', 'poll': 49, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 137 (NormalGreedyMutation): score 0.981 (best 1.006) | gen   95.74 tok/s | prompt   6030.8 tok/s | TTFT  0.085 s |   10.4 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 138 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True}
+[   916s]    INFO opentuner.search.plugin.DisplayPlugin: tests=131, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 139 (NormalGreedyMutation): score 0.997 (best 1.006) | gen   97.31 tok/s | prompt   1338.3 tok/s | TTFT  0.383 s |   10.3 ms/token | wall   10 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'ubatch': 256, 'prio': '2', 'vk_disable_async': True, 'poll': 61, 'cpu_strict': True, 'batch': 4096, 'load_mode': 'none'}
+[llm-restrict-claude] eval 140 (NormalGreedyMutation): score 0.911 (best 1.006) | gen   88.88 tok/s | prompt   5846.5 tok/s | TTFT  0.088 s |   11.3 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'prio': '1', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 67, 'vk_disable_graph_optimize': True, 'batch': 4096}
+[llm-restrict-claude] eval 141 (NormalGreedyMutation): score 0.972 (best 1.006) | gen   94.84 tok/s | prompt   6044.8 tok/s | TTFT  0.085 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 5, 'vk_disable_mmvq': True, 'vk_disable_async': True, 'poll': 57, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'none'}
+[llm-restrict-claude] eval 142 (NormalGreedyMutation): score 0.946 (best 1.006) | gen   92.30 tok/s | prompt   5932.3 tok/s | TTFT  0.086 s |   10.8 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 1, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mmap+mlock'}
+[   952s]    INFO opentuner.search.plugin.DisplayPlugin: tests=135, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 143 (RandomNelderMead): score 0.994 (best 1.006) | gen   97.01 tok/s | prompt   1383.8 tok/s | TTFT  0.370 s |   10.3 ms/token | wall   10 s
+                                                   changed vs default: {'threads': 12, 'batch': 1024, 'ubatch': 256, 'cpu_strict': True, 'no_op_offload': True, 'vk_disable_async': True, 'load_mode': 'none', 'cpu_mask': '0x5555', 'no_host': True, 'poll': 70}
+[llm-restrict-claude] eval 144 (NormalGreedyMutation): score 0.906 (best 1.006) | gen   88.41 tok/s | prompt   5633.2 tok/s | TTFT  0.091 s |   11.3 ms/token | wall    9 s
+                                                       changed vs default: {'threads': 4, 'prio': '2', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 145 (NormalGreedyMutation): score 1.002 (best 1.006) | gen   97.78 tok/s | prompt   6161.6 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 6, 'vk_disable_mmvq': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval 146 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'vk_disable_fusion': True, 'poll': 69, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'none'}
+[   979s]    INFO opentuner.search.plugin.DisplayPlugin: tests=139, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 147 (DifferentialEvolutionAlt): score 0.993 (best 1.006) | gen   96.86 tok/s | prompt   1152.0 tok/s | TTFT  0.444 s |   10.3 ms/token | wall   10 s
+                                                           changed vs default: {'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'ubatch': 128, 'vk_disable_async': True, 'poll': 63, 'cpu_mask': '0xFFFFFFFF', 'cpu_strict': True, 'batch': 128, 'no_op_offload': True, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval 148 (DifferentialEvolutionAlt): score 0.997 (best 1.006) | gen   97.25 tok/s | prompt   1176.7 tok/s | TTFT  0.435 s |   10.3 ms/token | wall   10 s
+                                                           changed vs default: {'threads': 13, 'vk_disable_mmvq': True, 'ubatch': 128, 'poll': 13, 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 149 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                           changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 10, 'ubatch': 1024, 'vk_force_mmvq': True, 'prio': '2', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 64, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 256}
+[llm-restrict-claude] eval 150 (DifferentialEvolutionAlt): score 0.974 (best 1.006) | gen   94.99 tok/s | prompt   1379.6 tok/s | TTFT  0.371 s |   10.5 ms/token | wall   10 s
+                                                           changed vs default: {'threads': 11, 'vk_disable_mmvq': True, 'ubatch': 256, 'prio': '1', 'poll': 81, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 256}
+[  1010s]    INFO opentuner.search.plugin.DisplayPlugin: tests=143, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 151 (NormalGreedyMutation): score 0.967 (best 1.006) | gen   94.32 tok/s | prompt   5845.6 tok/s | TTFT  0.088 s |   10.6 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'threads': 4, 'vk_disable_mmvq': True, 'vk_disable_async': True, 'poll': 54, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 152 (NormalGreedyMutation): score 0.975 (best 1.006) | gen   95.12 tok/s | prompt   6126.3 tok/s | TTFT  0.084 s |   10.5 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'ubatch': 1024, 'vk_force_mmvq': True, 'vk_disable_async': True, 'poll': 53, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 153 (NormalGreedyMutation): score 0.917 (best 1.006) | gen   89.45 tok/s | prompt   5848.3 tok/s | TTFT  0.088 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'poll': 67, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True, 'load_mode': 'none'}
+[llm-restrict-claude] eval 154 (NormalGreedyMutation): score 0.974 (best 1.006) | gen   95.07 tok/s | prompt   6031.4 tok/s | TTFT  0.085 s |   10.5 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_async': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[  1044s]    INFO opentuner.search.plugin.DisplayPlugin: tests=147, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 155 (RandomNelderMead): score 0.908 (best 1.006) | gen   88.60 tok/s | prompt   5829.8 tok/s | TTFT  0.088 s |   11.3 ms/token | wall    9 s
+                                                   changed vs default: {'threads': 4, 'batch': 1024, 'ubatch': 1024, 'cpu_strict': True, 'vk_disable_graph_optimize': True, 'flash_attn': 'off', 'no_op_offload': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'load_mode': 'mmap+mlock', 'cpu_mask': '0xFFFF', 'no_host': True, 'poll': 100}
+[llm-restrict-claude] eval 156 (UniformGreedyMutation): score 1.004 (best 1.006) | gen   97.93 tok/s | prompt   6161.9 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 15, 'prio': '2', 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 157 (UniformGreedyMutation): score 0.999 (best 1.006) | gen   97.52 tok/s | prompt   6152.3 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 158 (UniformGreedyMutation): score 1.004 (best 1.006) | gen   97.95 tok/s | prompt   6153.5 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 12, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[  1078s]    INFO opentuner.search.plugin.DisplayPlugin: tests=151, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 159 (NormalGreedyMutation): score 0.899 (best 1.006) | gen   87.70 tok/s | prompt   5829.3 tok/s | TTFT  0.088 s |   11.4 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 6, 'vk_force_mmvq': True, 'vk_disable_fusion': True, 'poll': 58, 'vk_disable_graph_optimize': True, 'cpu_strict': True}
+[llm-restrict-claude] eval 160 (NormalGreedyMutation): score 1.001 (best 1.006) | gen   97.66 tok/s | prompt   6164.9 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'poll': 80, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 161 (NormalGreedyMutation): score 0.991 (best 1.006) | gen   96.65 tok/s | prompt   5937.8 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'threads': 4, 'vk_disable_mmvq': True, 'prio': '2', 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 162 (NormalGreedyMutation): score 1.002 (best 1.006) | gen   97.80 tok/s | prompt   5960.7 tok/s | TTFT  0.086 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 4, 'prio': '1', 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[  1113s]    INFO opentuner.search.plugin.DisplayPlugin: tests=155, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 163 (RandomNelderMead): score 0.993 (best 1.006) | gen   96.86 tok/s | prompt   6143.5 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                   changed vs default: {'threads': 7, 'batch': 1024, 'cpu_strict': True, 'flash_attn': 'off', 'no_op_offload': True, 'vk_disable_async': True, 'cpu_mask': '0xFFFFFFFF', 'no_host': True, 'poll': 80}
+[llm-restrict-claude] eval 164 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'poll': 61, 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 165 (NormalGreedyMutation): score 1.002 (best 1.006) | gen   97.80 tok/s | prompt   6174.4 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'poll': 45, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval 166 (NormalGreedyMutation): score 0.994 (best 1.006) | gen   96.96 tok/s | prompt   6140.6 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'vk_disable_async': True, 'poll': 33, 'cpu_strict': True, 'batch': 4096}
+[  1138s]    INFO opentuner.search.plugin.DisplayPlugin: tests=159, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 167 (RandomNelderMead): score 0.969 (best 1.006) | gen   94.51 tok/s | prompt   5809.0 tok/s | TTFT  0.088 s |   10.6 ms/token | wall    8 s
+                                                   changed vs default: {'threads': 15, 'batch': 4096, 'ubatch': 2048, 'cpu_strict': True, 'vk_disable_graph_optimize': True, 'prio': '1', 'no_op_offload': True, 'vk_disable_async': True, 'load_mode': 'none', 'cpu_mask': '0x5555', 'poll': 84}
+[llm-restrict-claude] eval 168 (NormalGreedyMutation): score 0.939 (best 1.006) | gen   91.62 tok/s | prompt   5948.2 tok/s | TTFT  0.086 s |   10.9 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 169 (NormalGreedyMutation): score 0.974 (best 1.006) | gen   95.07 tok/s | prompt   5933.4 tok/s | TTFT  0.086 s |   10.5 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'on', 'threads': 6, 'vk_force_mmvq': True, 'prio': '1', 'vk_disable_async': True, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 170 (NormalGreedyMutation): score 0.939 (best 1.006) | gen   91.61 tok/s | prompt   5938.8 tok/s | TTFT  0.086 s |   10.9 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 66, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[  1172s]    INFO opentuner.search.plugin.DisplayPlugin: tests=163, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 171 (UniformGreedyMutation): score 1.001 (best 1.006) | gen   97.69 tok/s | prompt   5949.1 tok/s | TTFT  0.086 s |   10.2 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 4, 'poll': 97, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 172 (UniformGreedyMutation): score 0.982 (best 1.006) | gen   95.78 tok/s | prompt   6175.3 tok/s | TTFT  0.083 s |   10.4 ms/token | wall    9 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_force_mmvq': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 173 (UniformGreedyMutation): score 1.000 (best 1.006) | gen   97.56 tok/s | prompt   6164.3 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'poll': 61, 'cpu_mask': '0xFFFF', 'batch': 1024}
+[llm-restrict-claude] eval 174 (UniformGreedyMutation): score 0.995 (best 1.006) | gen   97.12 tok/s | prompt   6140.4 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'prio': '2', 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[  1206s]    INFO opentuner.search.plugin.DisplayPlugin: tests=167, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 175 (RandomNelderMead): score 0.965 (best 1.006) | gen   94.18 tok/s | prompt   5805.4 tok/s | TTFT  0.088 s |   10.6 ms/token | wall    8 s
+                                                   changed vs default: {'threads': 12, 'ubatch': 1024, 'cpu_strict': True, 'vk_disable_graph_optimize': True, 'prio': '1', 'no_op_offload': True, 'vk_disable_async': True, 'load_mode': 'none', 'cpu_mask': '0x5555', 'poll': 77}
+[llm-restrict-claude] eval 176 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch; vk_disable_mmvq and vk_force_mmvq both set
+                                                           changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 13, 'vk_disable_mmvq': True, 'ubatch': 1024, 'vk_force_mmvq': True, 'prio': '1', 'vk_disable_fusion': True, 'poll': 67, 'cpu_strict': True, 'batch': 512, 'load_mode': 'none'}
+[llm-restrict-claude] eval 177 (DifferentialEvolutionAlt): score 0.905 (best 1.006) | gen   88.32 tok/s | prompt   5828.3 tok/s | TTFT  0.088 s |   11.3 ms/token | wall    9 s
+                                                           changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'prio': '1', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 44, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'cpu_strict': True, 'no_op_offload': True, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 178 (DifferentialEvolutionAlt): score 0.934 (best 1.006) | gen   91.11 tok/s | prompt   1017.2 tok/s | TTFT  0.503 s |   11.0 ms/token | wall   11 s
+                                                           changed vs default: {'threads': 13, 'ubatch': 128, 'prio': '1', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 67, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 128, 'no_op_offload': True, 'load_mode': 'dio'}
+[  1234s]    INFO opentuner.search.plugin.DisplayPlugin: tests=171, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 179 (NormalGreedyMutation): score 0.972 (best 1.006) | gen   94.87 tok/s | prompt   6025.9 tok/s | TTFT  0.085 s |   10.5 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 5, 'prio': '2', 'vk_disable_async': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 180 (NormalGreedyMutation): score 1.002 (best 1.006) | gen   97.74 tok/s | prompt   6172.3 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'prio': '1', 'poll': 61, 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 181 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'vk_disable_async': True, 'poll': 57, 'batch': 4096}
+[llm-restrict-claude] eval 182 (NormalGreedyMutation): score 1.003 (best 1.006) | gen   97.84 tok/s | prompt   6175.1 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'poll': 62, 'cpu_mask': '0x55555555', 'no_op_offload': True}
+[  1259s]    INFO opentuner.search.plugin.DisplayPlugin: tests=175, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 183 (RandomNelderMead): score 0.990 (best 1.006) | gen   96.64 tok/s | prompt   1382.7 tok/s | TTFT  0.370 s |   10.3 ms/token | wall   10 s
+                                                   changed vs default: {'threads': 10, 'batch': 1024, 'ubatch': 256, 'cpu_strict': True, 'no_op_offload': True, 'vk_disable_async': True, 'no_host': True, 'poll': 75}
+[llm-restrict-claude] eval 184 (RandomNelderMead): score 0.990 (best 1.006) | gen   96.62 tok/s | prompt   5936.7 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    8 s
+                                                   changed vs default: {'threads': 13, 'batch': 1024, 'ubatch': 1024, 'cpu_strict': True, 'prio': '1', 'no_op_offload': True, 'vk_disable_async': True, 'load_mode': 'mlock', 'no_host': True, 'poll': 84}
+[llm-restrict-claude] eval 185 (RandomNelderMead): score 0.981 (best 1.006) | gen   95.76 tok/s | prompt   1386.7 tok/s | TTFT  0.369 s |   10.4 ms/token | wall   10 s
+                                                   changed vs default: {'threads': 8, 'batch': 512, 'ubatch': 256, 'cpu_strict': True, 'prio': '2', 'no_op_offload': True, 'vk_force_mmvq': True, 'load_mode': 'mmap', 'cpu_mask': '0xFFFFFFFF', 'no_host': True, 'poll': 55}
+[llm-restrict-claude] eval 186 (RandomNelderMead): score 0.903 (best 1.006) | gen   88.08 tok/s | prompt   1163.4 tok/s | TTFT  0.440 s |   11.4 ms/token | wall   11 s
+                                                   changed vs default: {'threads': 9, 'batch': 1024, 'ubatch': 256, 'vk_disable_graph_optimize': True, 'flash_attn': 'on', 'vk_disable_fusion': True, 'vk_disable_async': True, 'load_mode': 'mmap', 'cpu_mask': '0x55555555', 'vk_disable_mmvq': True, 'no_host': True, 'poll': 66}
+[  1299s]    INFO opentuner.search.plugin.DisplayPlugin: tests=179, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 187 (NormalGreedyMutation): score 0.938 (best 1.006) | gen   91.54 tok/s | prompt   5928.2 tok/s | TTFT  0.086 s |   10.9 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'prio': '1', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval 188 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'poll': 65, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 189 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'vk_disable_async': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 190 (NormalGreedyMutation): score 1.004 (best 1.006) | gen   97.99 tok/s | prompt   6159.7 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True}
+[  1316s]    INFO opentuner.search.plugin.DisplayPlugin: tests=183, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 191 (NormalGreedyMutation): score 0.984 (best 1.006) | gen   96.00 tok/s | prompt   5928.2 tok/s | TTFT  0.086 s |   10.4 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 8, 'vk_force_mmvq': True, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 192 (NormalGreedyMutation): score 0.914 (best 1.006) | gen   89.18 tok/s | prompt   5830.5 tok/s | TTFT  0.088 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'vk_disable_fusion': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 193 (NormalGreedyMutation): score 1.003 (best 1.006) | gen   97.88 tok/s | prompt   6177.5 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'poll': 62, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 194 (NormalGreedyMutation): score 0.916 (best 1.006) | gen   89.40 tok/s | prompt   5833.2 tok/s | TTFT  0.088 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_fusion': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0xFFFF', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mmap'}
+[  1351s]    INFO opentuner.search.plugin.DisplayPlugin: tests=187, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 195 (DifferentialEvolutionAlt): score 0.975 (best 1.006) | gen   95.12 tok/s | prompt   1380.9 tok/s | TTFT  0.371 s |   10.5 ms/token | wall   10 s
+                                                           changed vs default: {'threads': 4, 'vk_disable_mmvq': True, 'ubatch': 256, 'prio': '1', 'poll': 6, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 256}
+[llm-restrict-claude] eval 196 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                           changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 1, 'ubatch': 2048, 'prio': '2', 'vk_disable_async': True, 'poll': 44, 'vk_disable_graph_optimize': True, 'cpu_mask': '0xFFFFFFFF', 'batch': 128, 'no_op_offload': True, 'load_mode': 'mlock'}
+[llm-restrict-claude] eval 197 (DifferentialEvolutionAlt): score 1.000 (best 1.006) | gen   97.62 tok/s | prompt   5952.0 tok/s | TTFT  0.086 s |   10.2 ms/token | wall    8 s
+                                                           changed vs default: {'vk_disable_mmvq': True, 'ubatch': 1024, 'prio': '2', 'poll': 10, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'none'}
+[llm-restrict-claude] eval 198 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                           changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 6, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 90, 'cpu_mask': '0xFFFFFFFF', 'batch': 256, 'no_op_offload': True, 'load_mode': 'mlock'}
+[  1370s]    INFO opentuner.search.plugin.DisplayPlugin: tests=191, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 199 (UniformGreedyMutation): score 1.004 (best 1.006) | gen   98.00 tok/s | prompt   6164.0 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 200 (UniformGreedyMutation): score 1.000 (best 1.006) | gen   97.57 tok/s | prompt   5937.2 tok/s | TTFT  0.086 s |   10.2 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'on', 'threads': 12, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 201 (UniformGreedyMutation): score 0.999 (best 1.006) | gen   97.46 tok/s | prompt   6162.8 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 11, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 202 (UniformGreedyMutation): score 0.983 (best 1.006) | gen   95.90 tok/s | prompt   6162.4 tok/s | TTFT  0.083 s |   10.4 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_force_mmvq': True, 'poll': 100, 'batch': 4096}
+[  1403s]    INFO opentuner.search.plugin.DisplayPlugin: tests=195, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 203 (NormalGreedyMutation): score 1.003 (best 1.006) | gen   97.91 tok/s | prompt   6174.2 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval 204 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 205 (NormalGreedyMutation): score 1.004 (best 1.006) | gen   97.92 tok/s | prompt   6173.8 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 5, 'poll': 70, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mmap+mlock'}
+[llm-restrict-claude] eval 206 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'prio': '2', 'poll': 71, 'cpu_mask': '0x55555555', 'batch': 4096}
+[  1420s]    INFO opentuner.search.plugin.DisplayPlugin: tests=199, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 207 (RandomNelderMead): score 0.902 (best 1.006) | gen   88.01 tok/s | prompt   1163.4 tok/s | TTFT  0.440 s |   11.4 ms/token | wall   11 s
+                                                   changed vs default: {'threads': 12, 'batch': 1024, 'ubatch': 256, 'cpu_strict': True, 'vk_disable_graph_optimize': True, 'flash_attn': 'on', 'vk_disable_fusion': True, 'vk_disable_async': True, 'cpu_mask': '0x55555555', 'vk_disable_mmvq': True, 'no_host': True, 'poll': 78}
+[llm-restrict-claude] eval 208 (NormalGreedyMutation): score 0.930 (best 1.006) | gen   90.74 tok/s | prompt   5961.2 tok/s | TTFT  0.086 s |   11.0 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 1, 'vk_force_mmvq': True, 'prio': '1', 'vk_disable_fusion': True, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 209 (NormalGreedyMutation): score 0.918 (best 1.006) | gen   89.53 tok/s | prompt   1141.8 tok/s | TTFT  0.448 s |   11.2 ms/token | wall   11 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'ubatch': 256, 'vk_disable_fusion': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 210 (NormalGreedyMutation): score 0.908 (best 1.006) | gen   88.56 tok/s | prompt   5832.2 tok/s | TTFT  0.088 s |   11.3 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'prio': '2', 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096, 'no_op_offload': True, 'load_mode': 'mlock'}
+[  1460s]    INFO opentuner.search.plugin.DisplayPlugin: tests=203, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 211 (RandomNelderMead): score 0.973 (best 1.006) | gen   94.97 tok/s | prompt   1366.6 tok/s | TTFT  0.375 s |   10.5 ms/token | wall   10 s
+                                                   changed vs default: {'threads': 10, 'batch': 1024, 'ubatch': 256, 'vk_disable_graph_optimize': True, 'vk_disable_async': True, 'load_mode': 'none', 'cpu_mask': '0x5555', 'no_host': True, 'poll': 68}
+[llm-restrict-claude] eval 212 (NormalGreedyMutation): score 0.916 (best 1.006) | gen   89.40 tok/s | prompt   5851.0 tok/s | TTFT  0.088 s |   11.2 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'poll': 56, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 213 (NormalGreedyMutation): SKIPPED/FAILED: constraint: vk_disable_mmvq and vk_force_mmvq both set
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_force_mmvq': True, 'poll': 61, 'cpu_strict': True, 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 214 (NormalGreedyMutation): score 0.996 (best 1.006) | gen   97.17 tok/s | prompt   5931.1 tok/s | TTFT  0.086 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'threads': 4, 'vk_disable_async': True, 'poll': 71, 'cpu_mask': '0x55555555', 'cpu_strict': True}
+[  1487s]    INFO opentuner.search.plugin.DisplayPlugin: tests=207, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 215 (RandomNelderMead): score 0.968 (best 1.006) | gen   94.43 tok/s | prompt   1367.0 tok/s | TTFT  0.375 s |   10.6 ms/token | wall   10 s
+                                                   changed vs default: {'threads': 13, 'batch': 1024, 'ubatch': 256, 'vk_disable_graph_optimize': True, 'no_op_offload': True, 'vk_disable_async': True, 'load_mode': 'none', 'cpu_mask': '0x5555', 'no_host': True, 'poll': 74}
+[llm-restrict-claude] eval 216 (DifferentialEvolutionAlt): score 0.941 (best 1.006) | gen   91.84 tok/s | prompt   5755.1 tok/s | TTFT  0.089 s |   10.9 ms/token | wall    9 s
+                                                           changed vs default: {'threads': 1, 'vk_disable_mmvq': True, 'ubatch': 1024, 'prio': '1', 'vk_disable_fusion': True, 'poll': 89, 'cpu_mask': '0xFFFF', 'batch': 4096, 'no_op_offload': True}
+[llm-restrict-claude] eval 217 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                           changed vs default: {'no_host': True, 'threads': 10, 'poll': 16, 'batch': 256, 'load_mode': 'dio'}
+[llm-restrict-claude] eval 218 (DifferentialEvolutionAlt): SKIPPED/FAILED: constraint: ubatch > batch
+                                                           changed vs default: {'flash_attn': 'on', 'threads': 7, 'ubatch': 2048, 'vk_force_mmvq': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 58, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x5555', 'cpu_strict': True, 'batch': 256, 'load_mode': 'mmap'}
+[  1506s]    INFO opentuner.search.plugin.DisplayPlugin: tests=211, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 219 (NormalGreedyMutation): score 0.993 (best 1.006) | gen   96.85 tok/s | prompt   6143.2 tok/s | TTFT  0.083 s |   10.3 ms/token | wall    8 s
+                                                       changed vs default: {'flash_attn': 'off', 'threads': 4, 'vk_disable_async': True, 'poll': 62, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096}
+[llm-restrict-claude] eval 220 (NormalGreedyMutation): score 0.982 (best 1.006) | gen   95.86 tok/s | prompt   6064.0 tok/s | TTFT  0.084 s |   10.4 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'prio': '1', 'poll': 63, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 221 (NormalGreedyMutation): score 0.939 (best 1.006) | gen   91.62 tok/s | prompt   5937.9 tok/s | TTFT  0.086 s |   10.9 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'batch': 4096, 'load_mode': 'none'}
+[llm-restrict-claude] eval 222 (NormalGreedyMutation): score 0.983 (best 1.006) | gen   95.88 tok/s | prompt   6168.1 tok/s | TTFT  0.083 s |   10.4 ms/token | wall    8 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_force_mmvq': True, 'poll': 65, 'cpu_mask': '0x55555555', 'batch': 4096, 'load_mode': 'none'}
+[  1539s]    INFO opentuner.search.plugin.DisplayPlugin: tests=215, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 223 (RandomNelderMead): score 0.993 (best 1.006) | gen   96.88 tok/s | prompt   1384.0 tok/s | TTFT  0.370 s |   10.3 ms/token | wall   10 s
+                                                   changed vs default: {'threads': 10, 'batch': 1024, 'ubatch': 256, 'cpu_strict': True, 'vk_disable_async': True, 'load_mode': 'none', 'cpu_mask': '0x5555', 'no_host': True, 'poll': 69}
+[llm-restrict-claude] eval 224 (UniformGreedyMutation): score 1.003 (best 1.006) | gen   97.90 tok/s | prompt   6167.7 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'ubatch': 2048, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 225 (UniformGreedyMutation): score 1.003 (best 1.006) | gen   97.88 tok/s | prompt   6164.0 tok/s | TTFT  0.083 s |   10.2 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 3, 'poll': 61, 'cpu_mask': '0x55555555', 'batch': 4096}
+[llm-restrict-claude] eval 226 (UniformGreedyMutation): score 0.982 (best 1.006) | gen   95.82 tok/s | prompt   6064.1 tok/s | TTFT  0.084 s |   10.4 ms/token | wall    8 s
+                                                        changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096, 'load_mode': 'mmap'}
+[  1574s]    INFO opentuner.search.plugin.DisplayPlugin: tests=219, best #10381, cost time=8.2358, accuracy=1.0065, found by NormalGreedyMutation
+[llm-restrict-claude] eval 227 (RandomNelderMead): score 1.001 (best 1.006) | gen   97.69 tok/s | prompt   1391.2 tok/s | TTFT  0.368 s |   10.2 ms/token | wall   10 s
+                                                   changed vs default: {'batch': 4096, 'ubatch': 256, 'cpu_strict': True, 'prio': '1', 'no_op_offload': True, 'load_mode': 'none', 'no_host': True, 'poll': 100}
+[llm-restrict-claude] eval 228 (NormalGreedyMutation): score 0.940 (best 1.006) | gen   91.70 tok/s | prompt   5960.0 tok/s | TTFT  0.086 s |   10.9 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_disable_mmvq': True, 'vk_disable_fusion': True, 'vk_disable_async': True, 'poll': 61, 'cpu_mask': '0x55555555', 'cpu_strict': True, 'no_op_offload': True}
+[llm-restrict-claude] eval 229 (NormalGreedyMutation): score 0.960 (best 1.006) | gen   93.65 tok/s | prompt   6055.8 tok/s | TTFT  0.085 s |   10.7 ms/token | wall    9 s
+                                                       changed vs default: {'no_host': True, 'flash_attn': 'off', 'threads': 4, 'vk_force_mmvq': True, 'poll': 61, 'vk_disable_graph_optimize': True, 'cpu_mask': '0x55555555', 'batch': 4096}
+<project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput/progress.png
+[llm-restrict-claude] --budget-s 1800 reached (elapsed 1806 s)
+[llm-restrict-claude] stopped early. best so far -> <project>/LLMTune/ai_workloads/runs/20261130-194243_llama-Qwen3.5-0.8B-Q8_0_windows_llm-restrict-10pct-claude_throughput/best_config.json
+=== exit 0 20:13

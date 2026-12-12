@@ -1,0 +1,158 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 07:33:20 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=37578",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Vulkan0 is the only available GPU execution device on this platform.\"\n    },\n    {\n      \"knob\": \"vk_prefer_host_memory\",\n      \"value\": \"0\",\n      \"reason\": \"Preferring host memory on a dedicated discrete GPU severely degrades bandwidth and generation throughput.\"\n    },\n    {\n      \"knob\": \"no_kv_offload\",\n      \"value\": \"0\",\n      \"reason\": \"Offloading KV cache to dedicated GPU VRAM provides much faster generation performance than keeping it on host RAM.\"\n    },\n    {\n      \"knob\": \"no_op_offload\",\n      \"value\": \"0\",\n      \"reason\": \"Disabling op offloading forces operations back onto the host CPU, causing severe bottlenecking.\"\n    },\n    {\n      \"knob\": \"vk_disable_f16\",\n      \"value\": \"0\",\n      \"reason\": \"FP16 math support on RDNA2 architecture (RX 6750 XT) is crucial for peak matrix multiplication performance.\"\n    },\n    {\n      \"knob\": \"vk_disable_fusion\",\n      \"value\": \"0\",\n      \"reason\": \"Kernel fusion optimization in Vulkan prevents redundant memory passes and improves throughput.\"\n    },\n    {\n      \"knob\": \"vk_disable_graph_optimize\",\n      \"value\": \"0\",\n      \"reason\": \"Graph optimizations streamline execution graphs for Vulkan operations.\"\n    },\n    {\n      \"knob\": \"vk_disable_async\",\n      \"value\": \"0\",\n      \"reason\": \"Async compute queues are vital for overlapping compute and memory transfers on AMD Vulkan drivers.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"min\": 32,\n      \"max\": 99,\n      \"reason\": \"The 0.8B model easily fits completely within 12GB VRAM; offloading all layers yields maximum throughput.\"\n    },\n    {\n      \"knob\": \"batch\",\n      \"min\": 256,\n      \"max\": 4096,\n      \"reason\": \"Very small logical batch sizes bottleneck prompt processing for 512-token prompts.\"\n    },\n    {\n      \"knob\": \"ubatch\",\n      \"min\": 128,\n      \"max\": 2048,\n      \"reason\": \"Micro-batch sizes below 128 underutilize GPU execution units during prompt evaluation.\"\n    }\n  ],\n  \"narrowed_enum\": [\n    {\n      \"knob\": \"device\",\n      \"values\": [\n        \"Vulkan0\"\n      ],\n      \"reason\": \"Only Vulkan0 device is present in system environment.\"\n    }\n  ]\n}",
+      "thought": null,
+      "thought_signature": "EvkmCvYmAVjVB3vJmFjNhQsPH7r_Xz8IjH0evwvnbTY6QFUnV5RhP7tpUjnAXkjSz_D_RuCvUXDtOYdp5NCDsAoY3AjepGs23cM5iVn8_X5Zt3MopMificjiFqZCwfav1bNDoB5HgvIaI9fmKsQBAjNsMSioGVNYFgonF5eSg_hSiy9RKVr9op_tUVUb3cMpHW_wzlIFgflV2QRvE2zIU5ugeNhy64sSpw7086oCTNrzwu0lN7axACes_o0ERx2a51VopvDqegRWaQPilBSTjYLT5R8705GlZdv6GekXQEeLaaNHPGRavluXw41YBl_W9YbXOC-j50y0ngfwzJmO9Q2J7SnTU_1fkXbzT9-px2eheMIhsm7pqKXFzleP0TlGzgnoqjcSA8B07VrNocLuTihPtPSlBfq3nnoKoU0ooSJ5EgQyeZuRqD3ai70JAQ71DankglVqHgyzL278gcRmuc2TfSV4hJTj8BDK9btQhCjRYdJ22Tt8jvwk3-E9P_RUOa6TANDjjuRjCuaBdQxsB-_LYwwRSiC4C7H1jDkVJ4F-ivPK4oA6eadGeQUBXBNbbQdEg_bddvfHBs8Gh-CK5hESf1Q0i8X4MSuyW8Dad4niOnAiMdoF1WbW-VKlZQA7mw1NMyMEFZL5teHGrDx599aa99R711sdDpp0_6bSmEhbuJWstTg_3ykmoILFyJBXZvMM_IKxICs5KdwR5ZdmUZUPNCbHuF8tiLPgVckzcUPD97CnCodwG2nmq7zQx1InBdHOYoi8L09RcZOaBoStKZRVCRd--eOisP74Hq3smHfP0gN7mlFSX8Zd238g9tjFZd8eVJWT0UC3oMhZUlwcb-hBG8-e5L-kGBqqv83nceZ59QM1FPoN_0gj7DXN763ozgXJSN4nXVHYJ7lsI22WMgOSobtRRkb23PJqSv9Ste_wms7jHnDgMjQWwYlWH0oeRzfRERc7DBMEG7eT5obmmDh-YFSyTHsGWZp_AhTcIDJWdDhqd0bBas7cAVyTWDWbuQr3stZx4QfnjZVn1lxCNVDw9h5smYw6_cAz9rFinJpR0fGgn8VJAuoJZQePxDvqOM6Hdd9DeGw6w99qMbY7JMUqqvrHlY7oNfJLxakwaxPYBMmZzoSFTtTE4yx79UiNWSG663Fvwup_LbQw29LGZ0BZKVNZDZ-KzdtjjDyYt46CbDFavu1Yo_QgjwUSaQKJzzuofyl4w6pntKoTOKm5ZTWv3h2hrq972AZaXGj1IrDcBTBpF_fbXRNBKpeA6x9mPiM61WhhZyvO3KJP5xDDqTeCOzd3DCvjbhqy_O-ZUaThR-BrXRUiK9FiBboSIubA0NsW33nmNt9knvRS-CCJ6XCvhhAi53n8p1VCbsP7Q99gNYHhdHTvAkbMhPHYxdPSa7-Rl2T9rAY05w_qAhcaHfaDLqwZsiYOtBSoJmWPMI-jwy57fjUScNZw3Gkm0WOK84rpZM3crJk5ngzCi4bZWBO_WZtWo2AYd4Qz4hgVSGj-iMcYdEutIYOlFam380csaL2qeT8IuG6BLsed-AY2pAUBa_gFm9g2rXsZ96YW_cx5XQPvFTaIU6N7VJ6JEKQP8_c9c0hD_8HVCaAi_435QN-9Ewwx-0U2lWj_lKyePVPtZRhXVO1MFn4t5gkI8qQuHMArCz5aztoTrEoZ73117tkqY0D88KmZk6s4AaKURn-wHF-M3vtFoJuX_gFDwASG2dcuNiWMeyT4gUC7vmP9ni5vlHEvW2EPlC9WMAGfju1j4u0Ec-EhOPUlQSL6PjTfn23gSRgTAlgzEMg1chI0Cc7_YSVkjj0giOcXS0dE3x_AA05Gpk-qHmOb9bLMzBCjdFc3vDRm2XiVAbMeSTfOb-MiKEuydE39wn_rHhYoMbJETouk2gaciQMXbiyAbtXgEfAm6W-fhMVNiB3LDDkt91tFDqYV-24DarM0TxQpkFl-REKqBFT_jzc4XbyLDrlN4JZwzrgum8ixNYYHUUgttO3zjSqvrqdjYlCm-_eXIuX7E3k0VOophXnDK2vuT8SzVBNmKzQsJHg1XQyO0pF48iWFCNEPIH2k35bGypLnjXIddnTotWN9RBvPx_JjedJyo8WwdOmXpQsase0adkV1TWXvF2-_UbyL6vVxN2-1eBMNNORjEjUdfyamurspGzT-paqjN2cvyqOChGeGBJCDnNQNeCqxqZh0HKjfdT51Q5efr0N73cDJz6GkP5DeRTjaOoyrgmGIRH--Q9PIUmnEY9P2dBxM1uOYOVH5t3TzZdmkog9AEZutHL3Dh8wV1-Y842Y1tZbhv7EYPfrX7c4SUyMxoReHSmfFlPQY0fw7UhOQqnNfkgoy-Ck88S3UjziDBQrkFiQjzcw25lT1QxLJGOt4qzOyGIIhTEKcW2AU-uTbD7shKuOfBKMvdJ0VgiyO4LK21_mYE4hJgeiPTas81QapzSe1_h4d3BS5gfBvAFNrbLMCPOn3fr1jxzC6nLN0LwizYvccpHvwvXbl305hy7m7eV1nr7R0uIFC3V8sF7UJn5I8Ic31NZ0F9km3g8gODQ0qzq3eEwZLhnscZ74VOSPWuo5vtpGK1x5aoKGgGw5_dKEbONCh60qjB2Iwi_QowNuotuJ8uvh5KjP6SDucr_vSNUrCCOXTths1IvW7abjCHn91R0I72mrZPKypzhtLo5oj1SWWUI6YYKwewydW2YaNmCAyb6VtEETUgjTIO-y99Ehl5-UnMzAOGVK39qPNuqFewLEVTssdaQKEWvHiub9cLVyc-E_0PBSZf7UjKrVpcewgsorFytu8IjUQ7kpUkghbLH-j6b2U6P5ABa3p0D9_1CZGJlX4U4XineWNJOPIST783UguLuCKA0cZSSz98SmgmN7y1oM9LwHWuPDtCiJX9gLOXwCnoy9QCtid5KaTtdfjmuzS_PnxbzZMnSNhAzkfHu05eq4HDw-eqpwb1OCq6Mx5c6WrOa0iRSG1hbIOV2yALj7txaPg3D-GFrwyLA1Ozjgga6BU1GKvrv483YghHTrtD0pJ0rF16taxECTlJJyAitUAb4Zeq_-xyyQLE9RG66hl6DMkjbD0n6GYONIF6biuXWpWpwCQIfDxkOJ7T5fTNjyVQala-6F-jLUbT2IwehGdQ3rUzS0hszw3OZVgU2UVYBXBE752dpsjjWBdv1bdfhpsT_J068amz2pUs21X2NqIJY6o7hLQilxBVeErvpKOVrMMPdaTGR6cwNjdZIiR-rA1ZH-sPoZ4ZovmgM8Zjg9FwckkRMKoKYrr6vpRmKbIIIZrdGhFT727HzohCh_GWDI9BlSNJbtf6hOAKEukH0zBvnXR34xzcSk_oZGeyt3KECGuh4z-v2BHsqVigIwSBdok91S6Uti9I4dB4IrADokl6fzAOqlGf6-pAI2Bql4yloNFZ3kIJPA_1fIpIbXfGnUTPAlqkrSCRwVecgTwoe6AMAe8qE0cIFVHILlpoExGUmEOCljF8p6soS8SNHE0OpS6UKMe89N5bILq07tK_43MXUMKdRylFB1xUYOpMWS-bslF1SKywO-5FxaSNiurUaT45dy8jlLGxbZpQUCJ9vndJMYYiDSVfvFqRtbLC7dHg6J7hknlw8TZhSPIfq1tYjON_vsljGczKA_NW83x2wKh1247oz4Bx0SS9Qj4kt-BK4GlYu7NasWT0SXDLfqNPHZm2X5UtyX1cRWVK7JxPSzjf4KUYkSjwjrReiNXyM_NWJDpNobRF7AApJnc092STUnLZQ0blK6vvSBowkhaPGSO3lIYnUbJahfKYrW4ApaCZNyj7pgnL5SMGIteSyYvyGHY46tnzZLjsbTOW_EYmBN0_DO90ZwUtDzun6CQ_hAlSkxw4IG8ClqFvMAxUWEX9zDuFg2zhAbKYmoco06wikJ847I1QoesK3P7tGe1c-QGmMXvg277eC0wxIa_l9Ix4UwtNXRNoJ0lj14vZIUyVw3DM-AKqYKN0XIiQ962DGr4RJxmrOKp3HFbmIes43Rm5BMiKAOroo2-cQ9IiuqhkaBYfY73MeRldKjTcAJvI1BfxpQOkmvPguVnt0x5SYvTIeAX0hQbcrNakHN_4oVhaqtTl82HZCDpAFqNRgJFfu5WIs6At9jl2iaOXwum0x29Uzsq4iuk0juKsuzMZoEg-uNrDmLoe_myNwE2Q8c8kp35lBbuysEATXW1tPay4QjSuCUdNFJk4Y4dI1wJvJTiklDXrqfrQhvCwp6P6EpaH3pFuYuIGVOFpyp_Wf2QK5d7iclbqp9hIA52KnMwo2ls5Wf5r5T-r2tVapAGU-1O8Nd83jtbpszWlOJwPYJ76YiE2a0SOKdMH8f-SX7t6A9C_4e_VTa_sqLrlxCzl8TidiVsUP1FCybv74HLOFN0BHcLQRIeW7Q3BLCbCS6EkW39ymSuOUp60XwKGMLgZdHMvJXz1mpfY9T0ll7Kz8LS2Nkwjfr3vsOMQnrIUTfzkrOaeIqa4J9RsE7ueXJHXgWFpWgMXFuj7N-46Jzr3-8mevrPK5X79Mv9nEo8KKTjlZv_5PE4OYdMw-fyakRCuTGrS9Mdo0o1bhgfAyCg-4p5mVEsRaJ8hkGhZ7qHwEvbkug3v148kgc556A3osKfL22qOgBu417C349LKEk1Qju-fB2xpjGJ6_fG3BPZkdytGFBy4vLsuWjj1N0v1vI9tqDLK5kZ9SMs1S-PCWFhk16jKVy2pDrkPJkp4AiZClS3lH7XTt6HWLtC5m_PxmtEfDnUszfG86rI306f9wXwpyA8-laF-lrVNUsCOHcmKbNDh6__yD7tt2UMG-fuGBdlTsnrU1aqMoxkeaWi66R_TlYR7sixWNb9iQ99MZANkNPpMbVkZBXKPwqsBjB2-ZS1he5hr3p2bj9ba1Bx2MLlzm1ysKNljYx4EQ0RIdjGivvl-CRxej4NYpIg9PH_XRf6Tvsewoydv-4aLfzf0IJNnPgL2GGZcbtOiP5IuuMzEMx-qcVZZdkzefHwPwMJ-S9WG3OgKzVs43mgEoOMj0GSxNB_wHuUcEt4P4BE1jEtUvWdThKr-nM3dXDy6wiHIby8INK2W9Q8OjBNE3w9WAZCBok68Dypv1np1rz3Ik3q8JLxsogjeYesgyJX4d2aUkB_jdiSslb4j2xNuhlZlwpIwec3W-zLuDrlEFXVfLAbnWGdOvsp7rZ2kJ28K0uZeeEbvMDH6POKkAcqkBhxHUPkZCtVZ5Is8HxA8wvpWimnhRmPEOAalZro2qCswQ_khFpTHNKUJ2ZnImeDcg6brRYcMiOjxSBobmrMd1B5udU3zGzMH7hNtm-AN_Um6vuDuBIGgBkYDEUFaDtq_u6fhKqGuaUEWSTfvNlw2-rqZxgeHt5L2Yj81VjtJX-4TOPUm1IZnJ7HVE5cejvA0Tx3tZi3leIn4VbaG7MDPEtBccLdl7M1htkEryQamd7OAGhf2LBdIhz_UtKyrX3oVybDomQdyzgn55tt2RWWcgDRncrHfGLThBX6E78XGPttAcsXbWrWGTV8620QKfc9Cnnkomekj-2LXLljgbrKHSXY6-47SzwWqyxR4FWGilsAz5mywaqmBMbLwhYlSoykXoNnkRaIya5vWNWJk4yf7BjBK4-NemBeg9LMuGccyEjA_i5NM-JhHrKe_HCchbZ75E0hwq0V5FDTG4wj7_ES4c5-nyjlZRZON66iyCZGLASu2bprlz5B7yI6895XYNeV6HRhEKGHEvxCHCTDki5b-Bf2hf_Gr9Je6qxz020iwkAwvB2Gkax-yVulRx8miAGpf3i7YFPT82-129z_PNEigVFanFP1clZOs_fmtnUQCn8uxm2JtWuJYASWvEnBKm5d5lQnwZwfTMEp3gBlWogdgqbnKtZjQenfIBfNIf5tlN-FtACzoHHEoz5_5JsLAkoJyxDasyi9YDbzaPdLdWcHnM-23y4rBO5yV9ulhwNY4X5iUPio0ptOS6fhoc_FNy3OvXlsO_LTGP-7-ZkFIMh0jRg3q9tZ4J79fe2Jj_4BPWO-6lnkT2_HGyVY7OjsUiTabwDCSzdJxdMe95XKqgWX1RQWai9Wtu4Oqgs3KHxxxzXTXqla3UEJHc4mnvJ1ODz8XrEx6vJDMd-vQDl8xPQOWjfoLe3GyknyTmGzEM3buuaZPNKjBPM082RdAHGw1Eye4y0Ok14IshMXYXbV3af-I5g78NNbV9MTo823k1PS3U4NUbDBtPelZOY9kxwZKeqTexQAqYnfQMc47DWTXO7vRPi9X06hxtFR_5YT77lv-OYfVMgXp-PtwMINXcSRrC7iAVfXTm62o9nhRAFto16TXufhuiLc3aF-cgSt6KiWpvYzNiU6eplUcjNvt8JQ10YH43OudT0MURVAKwznmzMiqzyAOTHDNQO9PjDO9_3ht7Wl3CdpRTwRrTbKkxk8gOHcscRwnxcdSRrpD4MvAXGX7ljsIcjZ0eUvUv7HKBT92tx2Iet7-Cjf9an1z7UUX8maHM2pt1XpH0nmTBK3iIwazhIoLGDr7ELbY8RCIsRCJE7cgxjes9F12hTqdXe8BwK0Koz6fB_OPwYqiHR58lXKAmGVK2wxS3bq6Kz6i-TzhmfgMlMIpNJZB88E7cU4O8qbZJR6AsHfDELTe3IW1zSRAPm63Lw=",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "myYNa9SiHODU_uMPrKSY2QM",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 681,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 4802,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4802
+   }
+  ],
+  "thoughts_token_count": 1640,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 7123,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only available GPU execution device on this platform."
+   },
+   {
+    "knob": "vk_prefer_host_memory",
+    "value": "0",
+    "reason": "Preferring host memory on a dedicated discrete GPU severely degrades bandwidth and generation throughput."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "0",
+    "reason": "Offloading KV cache to dedicated GPU VRAM provides much faster generation performance than keeping it on host RAM."
+   },
+   {
+    "knob": "no_op_offload",
+    "value": "0",
+    "reason": "Disabling op offloading forces operations back onto the host CPU, causing severe bottlenecking."
+   },
+   {
+    "knob": "vk_disable_f16",
+    "value": "0",
+    "reason": "FP16 math support on RDNA2 architecture (RX 6750 XT) is crucial for peak matrix multiplication performance."
+   },
+   {
+    "knob": "vk_disable_fusion",
+    "value": "0",
+    "reason": "Kernel fusion optimization in Vulkan prevents redundant memory passes and improves throughput."
+   },
+   {
+    "knob": "vk_disable_graph_optimize",
+    "value": "0",
+    "reason": "Graph optimizations streamline execution graphs for Vulkan operations."
+   },
+   {
+    "knob": "vk_disable_async",
+    "value": "0",
+    "reason": "Async compute queues are vital for overlapping compute and memory transfers on AMD Vulkan drivers."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 32,
+    "max": 99,
+    "reason": "The 0.8B model easily fits completely within 12GB VRAM; offloading all layers yields maximum throughput."
+   },
+   {
+    "knob": "batch",
+    "min": 256,
+    "max": 4096,
+    "reason": "Very small logical batch sizes bottleneck prompt processing for 512-token prompts."
+   },
+   {
+    "knob": "ubatch",
+    "min": 128,
+    "max": 2048,
+    "reason": "Micro-batch sizes below 128 underutilize GPU execution units during prompt evaluation."
+   }
+  ],
+  "narrowed_enum": [
+   {
+    "knob": "device",
+    "values": [
+     "Vulkan0"
+    ],
+    "reason": "Only Vulkan0 device is present in system environment."
+   }
+  ]
+ }
+}

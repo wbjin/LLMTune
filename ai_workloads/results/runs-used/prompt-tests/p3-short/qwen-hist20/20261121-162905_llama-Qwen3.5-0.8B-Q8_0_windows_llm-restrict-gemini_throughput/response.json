@@ -1,0 +1,140 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Sat, 21 Nov 2026 21:29:15 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=8934",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Vulkan0 is the only GPU device available on this host system.\"\n    },\n    {\n      \"knob\": \"no_kv_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling GPU offload for KV cache severely reduces throughput from ~204 tg_tps to ~35 tg_tps.\"\n    },\n    {\n      \"knob\": \"no_op_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling offloading of host-resident tensor ops to the GPU causes severe throughput degradation.\"\n    },\n    {\n      \"knob\": \"vk_disable_f16\",\n      \"value\": \"false\",\n      \"reason\": \"Disabling FP16 execution in Vulkan backend drops performance dramatically.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"min\": 60,\n      \"max\": 99,\n      \"reason\": \"Offloading at least 60 layers (up to 99 / all) is required to achieve high token generation throughput.\"\n    },\n    {\n      \"knob\": \"batch\",\n      \"min\": 1024,\n      \"max\": 4096,\n      \"reason\": \"Higher logical batch sizes (>= 1024) consistently produce the top-performing configurations.\"\n    },\n    {\n      \"knob\": \"ubatch\",\n      \"min\": 256,\n      \"max\": 2048,\n      \"reason\": \"Micro-batch sizes below 256 cause high overhead; top results use ubatch between 512 and 1024.\"\n    }\n  ],\n  \"narrowed_enum\": [\n    {\n      \"knob\": \"load_mode\",\n      \"values\": [\n        \"auto\",\n        \"mmap\",\n        \"mmap+mlock\"\n      ],\n      \"reason\": \"Memory-mapped loading modes perform reliably while modes like 'none' degrade loading and runtime efficiency.\"\n    }\n  ]\n}",
+      "thought": null,
+      "thought_signature": "EvgXCvUXAWkUfRPAdicrGny_EGrZ8dH-UwvNU_BiDCqXoS-tUJmMX9XPql-I2Vt4UkDbSrDYdx-DfZN1dBpE--f--HE0mssYZoOiAfZS3nse7CDpY6QkcFzup_nXgdfwq2MFJ2sa8MnG7bK0512UVqfINBOSWeplWmW8IthtcFIXC08eX9iPQomutIW25q2VhrLLcI2TN0BTLgix8ns7B5jDBmJhomE913RKJb7XnwVQEjrb3LXi1Qfd4o2wz1SvVrTAER3NGfS-pRFYuyT87vvjiXqAsVVIDw-5TKyksJg0TvZHjY_zQy6DFAsrjcmJ_ePvhPDuw0rCWnAuSQrYfvLAtOmD9CYHyH_yKFCirbyP6D7EMktkrN94bJ5yC00fZfI5aEkUCSjhZ-M3YnSz5xv_mehOnHrOdR5z3fpxHPguPOveOCmc91r8U0icZIiYYP-DLYqtEnhS00yjpLf5xfSADj__d7hpGER8vCTrEBIdhjGoJHLcpORdFjv0wmZTpIu7ypz2Gx9NCvs7ZOtnw9CvE3BpJyU4lajJTeQ3V-M4lb83Fk3Uckj2TKIjD33S543ayUx9WSc-UhPx-s-c3U0oB7bKNkdDpKDB79lRZQ4m0gcE9955ijhnNLLMe2z4elgtwTWK3XKBqCNxf4are3OWYsUKqV2rksjWjzY9cbK8iYcrrb_hxzVVwZ6Ykilhb83QiokpKxB8HPUodSn4UvWFCd_yEWxBKMpgz3WZ5-1GkucHhdqw1f_p7Sbe-5VnOQ5LNDp8Y2u1lYYwjRjRBub17S0jsmZPtEB5QVckoMGtunYjdkhcfVZEhpPKiCFvHtw6aVueoCit4jxkiaX909hk_6N0mFXBgF6i-e9Ba3dj_kc88sl7qwvL4S9sry3h-eGWC-UWmR1xZl-JXOyTJNfUeo4JMo073YFbXibto4t4PMa_c5Tuz32THs8ijkf642kBPSsrnuIONCo1C_sYTy50MsQ3pkgdic9DqA3sFpDnuGuKTtLMRT_OfncClzqIjTNnaxVmVaI6a5kXmFA-m698sdK3JAHzKpvva9LAwiyplFT5cWM82TCgbDVk5b9CVpm8SJpBCUJfE9ScMknRdiHYny-hvV6LJhTX1Kc9LKwHknZs01E3bHAbnrw0Jev_RE9gpxNKBlJrn5ZDblLhEDWA71mY-Waf4SJvbR_GgDGZHRhOkRTbTw9ZZK9lLDBX64X9ON_A-FCv2maMAEOk-bpQjYX80_as-L4wGJpTPHe-ev1tB-6NHQGM-oc1sRqF723JkqA0hjF0S_alAU0s6Fm8E7qikXGLMUWneQ7Cjj_P8CwENgH7k7f1EfuMHGw4I7XNXyMbYH_WXfq73Ac1YSTgDlaCoFVWYFbqvqCmeE_dOsJ6PBvGqk2qdIPfqKNX3m3KmQuJkj3fG_tNgePqAnF3uuSMUzpCmSHzMVU_vEofQIPd3zh1WCtc1z8QjBecFwR-t-iA0tiLUnvobxiuzLZaLkom9OV2t6FbvbK3yNDiKcDmQRVOiy3CvCIBoWJk8frBFdEJ-p6FKudXclBZaGtpiHNR6SWp196Dm8RXcV9JGbO2Rkb50d-LlVREY51BMPns_2WLL_p09JWJpo_p6JQjNQBLTL6Qxs4fvkD6s63e_rCj90tJ3fiatE2CAXWY5iddwdoCsw8j6lxj9ahe5yKqiXoF-4DAyR9UJFckwpM0xls60mGG2W57xzyLDSyl5TKRkomQmquR_jv4xp_EpXbfkckKrsqvnsIb9DDks8S7KBrMHzL01EDDIRMVTQzO0w6GxiMXYDF7881zOXBRzec2akU-51ffIrouaQOM0qMFfNHq7ms78EiwjcGOMwVUQRCV0G_z-Ra4v1vaD5I6OtWBtuCgSaDeLf0mrjOIaa8VFGtIPabDPEoyFMurDdoXxG_sEXSVGBq2-MFR_csJI_fVMl_-VFI3ZvdqQyBkB47VBoyXEM0a5FZ32aYyyL7yTL2jDgw8f7f1p2Sy9JG-yjTKkyYF0crlAvSJuj7AmM-tOVCHLpIibQNkpHxpLf3bUy9CqkvSAoDDIAdPa79F5noTUALIqQVeMIeHTbdCTC4zkr49K8H6imtdTmoUEcvPQ5pryQ-VGKQ9X0cr4Y4hvcbeqxi-yVdMnIbtLzZBNu-7xydMbUuuCbPBGbAF-yliSapQssjHvrfXQ_dMwW0TZBMFI0K0kiMnuV0JjovgTysHOTulEmvI8o0S1XU7Qzc_pgvvARtW9r6i8HQ-lVvv0Dn4p4PUC60vmSuRNOoRr9_J9KWEjoEYB_ytNsjd4rtwmd3g8F5LzgfoL9xGll2VqIPc2UepwrvrtFZ49qx3UsDwn9MooixpAH5k7iGMxBd-vdAXUe_CW6dhpCr7_fIVspbkCVgsrPxM-8m1RLbCE9mLYy4hu-ZsPcIYys2-z8zhzcYQGrBgBkqTsuTBGBFRdUTRo2N8_1z57yxgS9hgTEgCHSYQOtNdQr3Fk_FBnrKTVvtgNfvJgiWESSr1hoLPMU0rZir1h4xbDasviO07IPd23AOKGoJ5xZRt9tKmfGuzFmfZjcNcO3N9DZ7HrH2Y0n46IQJ8Yo1bhaAATDTI100JCTz1IH-ZTPtUL2xZmKCrPa6TKuQFBNuD3D1oUNemIA7ybd6NgrIWparkkc4Zjc8an6UQS2ZiauzUSrHivTKyXVOk9Cid9gmoKPz0-YogECwmw5-usMNX7OiHMmBs-h6dq-WtOj5KDSMhFK1O7FMUsCnAJA6BQHdYuddC7KD8qAUY72CNdKY2E5oJMnRRg4_8EN2fCRmkzrXQ51nOJ5zlDO917tY0NhTtKMx-CLAUD_T8DyX98yZSuZsJVBUS_GdRwNOCYdnySXXyMG-4dVP_FaYZpXkRR-he1L_TEe6FSF0YsBHZ_c9-3YaNJLPU2eeC1ykYKghiays8YNq6z9axtzu1eFsEhJbMC4rcCUTO0s00L-DIafRN0nQQtzdxdfG08z5kCsXs6XpC7Q9pYyCUMn8NJFxN6Jjed-1-MLb8YMzQVuDnql4yW-Zn09vHtCakf9XiycCdSoR1xXZkBXrrUaYdje26v-Y9XkyKNpTznoomhOIsYHZSocK3baXUp1VGKKQ_XlEDfNV27UqcVJclkNiJG1NbP6TDMzGGHhe1Z1k0in4HpsMwpXVvMgE0Ta1hgAxmX5ncAnDPASnuOFjpL1HkRtAnSHY4hJ9Io9C9CEVJnaKgsTg4XQhJVGHiiU8yuRJ3KpkYGBNcvUQAyOyhSVtgjOPzjm6_msPp0GSFSmcgTD9mSZbZTJU-VRUMqAFmuGleSZEvr0J1gG-b3u-09HoIFDFjeqIAMTLgLmMYgPoKhE_OPS7cZpM2XZ-vb3MN77ZEitjbeX9OFiPum6A0-Uhdc50ugBuHTo_cqUr9ExPfYFR3SuwYxA_dBFvvN3jvh1EN7xCoZXufNNij7nC-W3hdOlnp43EGg5AXVV848Ah_hrBN8p0jyPrFGfWRiMDNSYMspS1HG6vqt3J_cRJF8IJv_Kjp9T4rE51JyR-9vArGvsrA_i7nT4VhMmgy8AAFgG_1k3t4y4ZjLtDZdar-ukY1QP8O-Ub5kQOHwuArHWKSIgEq3n4I08mBNE2hlQMM4RVWSFyDU9wwsMW1GCKvACuTJpLFQS6ExW5LWAgrToR9Pj2yAU8q5cBjxhVZkzjtfoiYz-W2kvoWi5qZZm5znsjY61dLfYyduBpe3UJfQNHrWMBXmMK6ZaLYW4saUDAnqS60MSQnV2GVfBIu6tehRIcEIY90MQLuF8dwWzM94T0_moJlnd5q0ZpKhhqXXdbj0t12xACU5KKD1zQjrxg7QfFvvzeUEqnGgW88HOOsBB62xTCA76kvnY5-ROn55aG8PPB5r0gQRSwVip6XLYVmopq_tBvJMzKt8lVxCyWGF4rNzyHxr4ONmZ7IDE1BaIO0DTx9WtUNxjaWotSSiqsP1uAr-z9uAgim7J5bYQxrRA4sg5ZT8N_9shB2b0wBwd5clj7OWfTuIg3uKUEOt_YV5Dg_el3cr79cf7JoLEOotDON9X92anzVi4UNVYb_6zT4O3eIVT4XXT2ZJA==",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "Ig0Ca-OVOrK4wbUPkfO2oA0",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 521,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 15189,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15189
+   }
+  ],
+  "thoughts_token_count": 1071,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 16781,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only GPU device available on this host system."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Disabling GPU offload for KV cache severely reduces throughput from ~204 tg_tps to ~35 tg_tps."
+   },
+   {
+    "knob": "no_op_offload",
+    "value": "false",
+    "reason": "Disabling offloading of host-resident tensor ops to the GPU causes severe throughput degradation."
+   },
+   {
+    "knob": "vk_disable_f16",
+    "value": "false",
+    "reason": "Disabling FP16 execution in Vulkan backend drops performance dramatically."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 60,
+    "max": 99,
+    "reason": "Offloading at least 60 layers (up to 99 / all) is required to achieve high token generation throughput."
+   },
+   {
+    "knob": "batch",
+    "min": 1024,
+    "max": 4096,
+    "reason": "Higher logical batch sizes (>= 1024) consistently produce the top-performing configurations."
+   },
+   {
+    "knob": "ubatch",
+    "min": 256,
+    "max": 2048,
+    "reason": "Micro-batch sizes below 256 cause high overhead; top results use ubatch between 512 and 1024."
+   }
+  ],
+  "narrowed_enum": [
+   {
+    "knob": "load_mode",
+    "values": [
+     "auto",
+     "mmap",
+     "mmap+mlock"
+    ],
+    "reason": "Memory-mapped loading modes perform reliably while modes like 'none' degrade loading and runtime efficiency."
+   }
+  ]
+ }
+}

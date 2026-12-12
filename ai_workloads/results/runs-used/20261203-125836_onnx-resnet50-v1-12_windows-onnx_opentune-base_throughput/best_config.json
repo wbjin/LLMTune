@@ -1,0 +1,18 @@
+{
+  "dml_perf_pref": "default",
+  "dml_disable_metacommands": true,
+  "disable_prepacking": true,
+  "allow_spinning": true,
+  "inter_op_threads": 8,
+  "intra_op_threads": 19,
+  "execution_mode": "sequential",
+  "fix_batch_dim": false,
+  "io_binding": true,
+  "ep": "dml",
+  "graph_opt": "all",
+  "cpu_mem_arena": true,
+  "mem_pattern": true,
+  "prio": "above_normal",
+  "dynamic_block_base": 16,
+  "dml_disable_graph_fusion": false
+}

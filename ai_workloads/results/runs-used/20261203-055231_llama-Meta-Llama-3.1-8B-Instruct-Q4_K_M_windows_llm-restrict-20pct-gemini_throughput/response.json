@@ -1,0 +1,114 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Thu, 03 Dec 2026 07:15:53 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=22651",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Vulkan0 is the only available target device on this system.\"\n    },\n    {\n      \"knob\": \"no_kv_offload\",\n      \"value\": \"false\",\n      \"reason\": \"Offloading KV cache to host RAM severely degrades token generation performance and frequently causes timeouts.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"min\": 32,\n      \"max\": 99,\n      \"reason\": \"Llama-3.1 8B contains 32 layers. Offloading fewer than 32 layers forces CPU layer processing and degrades generation throughput.\"\n    },\n    {\n      \"knob\": \"threads\",\n      \"min\": 4,\n      \"max\": 32,\n      \"reason\": \"Fewer than 4 CPU worker threads choke prompt processing and tensor orchestration on host memory.\"\n    }\n  ],\n  \"narrowed_enum\": []\n}",
+      "thought": null,
+      "thought_signature": "EvYeCvMeAVjVB3tGHfZnBgqmAbddA83Kg4MfVwsqbb9dbHxc8hfapsglSmHIALYJdOb8QcrWDEeMXcDB05cwk8tLW3Tk4BZmj5VF3I596lUsWLhX8Bt8bW0L3RqDOx5cM5lAI6VtDlbfAbmkSR2qtB8ofCVbWDLF2Xib0E1hJs4l84uFizLmSY-kMo9AT93hRJrGqvXKYIs_r0NipoL0Q3Ok-SzLY0dx_nQIsj1lCG84Xc-DxEbeZf5EZquTLCUiSuoxUoIBtUR_8vT9CH0neQeh1ZjGP3-PY4O6HaDHzSydbdCo3R8slnpd7xnDJz9ZGolJixmKk22KIMS_RWD3BCjUiYcXJmpYs1IBk4vzG7qn0ATEQBan4xCkJDo4MBQFFq2nnQwrt4IZPU6GabYpy6-4GR0qOwkXyauFbJlx3MilYmMWm-DrvuR_KttmwDDG6oyxTcx5QSctZ7h6bzT6qNNsVKuhACx9Hq7CtQZOvHUZcQZOLGfNifu7wafCFVdIeDQrZ15X1rj3jvLyQ9aSwymYYfXdCDnlFX-dpUehM8hRnKIe-MqKU4Qlw5gANlDdW5iXlmliYtwYPy9FhyEk2IWL1r6EfvUSWt9X1wt79kiEQuTcqptJ8NWLim2X6ToCCQzhfL-UbEhisanrkxvFEHLtfOipit9B3D2X0-j4cVIGDLKxdqiU0SR9GAM1tSYxYyXOnxmTzh0mqeEn11I_OWUwXJq-IM9VtBXs21RZbBRPEGVlogMHagLulqizzjlx_BXYVcbYjXzkxkD2FZ1NzRO5MhN67Y9kL0W4yycyAoERGRzRjabaUoZNTDvALQ7EP4Jjl8PCxpxDXFBoy_4kTW6GtngDtpjD0wtiAxQr5rVGHOBMAXkkArvME5zlMyBvKDO7yP204R0ecJy_LnMx9xk10fHgVqagUMRrNvIxlK1vctvddqjyh4K408WPCdcp0FuSWe7oPhJvLguB7IaY7ck3bYi31mpEmj8KqHOAfrJAsdqPPspLgVkUVBPZc8ZSZr-jk-12mGiPd0QvtDGDv8tDGfsr3dfBOooxv-__2b2iAPpcOzyF-ycuUURWpdYGEf6ZACpY3D7_mHXn2Ox5EAEcu99_Tp2ldDZYGK2QgvYOUS-UKJ_X7E30rSZ-w0fK5aU4SQK19ZqwTPsFhVwvGYPuFzg0X-cfKRgvW7M1FfLWDClzK0lFq4Df2O7PlgyHee5vZMdniMhjXJVeThpkKwhINU9179dP82Lv16dmOo7CSO8QjP3JD5IWeHjFJcpc7rdPvD4Dfka3mbpZNM_dlM25Ihh4mgj0clM7tFSOLTbjItkLDapUaCNeJZjoDl4dSCQlOwH68ZYzTaBAYbIWs9oZjfqoYZIvrJNS4bthoAozqzVbfVZltkYRs23XgjTT9EEWDQpHYu2Jfs3boj3TGsYg0BW24lMDSV6L9a4uueIODy7VumUaq0-hgAmpy0VbANhdpuTNEQyvAh6I2O5ehbMZn3b3SDBy8g2vaH6SvKTosMJDsdxCrbls8qzrFOBug3U0ywmj9T5dwYhLght9S61V1_uochsujeAEd0UepmuKEq31okU1AV6fyJEeIoP4jrF7CLKDd7yaHCb-6A3O9btsk2NInY8BZfNE5ErgWxLXEt5yvO6Xw4-yFB6B6xhvWhr-Vrk2hiHuzqLXcXMconojyAcSMYqOCx_LzqhVbr5LiKbTjV-ex7yYYX3Cd7cwRBZeiDWja4-GEfA7smbAK_OsP9ZB2A0ZJiCfM6i9VScodf37nisO5Lxzxkknh_3txTn9PQ-uMjyNg4DKPi39Nw1oy2zgp5QXzILZSpoJi-1dU6kNomRovoQSVmQ629DgPIM2txbk2aeklr7gpo4reJHOrWPP3xuli_lZIInDEjHrRhuDNHhLBzKTP8VfIq68gggbsJw92x5lZirC1Ehc8g23fWmV9qtUeBbYKH1N89NQxSHLhM29ODsddb-Ss436kK3Bjq-4Y2vCVs7DYjxUhYCI38QcvuyOwnMP1GABAM-d5Kpp1jh_N41TENhCn67fJFmrDCqCDJ01aF3BTPMG1NOhyb3_o8dAHSxxFsatWYRPaPn4MobpsZMrJ3kaR7qc010DA2PHasajMt5R3yHm9ERXwyinH3Z4UIsmxiyeN2aPQd4839UAMDT-zxTUq9Yo7CeZfYFkj7FJWPLgVVOdw4U1fwiF43hQDWArj3P1D17I1o1Y1IwK09HLcx0hfCzLaWnwpfcZRCadsnjN0n4dUOPyViIQcpkcZxsbnS7FAv2nsozQ4wF9TKYYvco_pY6IPjMV0v_WFfrhtdMkCfggPtTAcTeZho2Dzwz_w3P_wKYIIcXHViZIotDF2tMOWd7QiG0mmRE2x6_w9M2nm2W47VsTbUMrrAC0d5hfOgghXm_gIgBCUy-O8TcnAOqnz8kS8xaNwE_YjzMUUa_8HKd9MP2PfuJ_ms40jeNgl74fsnrvXG4fpsBBHp3_f30MACbh3d7x9ISAqn9d3FzcDT5Hk4lbOl5S0PEoULVGRd4EuXQfs4IDPBkoDtwVxbo4OvMAwt1sPtVJjX2Gu61ltKxtPY1S_bWXvQLEitNvyrmUTxFnLTtnxpL3owlZS-lzu9f47e7ncz6UBaZiP6DXiyqkg8XhBfvNjkRrTx-I1rPiiPlZZQP00Wtg4R1PPnQPoQ9UY7a4XtMSsnSzIIONMoX6APIlO2QeN_mEWWomBfqb9uloL5FgTXVMzDgbsF-OgQFTyauTMIkjwYf3SSEXW9NzMSXPXuqnZ8yFma2ycpd28WMw6xFS7RD9iFlPwnH_O2wFMUkAj-O77oSAdIAY2Orjy8FO1J-ftclXYfGo1anCPmQVY_CmTVGf_dlC3zidP0LQLcAs28iVkUI8HL3AzqVW_8ZJCZeuexanP40W8bUw7hn7zYIyJYQxNxOetoUv1HoYNrPiPpmnMSaCqnRCSGlfACtoqoFCZ9782yWn-8vTL1LiwuHPImigDXGUQdg9LvvcOI3-WVSFKJXZbZvA7j62aomrHPXAwrjEWuMPcWZEPEfjgS2IFo6oX8QW0VWJoz3NhOLf5BwkV0vP9lh3IYwVUna9B0vZMBLxnJ-VooAF-keNeLcqyjASoHyWEqvTRmmeyiPQIeZ3K029Pm2T-tKlPlwRA6WqOPrPv1gV7M8fzBtxEmrmXmWC7ihhvEA3RAwqE34EIhZ0DapuAUWfEx3PS9RIg_5tWl6_gI1yeDhXv4L7eNRHFAfz3dQjhMNtX6-6FxtFqp6DjwCm7l9NspBj4nh3audhlDYlWhvFjpkr-Kp3RWSmNr_8-tAMjlYnTrr6hct6MeeTI5v-6tF-xqkGP50ScQp7DzZrk4sVUFXxlZh4sxoJ6T3JxeCZ8oQp_Wk5kKWe8vzyqoJCK8RvBNW84YNapq-7QEs_GbQCnjlWyYgR9gUip7vNCUtMPOTFCY9tzIUOfnApplUNNPxaf4zjZwjryYhRp929fYxmjXy4IQ7YUm8C3T-0GELiuTIAKl4RqB-k1iHprsytxkRT6Sk5aiZuRrw0BBGcma-aZid14Ldx3diedS29oQ_EApd5F8OspKz9akcRm81Ktjnn5QSnxXjaKEC_IhJjO92cx6xjIio3CCkp3JsW69bAh9a-vRd_RqF8y13cX4K_ZoWQN929a5TZ0RDhRa3Z9wJmC9v72yWqSYWeTLA4xlMzdoSVRq69fdShqVFF1p99aNGbPxR5xsDgcJBMCOdqMC76pAfe2MElNPKWp6siRWrsDL06CozZMzIqGeseJl1-qyreIRcnX6J72pTe_Kk7-lIUQYkalBKbicjt5PkHMTlb04gBRi_4LU1_p2aNp7AU37x03W0QkHgENJDZyGQWIzM3iEyiHSFAqhTLFyUwrSzy_QtSE_5Sk6TJtv1z92qDQ2o_3hr8kN0fxeX1ok8an3xN25jCnIP6bN2RNe4n2bbAULXyTgeeQO953MluHNPPlc-IJZDxYuf7mNt7G8sV78IRWVaXaTD0yxzyU0oew1Wo5dePAWUVrwDNt4dWV3Y7mdsS69HD81vNpFL8BCFt3ITHQjen9M9j5IuDc4crI51H0vL45HDMgaljSIftp_Ou10qwn4hdocU7XCodQrMmkka05KAQmiEiUFePz0A1xg7JHyBnzc_h-4upBXV9htGnOnJmws6CnH3S_HDugMsdWIHBJ3KqZtpSdl42iODxxobtoDnMevMA0Wnf-Q3hJHc7ZbB9tse2skM63WsSY3L04GsGZs5JLk6Rd9Y4LUSFYLjBHYC4tzhc0460IsmlFNeGvWkFj35N7YPUbg9iTXlj1PBfRyo61opEZI_qRd38WErPfhCxKGQ9k6vDQPvybI8-Owzq5amRA7SyAcRWgCaRwjhF0yr-Gj1yZk9Txz_40Wlltz6C-CY4EyWIIhmIqC14e0NtmZ3bDjTFP73B6-oGAweYvs4an1HM0JAYJWkH91aPefGnmy8D1vMjWsiGtdRWNphQ9bPMqksPHc0QhfyGSTWLOfBi1_isJpEJmCQm-tbyWHkTAWvpg2JEo3h0P4Jm6LrUz4tqiCjs5xxRbpvHaj6mMEtrzVbFcyuWixi7X1JfansV29TSFM5pI0Pc4B970-gglbRiBAQfegzEMaGhCTSdj8mvfjy2gTcKR2aV09xL42Lq-13LHd1LQ4sysPcjhpp0mS5WinsT_m9W6Uwkay02AiLMudgZri2rEQ2NIwG5K_mkenrUao12oDfPBvaoBkyIjKZLzNyZ9OD3c9vEjN4-cRhD4wuqNA-zPlINLL-5a_nKxTGE3UXsc1ZSFhoZHOSDMCI3gzaItlz2jW2VHfJrVGoSZ0vlY0Ac68Ioh6fFSJ3FY0sJih7yZG6ycVuRypIUoIBLuVrY6UFCPin_Ywwj7Ds8408oenAhyjsmgVnQ7UNRHrZVV-pjT54h6Y_tZnpHy83LpqqvuwxXo-YgK1TEN2cY5NDk7cFqEiwrEzb_PiY4SEkMtcpvfUlLwqdSpGdDh1iOr2gUuMTOe4xOA_xcMVb5BhEawLc4CiOu4oE1WSkPKxjRFSffjBtQRFtvysGXZRWXVjIp_DGUL0CIEqczb2VWXX4OTfa6TizPNLf9PiZPIHDoyPAX58JzWHXPrXqY6b9p_GEvsw3Kfl27wVf0_Q2PVxd6mbqFrpUNOUo5xKDo421-qLXzaDDCoSpHSbJgHAp9tvdHZ7WzWZqsNgmccvqHGSIrQfqhEsO808u-KZ62SQDtmfOvLpf9XBHQQYmPbjCA9TAB8Uo_G74U1w==",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "EhcRa7mYMtfU-sAPiIinoAw",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 259,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 13690,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 13690
+   }
+  ],
+  "thoughts_token_count": 1270,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 15219,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only available target device on this system."
+   },
+   {
+    "knob": "no_kv_offload",
+    "value": "false",
+    "reason": "Offloading KV cache to host RAM severely degrades token generation performance and frequently causes timeouts."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 32,
+    "max": 99,
+    "reason": "Llama-3.1 8B contains 32 layers. Offloading fewer than 32 layers forces CPU layer processing and degrades generation throughput."
+   },
+   {
+    "knob": "threads",
+    "min": 4,
+    "max": 32,
+    "reason": "Fewer than 4 CPU worker threads choke prompt processing and tensor orchestration on host memory."
+   }
+  ],
+  "narrowed_enum": []
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Sat, 21 Nov 2026 21:25:25 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=8172",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\n  \"fixed\": [\n    {\n      \"knob\": \"device\",\n      \"value\": \"Vulkan0\",\n      \"reason\": \"Only Vulkan0 is available as an execution device option on this platform.\"\n    }\n  ],\n  \"narrowed_int\": [\n    {\n      \"knob\": \"n_gpu_layers\",\n      \"min\": 32,\n      \"max\": 99,\n      \"reason\": \"Meta-Llama-3.1-8B has 32 layers. Measured runs offloading fewer than 32 layers (eval 3 with 10 layers scoring 0.0685, eval 4 with 20 layers scoring 0.0581) suffered >90% throughput degradation compared to full GPU offload.\"\n    }\n  ],\n  \"narrowed_enum\": []\n}",
+      "thought": null,
+      "thought_signature": "EuYbCuMbAWkUfROGC5Aj0Fwn8ix1bjrg0rHCGeTmKk9fs3s9QzbBwx7M6nI_7ns6uZkxR_i0kRqzmoF7VZvT_QyECt5A8kKQO9h_7tnY8cWq-4hjFH1gZEEqOV25LkRH7kp35PTj38UxJ9tnpH1-xeCLHzcNFIf-xQbAAVabp3tKO_pw-min2ngryKqjkAeD8BpT2IlxHY3nd2SGbsMn3LcOf1IZ75PgEAC28NSjQrfwEfuPHhtzI3gJLnQ92pYqu-MTGZe4rGSYnvqei5TUdAAS0zGh1Vd0oNdX3_D0bIylexXSECKar2JuV-1slKk3VUK5T36T1lWDh_xrONtDWhKWdsoC8Rrap1BDS6Eck_T60K0pc8ZsbOXdsx-YmwM90tf6qi5HrT0S2kiE83Mx_NiQVIPWjrf5nc9hQNn8q02JELXaSPXvnqDzxTpFCfscZzsIztwZ1hQNtXL2gYOG5qK0oILzjGK-FXepGtb4YohmBE0iFQw3M9ko06Yb852gz0Y7wZUBfOrLwCuLyCdQ3PiSZbUMVMkc767E5vGvxSs8R_P7_Vf230Z8oYyBvn5ZkOoBBdaw2AVG_uclZjPpRa5qjp_qAuB4_F1SbVDNOBFvlkRfIthouESLMRZtmeuYHvuPxoicL6F-_gmo94crrx-OWHyuICyIsog5LwrBrwPBMfSoALBZsrvKIx6z37ANBtey6v1p68X6FlCkIVoyvv5CTD0l_jrJP2W61-8hv22L77GtIHi0cbw1GriQN4lUsk-G-2HJdwPlAsHdRYWjBHcrWatfad40MHr4Jo2FCHPJh6wPp_xhJJqlxpniA_tTZ7YtwQpwF62aQdOs7Dk5L2Fzs8G3JzGoWlZNV-z7NOFywXqEzeJR9NWpNYKIkiy6YfY4JrJXoCAXmkmxtLHqqZIGp8eU8sO3_-8LeFu6_MHgGXCaWTtImBe5U1UIvyESL4l6VXMP3vWPKtWEvv9EoqTFxZGHriswh06tnHv7pd6j4tgIJlI-9bXrGFQJw6wMv5iincX3EWQ-iD7ToadWAOyB657kNkVWtOr4MXAr-vMyPaztJMgdlintxSnB7C-qpPmdBSMVYmFJWnONIx0Cn80DG74RTDPC5ENCOzncrKjNsKaTnojJ1utMVsXeXcjNWA0jfaASOmZXI8wUDSSpH3aVxsxbH_xryrDBu2J1Ocok-eP_AUH83llygd5EW1G5y5MOV_uFWWDRmxuKx-LbkHsXlVMJDqu0RCwS2V242ubYIbOXclh41lTCKC4OuypqU9vVuKQ6SrTShGb-krWHt6z_TT0c-TcGrXnSG1t5v4vIJjF99CG3owjXIRlQqyIrHNYVkxbxsr4OcTuMtcIxwQ4vpLO1fuvbCyELYVWdOCn_GLZnWW8PBhS8dOqSVeZc49oCNZ7tJSJdOw2eheQofeLnwwMWoJqEnb_QMl6jPrH3JNoZjK1cKp4eUGel66Gp1mO6PPOdzF1fLE9FfEiYEhg1oziSVcwMmV2Nf8W_0VWmRwXzrof9AMKXoZA3IH0aVQpAOXw2fEWMzF86cIN4ng1EieB_GwgkWcYqf321rH0U3v-LFnDNcr4n2jIhgZSb1EsYmbk8D4YY7rdcN4unnC6lqDUGzaHZP6Lc8_AUowELVzCMO24OqtpRwF14ie9bFM8AyHZWLG3dxGYrnRD5Q0sU1vyEDtdVpAmajqCz8-5szxebQ0eEQIxu5LpHK48skURQiqAKdJaKW9yFEiyoKFbYBIq-hfeu30UA_lt3_S2aq1H22z2FyddhA0DJnxQOh5vQgjgDzT83VSAq6nYAIrfCGQdwPinAE6lhhA4L-XhYNBxB3UV1n9qyzDK1oSamwY90KYuYA_ezoMUsUjX3b4Wy6yVJ1jEgmPHALPo-biVCqPe45iFiMa2DG1r5AGQxw8lLMqytkmsfYSB_so0RC-jUJ14n04pGJKoih7XPaoOhRb-bupPdYQfS7aJVEfOsMoU9TjTrXeZ3buoGWykTy69ODlIoZS_2mvudQDohXytkJm_dE1QhgfYaVxChZGCcWZx9b5HtkExR4evi9iPu9ZRYnAXZo5hdHPWqC8n6j8OBjBOcL8fqWtKAdMV23B0Ff9nF7SwILvtKogqDPD5hrIgHp8sNOSzgumYA5uR_nCRNqc8VZkl5moxdLzVGYXAC-5lAmdMecTmt_6MRX-WqJz0Au-UrJaQapVBqX-H0uOTHozn72dc6ogosDVQjJMLlVmXGpRWJrqzjLfWhq_1L8dVhn9ydsSbrXI1vrgYF4oh3ys4zucEnDtjebRajY98VF51mwyYmTX9W0K9S1k7-l0Ob1ZNc1HOBCb9ADr78JyEEMPiNG9Qk2bOaKmybovgo36l9pk1WCKTaJEZjb48DYEY-MuLSQGkY3fZQBb5fl3byH7qu9mkb-nIVIX6TIKfOEMrvi0noEugqeV1n3CUBjWsN3Qj9QtEhioukpVzvbl5ojoX1C2wMvPwYskMQMYF5GYAbrls8pRH3zDTza8t3fke_Vqz5CWVo45c3z022Rtpy2xTfzlSM7w5m-PVVmgXnmEu1PR93gVCkG2YVVPC-7lGHSavljBfFG8Bjal4vrDsM5tG2X2Jm6_Ey5v3o1jWiMlKzXZl8xpRwdVqjJc6PTbY7u34PKDEjg5H0UXLMKVbR1BfXzFz5xiY2KTpVaa2fKiBwqupoZKs7I-wTdK3Ojhu8S078Ds5Lm3AwvkJhCcvoa3L4FLJUBV9Sc0Dt4N5KlXQQqfOcfSiMJp4OEBvX6ZK3u8o2BWgRVmcFqN1sskXyUhInD6g-hYbNn7rePnfSRlpEPQcarWXnLDsfNfI-v9uEY6f3k70fObZWRlLISY2AV-j8NsGFmSH1UiSl7MsNbHbWs49c3Xk8wACcNZ4bFPP2Hdyoicnbp7GkjISDZDWBo1_Sj1rAiw7buMXZWcNd9kLyblCUdxtKurF3aCNkuqodA0BxwsiWxVY6MldhEZDLIBZm-G86J0TGHV71Q_HL3Y0d9OGChG5Arm7rlhhVh1lBfAI_EhLTKNnq_ZBVWOnPxVNu53jCZHkvA25jIuUqkEKmHZr1VsjzvFf1Iwfsa1FURW8yLL3YncIq57eBuX8BokgFuMVxu5JqGgaKIzEPfivtoAG2oA5gl5pGeO3J2-UtVLJ96LfhXpoHtNRsNTKLbBS9_bAKCg5VGYxk87KPDNeGHGjn7iz_fcjJV_xTP6Y19_QZ9iyPtd8dMSE4uemtEMuD49QFuUh7iBeQbx-GLg3EZq0A9KnAMpxARg1LonWo3tOIAEY0jfY0W1tVIM4jP0pXdJuPYYMO14EgoSYeAVEC94yMSGruLLn6Kdebnxhusm_xEy3HKb-lcWY305c1RgxzTDQqUjESLQv9zOOd8Jd1ToVPihGMPOU4vaR7tCHn4Y7YP8mV79dMgg47fr8lzA_aONkGBHyvSTwDUIJiciQg9FAXDH4bCBNjLdt9kAqop9JLYL4ppQ7WBveYaT7Mll1KDHTy_CycIRwwRftfMFqAtK3iIub-R5Yn8bAM9fG0j85BFi8aEgwIjOoIV6n_7GrW0kziVg_97e3J1t9b0S1j3x8VEPGGcPGJB0GkN7HhcVssN9PjEeDUk_-_460A_W5dChQ-vVq0DN6UQAlUM4NzxAbUutnVvd8YokG2C__BJsaai77S2zzgfRQVlr7ZKqbUYFWztdd5hFxCTUmStw8Tcvwlcj9QWKffUmkio-HCN0qq_CLj5HnncmDxGOR5FjYBrGbIKJXkrYm-cwtAQ_GV71ECjVnt2q_NgbWZW5HMiNcopv5_aLLwNhnbONiIfxB0hW3kIHMEA66OsfBlMOipMuTXNN_f5Pd9NOqhBk0jePSFUBpRU5hkyIp0A87DlAi0PR-AlC-R-w2I1tgMYoFnBE83_Q-vFISDN63U2B4IoAifpdQmQsUzaU7hFILzu_V8m4kPWpOxRmg-tGFX7EC8JWaRagG7czv0VAvb0TjrBCn1ACopaQr9Rq77XgO6KWJ_FEkJU-Yz__OftNq1rkg895srCdNOfWtRB98uSIGdWfLOniOwIXokLG4_fw2U-BxjiQ-u4auK80Hhbk31tr7ZR748E0aviwvxnx0kSLBj2K0kegYi-rFi8EIVXHX90THhemYfUvansjhDNnh54jI038tvcSd9gnBGamv0wB24HVSfUpJRDl_AP6CeYUodRZUHsyd1AeLr6Ez5lM_2gvMaReq48tgR--Yj33HTo88-AOkAfLZBtx3fNnJ4-HJmxI9PbgvUM4Q7vHeRMeN-Py48KgrrNGhdmYsAZJn6zyyMt9UhPiT0quDVPH7V3JGbxgTlS4Oey5v5xeWHgIDAiFMElF17rh0E24LY9dWppbKo8v9JmNDUYX6PkRUlbHkwhUrnx3S0pBVovKAufPryBpEMzzIXMDFQm-TQLdZh7U_f6Nrrtb2XoSQ3untAphsFUc_f5H9ZmIbxTlvskPWbHNUbAmDt-OBw6hFm9sIO-1aPAC_jC8Vt1Bhu9XiUs8zZMVuFf2nJgZv4MI1NFpgF7fjJTxPuKi-ifvgSoeUj7st6FacVdpygeFdrDWITUAYY9_vNXeMYGdDaeKtKXW-eTqs_Q4I3OEQ69e-PbsvqF4Vm10Y5I2zm0JM7fqUkjiy-IB4HZPmWXRmh3XLJMPjjvc_PS0QJPN4kQlUzO8V61K3eaPdOvTNa1bZNdhNGxz3hvx8iXEsjSWxHxIL3_jpDNDQb4A3R5Nw4",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "PQwCa-2AGqDX_uMPmtT2gQU",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 198,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 14880,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 14880
+   }
+  ],
+  "thoughts_token_count": 1185,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 16263,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Only Vulkan0 is available as an execution device option on this platform."
+   }
+  ],
+  "narrowed_int": [
+   {
+    "knob": "n_gpu_layers",
+    "min": 32,
+    "max": 99,
+    "reason": "Meta-Llama-3.1-8B has 32 layers. Measured runs offloading fewer than 32 layers (eval 3 with 10 layers scoring 0.0685, eval 4 with 20 layers scoring 0.0581) suffered >90% throughput degradation compared to full GPU offload."
+   }
+  ],
+  "narrowed_enum": []
+ }
+}

@@ -1,0 +1,13 @@
+Your job is to help autotune a given workload, with a given set of parameters, and searchable parameter ranges. The goal is to maximize the performance of the workload. The optimization search is being done by OpenTuner, which searches through all the available parameter values in order to locate an optimal configuration. However, poor guesses can waste time on obviously incorrect or unoptimal configs (For example, heavily reducing the number of threads for a compute bound workload overallocating threads for a memory bound workload, or turning off obviously helpful features like on-GPU memory.)
+
+Very poor performing configs can lead to wasted compute time testing configs that have no chance of being optimal. Your job is to help filter out configs that are guaranteed to provide a very poor performing configuration. However, keep in mind that workload behavior may not be straightforward for unfamiliar hardware, environments, or workload sizes. A setting that is obviously good for a very large AI model running on a supercomputer cluster with 200 GPUs may not be optimal for a single GPU desktop environment. 
+
+from the list of parameters, select parameters that should be pinned (set ONLY to one specific value) or restricted (reduce possible search range). Parameters not added to either list will be searched in full. If you have any doubt as to a parameter possibly containing an optimal or neutral effect on the workload, do not restrict it. But if you believe a parameter will lead to very low performance, then do restrict it. 
+
+Return:
+- fixed: parameters to pin to one value for the whole search.
+- narrowed_int: smaller [min, max] ranges for int/pow2 parameters that should still be searched.
+- narrowed_enum: subsets of the allowed values for enum parameters that should still be searched.
+A parameter left out of all three lists keeps its full range. Values must lie inside the given
+domain (bool values: "true" / "false"). A parameter can be in at most one list. Give a short reason
+for each entry.

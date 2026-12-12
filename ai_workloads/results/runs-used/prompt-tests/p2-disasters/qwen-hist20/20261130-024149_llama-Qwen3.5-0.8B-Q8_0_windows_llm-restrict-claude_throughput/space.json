@@ -1,0 +1,23 @@
+{
+  "fixed": {
+    "no_kv_offload": false,
+    "vk_prefer_host_memory": false
+  },
+  "ranges": {
+    "n_gpu_layers": {
+      "min": 40,
+      "max": 99
+    }
+  },
+  "source": {
+    "llm": "claude",
+    "requested_model": "claude-opus-5-5",
+    "model": "claude-opus-5-5",
+    "api_s": 23.0,
+    "input_tokens": 21451,
+    "output_tokens": 2268,
+    "thinking_tokens": 1300,
+    "cost_usd": 0.2065314,
+    "wall_s": 23.9
+  }
+}

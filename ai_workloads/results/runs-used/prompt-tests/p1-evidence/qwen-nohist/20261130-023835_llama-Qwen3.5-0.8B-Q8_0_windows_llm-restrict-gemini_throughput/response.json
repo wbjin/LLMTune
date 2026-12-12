@@ -1,0 +1,96 @@
+{
+ "sdk_http_response": {
+  "headers": {
+   "x-gemini-service-tier": "standard",
+   "content-type": "application/json; charset=UTF-8",
+   "vary": "Origin, X-Origin, Referer",
+   "content-encoding": "gzip",
+   "date": "Mon, 30 Nov 2026 07:38:55 GMT",
+   "server": "scaffolding on HTTPServer2",
+   "x-xss-protection": "0",
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "server-timing": "gfet4t7; dur=16334",
+   "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "transfer-encoding": "chunked"
+  },
+  "body": null
+ },
+ "candidates": [
+  {
+   "content": {
+    "parts": [
+     {
+      "media_resolution": null,
+      "code_execution_result": null,
+      "executable_code": null,
+      "file_data": null,
+      "function_call": null,
+      "function_response": null,
+      "inline_data": null,
+      "text": "{\"fixed\":[{\"knob\":\"device\",\"value\":\"Vulkan0\",\"reason\":\"Vulkan0 is the only available device listed for this system.\"}],\"narrowed_int\":[],\"narrowed_enum\":[]}",
+      "thought": null,
+      "thought_signature": "EtoXCtcXAVjVB3sB4ieT6-iRZObBjXRMg1miXNaQZb06HX2g583U3awh-mkEZRlL69nlt90EbKM-B9FeXvzYkrSwNOFuEbhdbcIANhFFqcmBIm_wER8-bz0a1lmh7jYukOQ0LveCRmrh0D226cvWQhU66g8KoaIqSTzdo9RtFn7ghZrfzziAIfDMOSCWd4klVhqlUgMtFDOLT_jYodX6n-Pu0MRAbZeAhmxpe4aDkU8L3rG4jqOMpr9R0EH9By6HnEMG9dv-Kbdg0TicOR_Ub2IHKCx4J5DRUsCmBv9C8bTsUoBMFOd9Ryp7ripJLCCna0zyxDQCzblRnP5mk9AOK9glxRR3ilcCyBT4YAwCIUwzRfNF7ZjfLP6gIu3F3jW0rx9sWFe_wNoymUC9EOGk7Z6VuT1oWtKn8KPY_BvU1fbuuOr6ta8NPTk2dAy_HTkSwtWZVPfMjkdmaAkVp6NpZ_wXpOY8jtm9XyadqkCd68aDqlX7PV6C6l-e-0A_3jSnf8VA9wOYgI82v-9O7MRgy2guPH-xlIzjUl-PH3aaLPcatQM0xK0t38jCputBdi5GyaVfsfZds0-Ff8FzNfWahsCQaGcAWVX-zb4Coj7RoB1MSY1zzo3pDQRpPZDktz0VnIn2PK6Po54fBBYmlEHLCXhmYccTKiV5y9PznSuFQGXqgyYrDor48gxoOQBHxLNqX_sDJgN249PbBUDTlUXYvn4OaRhytY8GrDJxnKI_XlSjT26OmjIqFRk2_lrQsi3w1PnBZVyZ2iODJCSmJAOyybAozYmtZejxAyjpKuKPFeM2E5vQCqOMssqcBbYS6I1n57fLjh18j6_rS2h0Wfe61n2ghmENglLeBjcyJEhCnZZZ83IldlIhwT_yFFkxVaeaiR5Cl1EW7XJY_eApHwyDBq7XUV6LujcywVj3YDXx3rIQ7VyjoH1vS-EaxIWwb5jvJlBuGKFk2p0D82rlGDimPm-W8h6ehoTSZcDGDiS9h4CiN8tn8ZGIjBUm9Qu3BYD63xMahoN013lNHMHKXS58y6MBjP2V4lj5aQk-ZEOybbanU29GGqqlN34IcXH-tJlS1GCKnNkbeIlTT6az6gML-y09pobD317rKOksPbsow-3BMFnL3LOFYN5WPos0QHrkVdTKacJICSifYwXxvpjdyM1RjAxREKfcr202pzb2Rv6DjFpqQmhVU2ZCwQEUStyXtPfQ8uSWH0pq0fG6IQ90eksGTn6mD6SgmwW7V852J3yJH7Tq2HUzfK5wUoaaLhgtMdWn1DsYKeqzUsDJggF0-CP9i6rz0PGOKqiOLy_uy0LhM01q3wLAaMXEjMcnHQX5OHqeAm5Ym7jUfrk0kWnsY4myYt6Ip9-pvI7drgLqxpRY6vc8GuSHZHVMbnZ8Ffi0Zn1AI0FGibZyyltR1fg3dDNbBDssLAWV6DWpW2JEFB9J2XRcThDTIvOBrYAcf9TOW3M-4bec-FE-9EjJETFAI403QDAL6VDtKZPXUJaOSS2oioh66CGImsh2ZVt0DMT0Hv-cDZvJstLm4f1Zr_wAIYVysq7OBwt5uT7B4peFZYLtbTXViUvA_Mwkc4ch0uzBY3QG7DN_Xnbv4IgDT6uL1YtO1ATIu0SdQGSBRUam1RNCBuQuz--vRjeJVcZgWaLAypQQBrPsdhHzgdcqEKB4jBPTOvb-ba_-3zEBWMpF_Dz2GaJQXM76f7B20q61aqHGGY6VhjLHSoQXA-GaTfKsQwvLmYNgBWi9ddx4yZSTbcC5ytOxrTnMNvGVzx4hZBBOdlMBxjGSAYHfrqeG30qziLjA-LKfHdLhXICg7sQv9uKLuHpAumX-Fc6nKdnwg0OXc36dCIV66HZPANA0nHffmZQ7BaZNF0zMKA3bqz48bDeSDV0PDw7XlWK0wbxn-ONSeUFnWboiSWrNlWqQ_oMziA5K-_ilPzEtJlMoMXVi6km9LupmuglVTaWy0KGfj3VUBb0I0AxTn_YrKXO7qPFMPT8cR5xCEpmOz8Zo0crz8Gt8_cW1k63sWNE6YADUjB65jLR5F1WAxvH61TUotl3MQi9t1s5FkgEro6MJIavodux5QSiZMRUicnVlj08DDdl4jyPMhWpSSU8vpH0WW9uts9spQEhNgIkZ3gFDyCZZL1iGzFrYKt1bGZrkFEW4zELq68a-F10byV-kOK53k2ODy3fowaKnjm6tysczJFvZPN0Luajilhr6QdYxAmMSf6N358emhoQl8WlVatXcyglYQAeXCgzeSsAQM1yyg_Ygz32L1i74_V3AxQliqY76AULF-J1W5kcV6r8OBqbd1hoboyu5thc7jcmI5oBsZptWgIh7DrTJWAMNCfGUJaOKNVYMejmzt3Z6kt5mu2Rvs5vJl7pbM3ZB5dfAPWTQblBdki5dpVA73TEgIFJBOvp4NoDRxjNNF4ED-qFHd_9MK3Dqb0iBeaPVgCDBcsf-_hXgfhyXpmm0D5VSeVfHcT8-HHG2ynZUPPrmirJlr_OMXUgZe0EhheBSNqejxYTGgfw01aJ5mOS5cE0s2j3czSRjKLin_9_cSA_vbLQg3ewDEXZcnpQlrcctml0mVKhJ3mWJFw1G9GB-e8oqzbqXq2qondDJ7LWiA-L1rqasH0SZy5PJ2Hb-bU2VLXFliR-1R_7446j2IbUtQUNbKdYQO-MsV7ax4CDemg6EZAy1IRw6vvihYMVyXUq9GU4nEYnmTaHzPGQU9a6T8u5nBgK-HulHQcrKQt3YIw50-oI2b0nddvMy6eD5dwGK5QMtxjJtOhQz13VRytCKkMgtm78nHxaOCTgdrByokr3aD0F8XudirzuK5I5liTOsT-9QL1AMdYVR08UXUA1IJZSzP89Uddo9uafkcxoPAeI9ck0rkEc6oG_2NGfEmtc5hGmMIH-z2TIRYIqUMBBNe9jxn7sebicKZvRNIWOKvZXn9nLD_qw7ZZ0n2jOZMZSlGRq0asNIkHDK3z9q6Tu1F318m2xwJqHI3dFkL8e9-Zy7fjzMdAxBe_8Vt9tq6iQuDMlOiZyflq5QWX8dm1Z905MiuLzHF9KuTP6dA4knIdOZOC_YWfTWFeHhLj2bg5BuPtTRtYFr101EP2YP6d4rtHtM_fzPK87zKfnke8Q8sPoIJElibjahaWaLy1YI0mv8_gww3F-QH7ZMKltxGrL72evpZR4zglrXQfSLV9KHFDZRzQEVKvX4o7rkVdndiXs59rQ5vpWRXnx6vj3gSKuGXRfqlYm0-B6ua8Vop_PauzPO2fezvCF1dB3fvQKJIz18v3ngIF7-dgIXBPxrVSIROxPbYapoaeXdSDlAPQ8lgpvua04JfAu4XVpXjlI8DChVMHV7jXuBX7Ke3YKh2wxV8MhytuXTE8i08VrVh6buibKmOEh0bCtS67Se9sjPzM1hXqdUuBz5nkDW4j4hWMESWA_LNnnjrBtXJYoWzHLcK7aWMsMKYRcNjdPgg0g7h4-aAIFTP0uvou9eTCGIwgzlZg4tNaWT210ur7As4BDZuQQuN0QNRTp4knjUcahIg1R8Q_peSerw1PMlsTiu8ujwlf4fWwtpXFvj3u6-96iWnwHpvICz-e-cGvvo4QkutOqiYM57eYlMd2OpRgRZ77iB3t45XwmDPDroGJKcsRgy888vMYAYKwJkluOST3o_D6YwM22_Bon5JK-YSehgkeZxGS5KBubUNqg3c2iHCHKuy8frQHSlrH1k90JRyJdLHqLcJ0VyY5YR9q9kUY3LDaaSAuZGhiXSWVyHT4W99YnXUM5Cq27oGwt_ty5JU3EMBJ61tHZO2Ecwzch4C8MDCBMxPyXzXCfDf0NQHvExmd9vjksIrBJMxV46xBtUhGorwWyFwJ7mVyYo60NLVAYNB6GGcO4kTSVt0IOmF_jypiCftbQZyQ6EKwlO_mgXP_wdlLSAbP1HuXRHM_J8v8TZtYOd_F_YsPlg3ihAE_8rYWmVfVMZUkUOeq9ySspWyWJdqczRfv7VDZf0VYci9GBFcGYq9TkYJyh6IIQ3Fsb83oIPYxdjRBsLaoD84g==",
+      "video_metadata": null,
+      "tool_call": null,
+      "tool_response": null,
+      "part_metadata": null,
+      "audio_transcription": null,
+      "media_processing": null,
+      "speech_metadata": null,
+      "document_metadata": null,
+      "spreadsheet_metadata": null,
+      "audio_metadata": null
+     }
+    ],
+    "role": "model"
+   },
+   "citation_metadata": null,
+   "finish_message": null,
+   "token_count": null,
+   "finish_reason": "STOP",
+   "grounding_metadata": null,
+   "avg_logprobs": null,
+   "index": 0,
+   "logprobs_result": null,
+   "safety_ratings": null,
+   "url_context_metadata": null,
+   "continuation_token": null
+  }
+ ],
+ "create_time": null,
+ "model_version": "gemini-3.6-flash",
+ "prompt_feedback": null,
+ "response_id": "_ycNa6zODOOnsOIPwo6i-A0",
+ "usage_metadata": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 43,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 4611,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4611
+   }
+  ],
+  "thoughts_token_count": 789,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 5443,
+  "traffic_type": null
+ },
+ "model_status": null,
+ "automatic_function_calling_history": [],
+ "parsed": {
+  "fixed": [
+   {
+    "knob": "device",
+    "value": "Vulkan0",
+    "reason": "Vulkan0 is the only available device listed for this system."
+   }
+  ],
+  "narrowed_int": [],
+  "narrowed_enum": []
+ }
+}

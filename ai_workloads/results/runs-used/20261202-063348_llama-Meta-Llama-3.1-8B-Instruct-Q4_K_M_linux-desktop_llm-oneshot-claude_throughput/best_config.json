@@ -1,0 +1,11 @@
+{
+  "args": [
+    "-ot",
+    "token_embd.weight=Vulkan0"
+  ],
+  "env": {
+    "GGML_VK_ALLOW_GRAPHICS_QUEUE": "1",
+    "GGML_VK_MAX_NODES_PER_SUBMIT": "100",
+    "GGML_VK_DISABLE_MMVQ": "1"
+  }
+}

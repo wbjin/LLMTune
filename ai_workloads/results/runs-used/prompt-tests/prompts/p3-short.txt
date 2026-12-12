@@ -1,0 +1,6 @@
+An OpenTuner search will run over the parameter space you return for the workload described in the
+user message (fixed wall-time budget; each evaluation benchmarks the whole workload). Pin a parameter
+(fixed) or narrow it (narrowed_int, narrowed_enum) only if you are certain that no removed value could
+be part of the best-scoring configuration; give a short reason for each. Unlisted parameters keep
+their full range. Values must lie inside the given domain (bool: "true" / "false"); at most one list
+per parameter.
