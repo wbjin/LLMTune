@@ -1,0 +1,10 @@
+# Runs left out of the per-method tables (folder-name prefix, then the reason). analyze.py reads this.
+20261130-095357 Gemini retry waiting (11 min) was counted against the budget (before the fix): only 72 evaluations
+20261202-025548 aborted: first Llama run with --timeout 300, restarted with --timeout 65 (2026-12-02)
+20261202-032848 system froze at 03:48 (hard freeze, fans max, power cut); queue restarted
+20261202-040557 interrupted by a system freeze / reboot (queue 20261202-0405)
+20261202-042005 interrupted by a system freeze / reboot (queue 20261202-0405)
+20261202-070432 system froze ~07:10 (3rd freeze; plain + system knobs, 6 min in)
+20261203-163919 aborted after ~1 min (user wanted the machine idle for plots); rerun later
+20261203-171802 aborted after ~3 min (user had not approved the queue; WSL restart)
+20261203-173557 aborted after ~4 min (paused for the user's other work)

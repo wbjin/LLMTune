@@ -1,0 +1,146 @@
+# Workload knobs: ONNX Runtime inference (ort_bench.py), the non-LLM workload (e.g. ResNet-50).
+# Loaded instead of params/llama.toml on platforms with [platform] workload = "onnx" (params/windows-onnx.toml).
+# Same format as llama.toml: layer flag -> passed to ort_bench.py on the command line (key = flag; bool as 1/0).
+# `default` = ONNX Runtime's own default (with the DirectML provider); the baseline passes nothing.
+
+[[knob]]
+name = "ep"
+layer = "flag"
+key = "--ep"
+type = "enum"
+values = ["dml", "cpu"]
+default = "dml"
+note = "Execution provider: dml = DirectML on the GPU, cpu = ONNX Runtime's CPU kernels."
+
+[[knob]]
+name = "intra_op_threads"
+layer = "flag"
+key = "--intra-op-threads"
+type = "int"
+min = 0
+max = 32
+default = 0
+note = "Threads inside one operator (CPU work). 0 = ONNX Runtime picks (number of physical cores)."
+
+[[knob]]
+name = "inter_op_threads"
+layer = "flag"
+key = "--inter-op-threads"
+type = "int"
+min = 0
+max = 16
+default = 0
+note = "Threads running independent operators in parallel (only with execution_mode parallel). 0 = ONNX Runtime picks."
+
+[[knob]]
+name = "execution_mode"
+layer = "flag"
+key = "--execution-mode"
+type = "enum"
+values = ["sequential", "parallel"]
+default = "sequential"
+note = "Run graph nodes one after another or independent branches in parallel."
+
+[[knob]]
+name = "graph_opt"
+layer = "flag"
+key = "--graph-opt"
+type = "enum"
+values = ["disable", "basic", "extended", "all"]
+default = "all"
+note = "Graph optimization level (constant folding, node fusion, layout changes)."
+
+[[knob]]
+name = "mem_pattern"
+layer = "flag"
+key = "--mem-pattern"
+type = "bool"
+default = true
+note = "Pre-plan memory allocations from the first run's pattern."
+
+[[knob]]
+name = "cpu_mem_arena"
+layer = "flag"
+key = "--cpu-mem-arena"
+type = "bool"
+default = true
+note = "Use an arena allocator for CPU memory."
+
+[[knob]]
+name = "allow_spinning"
+layer = "flag"
+key = "--allow-spinning"
+type = "bool"
+default = true
+note = "Intra-op worker threads busy-wait for work instead of sleeping."
+
+[[knob]]
+name = "dynamic_block_base"
+layer = "flag"
+key = "--dynamic-block-base"
+type = "int"
+min = 0
+max = 16
+default = 0
+note = "Dynamic work partitioning of the intra-op thread pool (0 = off; small values = finer blocks)."
+
+[[knob]]
+name = "disable_prepacking"
+layer = "flag"
+key = "--disable-prepacking"
+type = "bool"
+default = false
+note = "Do not pre-pack constant weights for the CPU kernels."
+
+[[knob]]
+name = "fix_batch_dim"
+layer = "flag"
+key = "--fix-batch-dim"
+type = "bool"
+default = false
+note = "Fix the model's dynamic batch dimension to the workload's batch size (static shapes)."
+
+[[knob]]
+name = "io_binding"
+layer = "flag"
+key = "--io-binding"
+type = "bool"
+default = false
+note = "Bind input/output buffers on the device once instead of copying them every inference."
+
+[[knob]]
+name = "dml_perf_pref"
+layer = "flag"
+key = "--dml-perf-pref"
+type = "enum"
+values = ["default", "high_performance", "minimum_power"]
+default = "default"
+gpu = true
+note = "DirectML adapter selection preference."
+
+[[knob]]
+name = "dml_disable_metacommands"
+layer = "flag"
+key = "--dml-disable-metacommands"
+type = "bool"
+default = false
+gpu = true
+note = "Disable DirectML metacommands (vendor-optimized kernels from the GPU driver, e.g. for convolution)."
+
+[[knob]]
+name = "dml_disable_graph_fusion"
+layer = "flag"
+key = "--dml-disable-graph-fusion"
+type = "bool"
+default = false
+gpu = true
+note = "Disable DirectML's fusion of the graph into one compiled operator."
+
+[[knob]]
+name = "prio"
+layer = "flag"
+key = "--prio"
+type = "enum"
+values = ["normal", "above_normal", "high"]
+default = "normal"
+note = "Windows process priority class of the benchmark process."

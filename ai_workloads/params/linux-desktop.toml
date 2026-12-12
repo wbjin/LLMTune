@@ -1,58 +1,35 @@
-# Platform: native Linux (Ubuntu) on the DESKTOP: Ryzen 9 5900XT (16C/32T), RX 6750 XT 12 GB, Vulkan (Mesa RADV).
-# DRAFT (2026-12-01): written before the Linux install. On the real install, check every [platform] path and run
-# tools/probe_wsl.sh (works on any Linux) to see which sysfs knobs exist and accept writes; fix or delete the rest.
+# Platform: native Linux (Ubuntu 26.04) on the DESKTOP: Ryzen 9 5900XT (16C/32T), RX 6750 XT 12 GB, Vulkan (Mesa RADV).
+# Checked on the real install 2026-12-02 (host DEXTOP-Ubuntu): CPU topology (lscpu -e), cpufreq driver amd-pstate-epp
+# (active), sysfs knobs below exist and read back; GPU is /sys/class/drm/card1.
 # Loaded together with params/llama.toml. Select with --platform linux-desktop (detection picks linux-native).
 
 [platform]
-llama = "~/llama-b11429/ubuntu-vulkan-x64/llama-b11429/llama"   # CHECK: prebuilt b11429 Ubuntu Vulkan build, unified `llama` binary
-model = "~/models/Qwen3.5-0.8B-Q8_0.gguf"                       # CHECK: copy the model to the Linux drive (not NTFS)
+llama = "~/llama-b11429/ubuntu-vulkan-x64/llama-b11429/llama"   # prebuilt b11429 Ubuntu Vulkan build (tools/setup_linux_desktop.sh)
+model = "~/models/Qwen3.5-0.8B-Q8_0.gguf"                       # default model; Llama 3.1 8B: --model ~/models/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf
 gpu = true
 
 # ------------------------------------------------- overrides of llama.toml ----
 [override.threads]
 max = 32
 default = 16
-note = "CPU worker threads. 16 cores / 32 HW threads."
+note = "CPU worker threads. 16 cores / 32 HW threads (SMT siblings n and n+16)."
 
 [override.cpu_mask]
-values = ["0x0", "0x5555", "0xFFFF", "0x55555555", "0xFFFFFFFF"]
-note = "Same masks as windows.toml. CHECK the SMT sibling numbering with lscpu -e (Linux often numbers siblings n and n+16, not 2n and 2n+1); fix the one-thread-per-core masks if so."
+values = ["0x0", "0xFF", "0xFF00FF", "0xFFFF", "0xFFFFFFFF"]
+note = "Linux numbers SMT siblings n and n+16; CCD0 = cores 0-7 = CPUs 0-7 + 16-23 (shared L3). 0x0 = none; 0xFF = CCD0, one HW thread per core; 0xFF00FF = CCD0, both HW threads; 0xFFFF = all 16 cores, one HW thread each; 0xFFFFFFFF = all 32."
 
 [override.device]
 values = ["Vulkan0"]
 default = "Vulkan0"
-note = "GPU path only (RX 6750 XT via RADV). CHECK the name with: llama bench --list-devices"
+note = "GPU path only (RX 6750 XT via RADV)."
+
+[override.vk_prefer_host_memory]
+enabled = false
+note = "Off on this machine: the 2 hard freezes on 2026-12-02 both followed a timeout kill of a run with this on (GPU buffers in RAM; 2.9 vs 74 tok/s)."
 
 # --------------------------------------------------------------- sysfs ----
-# System knobs: only tuned with --allow-system (sudo asks for the password at the first write; state is restored
-# on exit). The test plan runs WITHOUT them unless decided otherwise. All need root.
-
-[[knob]]
-name = "cpu_governor"
-layer = "sysfs"
-key = "/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor"
-type = "enum"
-values = ["powersave", "performance"]
-default = "powersave"                 # CHECK: Ubuntu default with amd-pstate-epp
-root = true
-
-[[knob]]
-name = "cpu_epp"
-layer = "sysfs"
-key = "/sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference"
-type = "enum"
-values = ["default", "performance", "balance_performance", "balance_power", "power"]
-default = "balance_performance"
-root = true
-
-[[knob]]
-name = "cpu_boost"
-layer = "sysfs"
-key = "/sys/devices/system/cpu/cpufreq/boost"
-type = "bool"
-default = true
-root = true
-note = "CHECK: exists with acpi-cpufreq / amd-pstate (passive); with amd-pstate-epp boost may be per-policy or absent."
+# System knobs: only tuned with --allow-system; state is restored on exit. Applied in this order (smt first). All need root: writes go through
+# /usr/local/sbin/llmtune-sysfs (passwordless via sudoers, see tools/setup_linux_desktop.sh), else `sudo tee`.
 
 [[knob]]
 name = "smt"
@@ -62,7 +39,36 @@ type = "enum"
 values = ["on", "off"]
 default = "on"
 root = true
-note = "off takes the SMT siblings offline: threads > cores and masks touching them become invalid."
+note = "off takes the SMT siblings (CPUs 16-31) offline: threads > 16 and masks touching them become invalid."
+
+[[knob]]
+name = "cpu_governor"
+layer = "sysfs"
+key = "/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor"
+type = "enum"
+values = ["powersave", "performance"]
+default = "powersave"
+root = true
+note = "amd-pstate-epp governor. performance forces EPP to performance as well."
+
+[[knob]]
+name = "cpu_epp"
+layer = "sysfs"
+key = "/sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference"
+type = "enum"
+values = ["default", "performance", "balance_performance", "balance_power", "power"]
+default = "balance_performance"
+root = true
+note = "amd-pstate-epp energy/performance preference. Ignored with governor performance (EPP is then always performance)."
+
+[[knob]]
+name = "cpu_boost"
+layer = "sysfs"
+key = "/sys/devices/system/cpu/cpufreq/boost"
+type = "bool"
+default = true
+root = true
+note = "CPU boost clocks (up to ~5 GHz)."
 
 [[knob]]
 name = "thp_enabled"
@@ -72,14 +78,36 @@ type = "enum"
 values = ["always", "madvise", "never"]
 default = "madvise"
 root = true
+note = "Transparent huge pages for process memory."
+
+[[knob]]
+name = "thp_defrag"
+layer = "sysfs"
+key = "/sys/kernel/mm/transparent_hugepage/defrag"
+type = "enum"
+values = ["always", "defer", "defer+madvise", "madvise", "never"]
+default = "madvise"
+root = true
+note = "How hard the kernel compacts memory to get huge pages."
 
 [[knob]]
 name = "gpu_perf_level"
 layer = "sysfs"
-key = "/sys/class/drm/card*/device/power_dpm_force_performance_level"
+key = "/sys/class/drm/card[0-9]/device/power_dpm_force_performance_level"
 type = "enum"
 values = ["auto", "low", "high", "profile_standard", "profile_peak"]
 default = "auto"
 root = true
 gpu = true
-note = "amdgpu clock policy. 'high' / 'profile_peak' lock clocks high (also the way to get low-noise baselines). CHECK the card glob matches only the RX 6750 XT."
+note = "amdgpu clock policy: auto = dynamic; low = lowest clocks; high = highest clocks; profile_standard / profile_peak = fixed profiling clocks."
+
+[[knob]]
+name = "gpu_power_profile"
+layer = "sysfs"
+key = "/sys/class/drm/card[0-9]/device/pp_power_profile_mode"
+type = "enum"
+values = ["0", "1", "2", "3", "4", "5"]
+default = "0"
+root = true
+gpu = true
+note = "amdgpu workload power profile: 0 BOOTUP_DEFAULT, 1 3D_FULL_SCREEN, 2 POWER_SAVING, 3 VIDEO, 4 VR, 5 COMPUTE."

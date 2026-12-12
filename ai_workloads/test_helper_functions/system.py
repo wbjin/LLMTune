@@ -15,6 +15,7 @@ import subprocess
 from pathlib import Path
 
 from . import platforms as P
+from . import workload as W
 from .knobs import SYSTEM_LAYERS
 
 POWERCFG = shutil.which("powercfg.exe") or shutil.which("powercfg")
@@ -25,6 +26,8 @@ def _read(path):
         text = Path(path).read_text().strip()
     except OSError:
         return None
+    if m := re.search(r"^\s*(\d+)\s+\S+\s*\*", text, re.M):   # amdgpu pp_power_profile_mode: " 0 BOOTUP_DEFAULT*:" -> "0"
+        return m.group(1)
     m = re.search(r"\[([^\]]+)\]", text)      # "always [madvise] never" -> "madvise"
     return m.group(1) if m else text
 
@@ -76,8 +79,9 @@ def snapshot(knobs):
         "kernel": platform.release(),
         "cpu": _cmd("sh", "-c", "lscpu | sed -n 's/^Model name: *//p'"),
         "llama_bin": plat.llama,
-        "llama": _cmd(plat.llama, "--version"),
-        "devices": _cmd(plat.llama, "bench", "--list-devices"),
+        "llama": _cmd(plat.llama, "--version") if plat.workload == "llama" else
+                 _cmd(plat.llama, plat.host_path(str(W.BENCH)), "--info"),
+        "devices": _cmd(plat.llama, "bench", "--list-devices") if plat.workload == "llama" else None,
         "on_ac_power": _on_ac_power(),
         "loadavg": _read("/proc/loadavg"),
         "thermal_c": thermal,
@@ -86,9 +90,12 @@ def snapshot(knobs):
 
 
 def _write(path, value):
-    # sudo reads the password from the terminal (not stdin), so the first write prompts there
-    p = subprocess.run(["sudo", "tee", path], input=str(value), text=True,
-                       capture_output=True)
+    # With /usr/local/sbin/llmtune-sysfs (native Linux desktop, tools/setup_linux_desktop.sh): passwordless via
+    # sudoers, so unattended runs work; -n fails at once instead of waiting for a password.
+    # Otherwise sudo reads the password from the terminal (not stdin), so the first write prompts there.
+    writer = "/usr/local/sbin/llmtune-sysfs"
+    argv = ["sudo", "-n", writer, path] if Path(writer).exists() else ["sudo", "tee", path]
+    p = subprocess.run(argv, input=str(value), text=True, capture_output=True)
     if p.returncode != 0:
         raise PermissionError(f"write {value!r} -> {path}: {p.stderr.strip()}")
 
@@ -116,7 +123,11 @@ def apply(cfg, knobs, dry_run=False):
                 _powercfg("/setacvalueindex", "SCHEME_CURRENT", *k.key.split(), str(int(value)))
             power = True
             continue
+        if name == "cpu_epp" and cfg.get("cpu_governor") == "performance":
+            continue                      # amd-pstate-epp: governor performance fixes EPP at performance (writes: EBUSY)
         for path in sorted(glob.glob(k.key)):
+            if (cpu := re.search(r"/cpu(\d+)/", path)) and _read(f"/sys/devices/system/cpu/cpu{cpu.group(1)}/online") == "0":
+                continue                  # offline (smt off): its cpufreq files answer EBUSY
             writes.append((path, value))
             if not dry_run:
                 _write(path, value)

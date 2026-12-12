@@ -29,10 +29,26 @@ for r in recs:
     best = max(best, r["score"])
     line.append(best)
 
+meta = src.with_name("meta.json")
+meta = json.loads(meta.read_text()) if meta.exists() else {}
+timeout = (meta.get("args") or {}).get("timeout")
+
 fig, ax = plt.subplots(figsize=(11, 4.8))
 ax.axhline(1.0, color="gray", linestyle="--", linewidth=1, label="baseline (1.0)")
-ax.plot([r["eval"] for r in ok], [r["score"] for r in ok], ".", label="iteration")
-ax.plot([r["eval"] for r in bad], [0] * len(bad), "x", color="tab:red", label="failed / skipped")
+by_llm = lambda r: r.get("requestor") == "LLMSearch"          # configs proposed by the LLM search technique
+ax.plot([r["eval"] for r in ok if not by_llm(r)], [r["score"] for r in ok if not by_llm(r)], ".", label="iteration")
+ax.plot([r["eval"] for r in bad], [0] * len(bad), "x", color="tab:red", label="failed / skipped" + (f"\n(timeout: {timeout} s)" if timeout else ""))
+if any(map(by_llm, recs)):
+    new_best, prev = 0, 0.0                                     # LLM proposals that raised the best so far
+    for r in recs:
+        new_best += by_llm(r) and r["score"] > prev
+        prev = max(prev, r["score"])
+    llm_ok = [r for r in ok if by_llm(r)]
+    ax.plot([r["eval"] for r in llm_ok], [r["score"] for r in llm_ok], "D", ms=7, color="magenta", mec="black",
+            mew=0.6, label=f"LLM search proposal\n({sum(map(by_llm, recs))}, {new_best} new best)")
+    if llm_bad := [r for r in bad if by_llm(r)]:
+        ax.plot([r["eval"] for r in llm_bad], [0] * len(llm_bad), "D", ms=7, mfc="none", mec="magenta", mew=1.2,
+                label="LLM search, failed")
 ax.step([r["eval"] for r in recs], line, where="post", color="tab:orange", label="best so far")
 ax.set_xlabel(f"iteration  (run: {recs[-1]['elapsed_s'] / 60:.1f} min of tuning)", labelpad=24)
 ax.set_ylabel("score")
@@ -40,14 +56,13 @@ ax.set_ylim(top=max(line) * 1.15)                   # headroom for the peak labe
 
 # Right axis: the same score in raw units, from the baseline in meta.json.
 # throughput: tg = score * tg0.  latency: ttft = ttft0 / score (so it runs non-linearly, top = fastest).
-meta = src.with_name("meta.json")
-meta = json.loads(meta.read_text()) if meta.exists() else {}
 base = meta.get("baseline") or {}
 in_raw = lambda s: ""                                 # score -> " (<raw value>)" for the peak label
 if meta.get("objective") == "throughput" and base.get("tg_tps"):
     raw = ax.secondary_yaxis("right", functions=(lambda s: s * base["tg_tps"], lambda v: v / base["tg_tps"]))
-    raw.set_ylabel("generation (tok/s)")
-    in_raw = lambda s: f" ({s * base['tg_tps']:.1f} tok/s)"
+    unit = "images/s" if "_onnx-" in str(src) else "tok/s"          # ONNX workload: images/s in the tg_tps field
+    raw.set_ylabel("generation (tok/s)" if unit == "tok/s" else "throughput (images/s)")
+    in_raw = lambda s: f" ({s * base['tg_tps']:.1f} {unit})"
 elif meta.get("objective") == "latency" and base.get("ttft_s"):
     ms = base["ttft_s"] * 1000
     in_raw = lambda s: f" (TTFT {ms / s:.0f} ms)"

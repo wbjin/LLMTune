@@ -47,6 +47,7 @@ from pathlib import Path
 
 from run_opentune_base import OBJECTIVE_DOC, OBJECTIVES
 from test_helper_functions import knobs as K
+from test_helper_functions import platforms as P
 from test_helper_functions import report as R
 from test_helper_functions import system
 from test_helper_functions.cli import dump, workload_args, workload_from
@@ -57,6 +58,10 @@ EFFORT = "high"                                                         # claude
 SOFTWARE = ("llama.cpp `llama bench`: LLM inference benchmark; each evaluation runs prompt processing "
             "(n_prompt tokens) and token generation (n_gen tokens), reps times")
 
+SOFTWARE_ONNX = ("ONNX Runtime (Python API) image-classification inference benchmark: each evaluation creates a "
+                 "session with the given options, warms up for warmup_s, then runs inference on batches of `batch` "
+                 "images for reps repetitions of rep_s seconds; throughput = images/s")
+
 PROMPTS = Path(__file__).with_name("prompts")      # system prompts; my-prompt.txt is the default
 DEFAULT_PROMPT = PROMPTS / "my-prompt.txt"          # alternative: p2-disasters.txt (see runs/prompt-tests/RESULTS.md)
 
@@ -64,8 +69,10 @@ DEFAULT_PROMPT = PROMPTS / "my-prompt.txt"          # alternative: p2-disasters.
 def build_context(a, wl, reg, space):
     history = [{"file": f, "trials_jsonl": Path(f).read_text()} for f in a.history]
     return {
-        "objective": f"{a.objective}: {OBJECTIVE_DOC[a.objective].format(w=a.weight)}",
-        "workload": {"software": SOFTWARE, **asdict(wl)},
+        "objective": f"{a.objective}: {OBJECTIVE_DOC[a.objective].format(w=a.weight)}" if P.get().workload == "llama" else
+                     f"{a.objective}: score = images/s / baseline images/s (1.0 = baseline, higher is better)",
+        "workload": {"software": SOFTWARE, **asdict(wl)} if P.get().workload == "llama" else
+                    {"software": SOFTWARE_ONNX, "model": wl.model, "reps": wl.reps, **dict(P.get().bench)},
         "system": system.snapshot(reg),
         "knobs": [{**asdict(k), "domain": k.domain()} for k in space.values()],
         "forbidden_combinations": list(K.CONSTRAINTS),
@@ -229,7 +236,8 @@ def main():
                     break
                 except Exception as e:                      # 5xx, 429, timeouts, network errors: retry
                     code = getattr(e, "code", type(e).__name__)
-                    if attempt == 10 or (isinstance(e, errors.ClientError) and e.code != 429):
+                    # daily free-tier quota (20 requests/day/model): retrying cannot help and costs requests
+                    if attempt == 10 or (isinstance(e, errors.ClientError) and (e.code != 429 or "PerDay" in str(e))):
                         raise
                     print(f"[llm-restrict] gemini {code}, retry {attempt}/9 in 120 s", flush=True)
                     time.sleep(120)

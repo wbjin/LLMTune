@@ -75,7 +75,8 @@ def llm_call(llm, model, system_prompt, user, schema):
                                                   config=types.GenerateContentConfig(**config))
             break
         except Exception as e:
-            if attempt == 10 or (isinstance(e, errors.ClientError) and e.code != 429):
+            # daily free-tier quota (20 requests/day/model): retrying cannot help and costs requests
+            if attempt == 10 or (isinstance(e, errors.ClientError) and (e.code != 429 or "PerDay" in str(e))):
                 return None, {}, {"model": model, "config": config, "contents": user}, repr(e), wait
             print(f"[llm-search] gemini {getattr(e, 'code', type(e).__name__)}, retry {attempt}/9 in 120 s", flush=True)
             time.sleep(120)

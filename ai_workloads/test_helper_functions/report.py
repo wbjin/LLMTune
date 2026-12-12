@@ -11,6 +11,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from . import platforms as P
+
 RUNS = Path(__file__).resolve().parent.parent / "runs"
 
 RUN_TYPES = {
@@ -44,7 +46,7 @@ EFFECTIVE = ("backends", "devices", "gpu_info", "cpu_info", "model_type", "model
 
 
 def run_dir(model, platform, first, second):
-    d = RUNS / f"{datetime.now():%Y%m%d-%H%M%S}_llama-{Path(model).stem}_{platform}_{first}_{second}"
+    d = RUNS / f"{datetime.now():%Y%m%d-%H%M%S}_{P.get().workload}-{Path(model).stem}_{platform}_{first}_{second}"
     d.mkdir(parents=True)
     return d
 
@@ -55,6 +57,10 @@ def banner(description, lines=()):
 
 
 def describe_workload(wl):
+    if P.get().workload == "onnx":
+        b = dict(P.get().bench)
+        return (f"ONNX Runtime inference (ort_bench.py), model {Path(wl.model).name}: batch {b.get('batch')}, "
+                f"{b.get('warmup_s')} s warm-up, then {wl.reps} timed repetitions of {b.get('rep_s')} s; images/s")
     return (f"llama bench, model {Path(wl.model).name}: "
             f"prompt-processing test ({wl.n_prompt} prompt tokens) and "
             f"token-generation test ({wl.n_gen} generated tokens), "
@@ -76,6 +82,8 @@ def config_diff(cfg, reg):
 def fmt_measurement(m):
     if not m.ok:
         return f"FAILED: {m.error.strip().splitlines()[-1] if m.error.strip() else 'unknown'}"
+    if P.get().workload == "onnx":
+        return f"{m.tg_tps:8.1f} images/s | latency {m.tpot_ms:6.2f} ms | wall {m.wall_s:4.0f} s"
     return (f"gen {m.tg_tps:7.2f} tok/s | prompt {m.pp_tps:8.1f} tok/s | "
             f"TTFT {m.ttft_s:6.3f} s | {m.tpot_ms:6.1f} ms/token | wall {m.wall_s:4.0f} s")
 

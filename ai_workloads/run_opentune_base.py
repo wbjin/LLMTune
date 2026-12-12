@@ -29,6 +29,7 @@ Output: runs/<timestamp>_llama-<model>_<platform>_<opentune-base|opentune-guided
 """
 import argparse
 import json
+import signal
 import socket
 import subprocess
 import sys
@@ -47,6 +48,7 @@ from opentuner.tuningrunmain import TuningRunMain
 from test_helper_functions import knobs as K
 from test_helper_functions import report as R
 from test_helper_functions import system
+from test_helper_functions import platforms as P
 from test_helper_functions import workload as W
 from run_baseline import summarize
 from test_helper_functions.cli import dump, workload_args, workload_from
@@ -142,7 +144,8 @@ class LlamaBenchTuner(MeasurementInterface):
             f"output   : {self.out}"]), flush=True)
 
     def _objective_doc(self):
-        return OBJECTIVE_DOC[self.args.objective].format(w=self.args.weight)
+        doc = OBJECTIVE_DOC[self.args.objective].format(w=self.args.weight)
+        return doc.replace("tg_tps", "images/s") if P.get().workload == "onnx" else doc   # onnx: images/s in tg_tps
 
     def manipulator(self):
         m = ConfigurationManipulator()
@@ -299,6 +302,7 @@ def main():
         args.database = f"sqlite:///{db}"
 
     tuner = LlamaBenchTuner(args)
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))   # kill -> finally below still restores system knobs
     try:
         TuningRunMain(tuner, args).main()
     except StopTuning as e:

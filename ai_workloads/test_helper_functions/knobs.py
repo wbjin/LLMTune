@@ -43,13 +43,13 @@ class Knob:
 
 
 def load(platform=None):
-    """Registry for a platform: llama.toml, then the platform file (plus `knobs_from`),
+    """Registry for a platform: llama.toml (or onnx.toml), then the platform file (plus `knobs_from`),
     then the platform's [override.<knob>] tables; gpu knobs disabled when gpu = false."""
     plat = P.select(platform)
     pdata = P.read(plat.name)
-    llama = tomllib.loads((P.PARAMS / "llama.toml").read_text())
+    base = tomllib.loads((P.PARAMS / f"{plat.workload}.toml").read_text())     # llama.toml or onnx.toml
     knobs = {}
-    sources = [("llama", llama), (plat.name, pdata)]
+    sources = [(plat.workload, base), (plat.name, pdata)]
     sources += [(n, P.read(n)) for n in pdata.get("platform", {}).get("knobs_from", [])]
     for src, data in sources:
         for k in (Knob(**d, file=f"{src}.toml") for d in data.get("knob", [])):

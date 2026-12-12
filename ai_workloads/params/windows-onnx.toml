@@ -1,0 +1,17 @@
+# Platform: ONNX Runtime + DirectML (non-LLM workload, ResNet-50) on the DESKTOP (Ryzen 9 5900XT, RX 6750 XT),
+# Windows 11. The harness runs in WSL and starts Windows Python (embeddable, with onnxruntime-directml) running
+# ort_bench.py through WSL interop, like llama.exe on the `windows` platform.
+# Workload knobs: params/onnx.toml (instead of llama.toml); system knobs: the powercfg knobs of windows.toml.
+# Downloads (not on C:, which is full): R:\cse592-downloads (README.txt there).
+
+[platform]
+workload = "onnx"
+llama = 'R:\cse592-downloads\python312\python.exe'          # the benchmark's interpreter (field name kept)
+model = 'R:\cse592-downloads\models\resnet50-v1-12.onnx'
+gpu = true
+knobs_from = ["windows"]                                    # powercfg system knobs (only with --allow-system)
+
+[platform.bench]                                            # fixed workload settings of ort_bench.py
+batch = 1
+rep_s = 2.0
+warmup_s = 2.0

@@ -1,6 +1,7 @@
 """Platform selection: which params files are loaded and which llama binary runs.
 
-    params/llama.toml        workload knobs, loaded on every platform
+    params/llama.toml        workload knobs (llama.cpp), loaded on every platform with workload = "llama" (default)
+    params/onnx.toml         workload knobs (ONNX Runtime, ort_bench.py), for platforms with workload = "onnx"
     params/<name>.toml       [platform] settings, [override.<knob>] tables, system knobs
 
 Chosen with --platform (every run script) or $AUTOTUNE_PLATFORM; otherwise detected.
@@ -19,7 +20,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 PARAMS = Path(__file__).resolve().parent.parent / "params"
-PLATFORMS = tuple(sorted(p.stem for p in PARAMS.glob("*.toml") if p.stem != "llama"))
+WORKLOADS = ("llama", "onnx")                      # params/<workload>.toml: workload knob files, not platforms
+PLATFORMS = tuple(sorted(p.stem for p in PARAMS.glob("*.toml") if p.stem not in WORKLOADS))
 
 
 def detect():
@@ -33,9 +35,11 @@ def detect():
 @dataclass(frozen=True)
 class Platform:
     name: str
-    llama: str          # binary; `llama bench` must work
+    llama: str          # binary; `llama bench` must work (workload onnx: the Python that runs ort_bench.py)
     model: str          # default model path ("" = HuggingFace cache)
     gpu: bool
+    workload: str = "llama"     # "llama" (llama bench) or "onnx" (ort_bench.py)
+    bench: tuple = ()           # [platform.bench] fixed settings of ort_bench.py, as (key, value) pairs
 
     @property
     def windows_exe(self):
@@ -54,7 +58,7 @@ current: Platform | None = None
 
 def read(name):
     path = PARAMS / f"{name}.toml"
-    if name == "llama" or not path.exists():
+    if name in WORKLOADS or not path.exists():
         raise SystemExit(f"unknown platform {name!r}; choose from {', '.join(PLATFORMS)}")
     return tomllib.loads(path.read_text())
 
@@ -93,7 +97,8 @@ def select(name=None):
     s = read(name).get("platform", {})
     llama = os.environ.get("LLAMA_BIN") or resolve_path(s.get("llama", "llama"))
     model = resolve_path(s["model"]) if s.get("model") else _hf_model()
-    current = Platform(name=name, llama=llama, model=model, gpu=s.get("gpu", True))
+    current = Platform(name=name, llama=llama, model=model, gpu=s.get("gpu", True), workload=s.get("workload", "llama"),
+                       bench=tuple(s.get("bench", {}).items()))
     return current
 
 
